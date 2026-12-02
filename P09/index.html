@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>P09 · SQLite Simpel dengan Flask-SQLAlchemy — Deck Praktikum Interaktif</title>
-<meta name="description" content="Deck panduan praktikum Pemrograman Web P09 — SQLite Simpel dengan Flask-SQLAlchemy ORM. Clone GitHub starter kit dan ketik manual ~40 baris kode inti.">
+<meta name="description" content="Deck panduan praktikum Pemrograman Web P09 — SQLite Simpel dengan Flask-SQLAlchemy ORM. Clone GitHub starter kit dan ikuti 7 langkah copy-paste rapi dari atas ke bawah.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,7 +75,7 @@ el.replaceWith(svg);
 </script>
 <style>
 /* ========================================================
-   THEME EMERALD FOREST & DEEP TEAL — SOP P09 SIMPLE
+   THEME EMERALD FOREST & DEEP TEAL — SOP P09 SIMPLE V2
    ======================================================== */
 :root{
   --disp:'Unbounded',sans-serif;
@@ -192,7 +192,7 @@ html,body{
 .dock-btn svg{width:16px;height:16px}
 .count{
   font:600 12px/1 var(--mono);color:var(--dim);
-  padding:0 8px;min-width:108px;text-align:center;letter-spacing:.02em;
+  padding:0 8px;min-width:116px;text-align:center;letter-spacing:.02em;
 }
 .count .seclabel{
   display:block;margin-top:3px;
@@ -227,12 +227,12 @@ html,body{
   border-radius:999px;padding:5px 12px;margin-bottom:10px;
 }
 h1{font:700 clamp(24px,3.1vw,38px)/1.14 var(--disp);letter-spacing:-0.03em;color:var(--ink);margin-bottom:10px}
-h2{font:700 clamp(18px,2.1vw,25px)/1.2 var(--disp);letter-spacing:-0.02em;color:var(--ink);margin-bottom:6px}
-p.sub{font:400 clamp(12.5px,1.25vw,14.5px)/1.48 var(--sans);color:var(--dim);margin-bottom:12px;max-width:880px}
+h2{font:700 clamp(18px,2.05vw,24px)/1.2 var(--disp);letter-spacing:-0.02em;color:var(--ink);margin-bottom:6px}
+p.sub{font:400 clamp(12.5px,1.2vw,14px)/1.45 var(--sans);color:var(--dim);margin-bottom:10px;max-width:900px}
 code{font-family:var(--mono);font-size:.9em;background:rgba(15,23,42,0.06);padding:1px 5px;border-radius:4px;color:var(--accent-dark)}
 
 /* STEP NAV BAR */
-.step-nav-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.step-nav-bar{display:flex;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap}
 .step-pill{
   font:700 11px/1 var(--mono);background:var(--accent);color:#FFF;
   padding:4px 10px;border-radius:6px;letter-spacing:0.03em;
@@ -246,7 +246,6 @@ code{font-family:var(--mono);font-size:.9em;background:rgba(15,23,42,0.06);paddi
 .cols>*{min-width:0;max-width:100%}
 .cols.c2{grid-template-columns:1fr 1fr}
 .cols.c3{grid-template-columns:repeat(3,1fr)}
-.cols.c4{grid-template-columns:repeat(4,1fr)}
 
 /* CARDS */
 .card{
@@ -254,15 +253,15 @@ code{font-family:var(--mono);font-size:.9em;background:rgba(15,23,42,0.06);paddi
   backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
   border:1px solid var(--glass-bd);border-radius:var(--rad);
   box-shadow:var(--out-sh),var(--inner-light);
-  padding:14px 18px;display:flex;flex-direction:column;justify-content:flex-start;min-width:0;
+  padding:14px 17px;display:flex;flex-direction:column;justify-content:flex-start;min-width:0;
 }
-.card h3{font:700 14.5px/1.3 var(--disp);color:var(--ink);margin-bottom:6px}
-.card p{font:400 12.5px/1.5 var(--sans);color:var(--dim)}
+.card h3{font:700 14px/1.3 var(--disp);color:var(--ink);margin-bottom:6px}
+.card p{font:400 12.2px/1.48 var(--sans);color:var(--dim)}
 
-/* CODEBOX */
+/* CODEBOX (NO DOUBLE-SPACING ON SCREEN OR COPY) */
 .codebox{
   background:#071310;border-radius:14px;overflow:hidden;
-  border:1px solid rgba(16,185,129,0.28);margin:6px 0;
+  border:1px solid rgba(16,185,129,0.28);margin:4px 0;
   box-shadow:0 12px 30px -6px rgba(6,24,18,0.45);
   min-width:0;max-width:100%;
 }
@@ -281,24 +280,26 @@ code{font-family:var(--mono);font-size:.9em;background:rgba(15,23,42,0.06);paddi
   border:1px solid rgba(52,211,153,0.4);padding:2px 6px;border-radius:4px;
 }
 .codehead-copy{
-  background:rgba(5,150,105,0.25);border:1px solid rgba(167,243,208,0.35);
+  background:rgba(5,150,105,0.28);border:1px solid rgba(167,243,208,0.45);
   cursor:pointer;color:#ECFDF5;display:inline-flex;align-items:center;gap:5px;
   font:600 11px/1 var(--sans);padding:4px 9px;border-radius:6px;transition:.15s;
 }
 .codehead-copy:hover{background:var(--accent);color:#FFF}
 pre.codebody{
   padding:10px 14px;overflow-x:auto;overflow-y:auto;
-  max-height:clamp(168px, 34vh, 270px);
-  font:400 11.5px/1.55 var(--mono);color:#F8FAFC;margin:0;tab-size:4;
+  max-height:clamp(160px, 34vh, 270px);
+  font:400 11.5px/1.45 var(--mono);color:#F8FAFC;margin:0;tab-size:4;
 }
 .kw{color:#FB7185;font-weight:600}
 .fn{color:#34D399;font-weight:500}
 .str{color:#FDE68A}
 .cm{color:#94A3B8;font-style:italic}
 .num{color:#38BDF8;font-weight:600}
+.hl-line,.code-ln{
+  display:block;min-height:1.45em;margin:0 -14px;padding:0 14px;
+}
 .hl-line{
-  background:rgba(16,185,129,0.20);display:block;
-  margin:0 -14px;padding:0 14px;border-left:3.5px solid #34D399;
+  background:rgba(16,185,129,0.16);border-left:3.5px solid #34D399;
 }
 .codefoot{
   background:#0B1C17;padding:6px 12px;border-top:1px solid #16332A;
@@ -306,11 +307,24 @@ pre.codebody{
 }
 .codefoot svg{width:13px;height:13px;color:#34D399;flex-shrink:0}
 
-/* TERMINAL WIDGET (SOP TERMINAL OS-AWARE + HIDEOUT + SALIN COMMAND-ONLY) */
+/* SYNTAX EXPLAINER BOX */
+.syntax-box{
+  margin-top:8px;padding:9px 12px;border-radius:10px;
+  background:rgba(255,255,255,0.92);border:1px solid #A7F3D0;
+  font-size:11.5px;color:var(--dim);
+}
+.syntax-title{
+  font:700 10.5px/1 var(--mono);color:var(--accent-dark);margin-bottom:5px;
+  display:flex;align-items:center;gap:6px;letter-spacing:.02em;
+}
+.syntax-list{list-style:none;display:flex;flex-direction:column;gap:4px}
+.syntax-list li{line-height:1.38}
+
+/* TERMINAL WIDGET */
 .term{
   background:#071310;border-radius:14px;overflow:hidden;
   border:1px solid rgba(16,185,129,0.30);box-shadow:0 12px 28px rgba(6,24,18,0.4);
-  margin:6px 0;min-width:0;max-width:100%;
+  margin:4px 0;min-width:0;max-width:100%;
 }
 .term-head{
   background:#0E231D;padding:7px 12px;display:flex;align-items:center;justify-content:space-between;
@@ -323,15 +337,14 @@ pre.codebody{
 }
 .os-btn.on{background:var(--accent);color:#FFF}
 .term-body{
-  padding:10px 14px;font:400 11.5px/1.6 var(--mono);color:#E2E8F0;
-  min-height:84px;max-height:190px;overflow:auto;
+  padding:10px 14px;font:400 11.5px/1.55 var(--mono);color:#E2E8F0;
+  min-height:80px;max-height:185px;overflow:auto;
 }
 .term .ln{display:block;white-space:pre-wrap;word-break:break-word}
 .term .ln.cmd{color:#A7F3D0;font-weight:600}
 .term .ln.out{color:#94A3B8}
 .term .ln.out.ok{color:#4ADE80}
 .term .ln.out.hi{color:#38BDF8}
-.term .ln.out.warn{color:#FBBF24}
 .term.hideout .ln.out{display:none}
 .term-foot{
   background:#0B1C17;padding:6px 12px;border-top:1px solid #16332A;
@@ -351,11 +364,14 @@ pre.codebody{
 .check-result-box{
   margin-top:8px;padding:8px 11px;border-radius:8px;
   background:#ECFDF5;border:1px solid #A7F3D0;
-  font:500 11.5px/1.4 var(--sans);color:#065F46;
+  font:500 11.5px/1.38 var(--sans);color:#065F46;
   display:flex;align-items:flex-start;gap:8px;min-width:0;
 }
 .check-result-box svg{width:14px;height:14px;flex:none;margin-top:2px;color:var(--accent)}
 .check-result-box strong{font-weight:700;color:#064E3B}
+.warn-box{background:#FFFBEB;border-color:#FDE68A;color:#92400E}
+.warn-box strong{color:#78350F}
+.warn-box svg{color:#D97706}
 
 /* SHOTCARD & LIGHTBOX */
 .shotcard{
@@ -434,13 +450,13 @@ pre.codebody{
 .shield-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
 .shield-card{
   background:#FFFFFF;border-radius:10px;border:1px solid rgba(15,23,42,0.08);
-  padding:9px 12px;box-shadow:0 2px 6px rgba(5,150,105,0.04);min-width:0;
+  padding:8px 11px;box-shadow:0 2px 6px rgba(5,150,105,0.04);min-width:0;
 }
-.shield-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;flex-wrap:wrap}
+.shield-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px;flex-wrap:wrap}
 .shield-badge{font:700 9.5px/1 var(--mono);color:#DC2626;background:#FEE2E2;padding:2px 6px;border-radius:4px}
 .shield-err{font:700 11px/1.3 var(--mono);color:#1E293B}
-.shield-why{font:400 11px/1.38 var(--sans);color:#475569;margin:2px 0 5px}
-.shield-fix{font:600 10.5px/1.35 var(--mono);color:#065F46;background:#ECFDF5;border:1px solid #A7F3D0;padding:4px 7px;border-radius:4px;display:block;overflow-x:auto}
+.shield-why{font:400 11px/1.35 var(--sans);color:#475569;margin:2px 0 4px}
+.shield-fix{font:600 10.5px/1.32 var(--mono);color:#065F46;background:#ECFDF5;border:1px solid #A7F3D0;padding:3px 7px;border-radius:4px;display:block;overflow-x:auto}
 
 /* TABLE CLEAN */
 .tbl{width:100%;border-collapse:collapse;font-size:12px;background:#FFF;border-radius:10px;overflow:hidden;border:1px solid #CBD5E1}
@@ -497,7 +513,7 @@ pre.codebody{
 @media (max-width:900px){
   .slide{padding:60px 16px 84px;overflow-y:auto;-webkit-overflow-scrolling:touch;align-items:flex-start}
   .content{zoom:1!important;max-width:100%!important;width:100%!important;margin:0}
-  .cols.c2,.cols.c3,.cols.c4,.qopts,.shield-grid{grid-template-columns:1fr}
+  .cols.c2,.cols.c3,.qopts,.shield-grid{grid-template-columns:1fr}
   .brand-sub{display:none}
 }
 @media (max-width:640px),(max-height:500px){
@@ -553,40 +569,40 @@ pre.codebody{
   <!-- ==================== SLIDE 1: COVER & AGENDA ==================== -->
   <section class="slide on" id="s1" data-sec="Pembuka">
     <div class="content">
-      <div class="kick"><i data-lucide="database" style="width:14px;height:14px"></i>Pertemuan 09 · Pemrograman Web · Tanpa Copy-Paste Boilerplate</div>
+      <div class="kick"><i data-lucide="database" style="width:14px;height:14px"></i>Pertemuan 09 · Pemrograman Web · Panduan Step-by-Step</div>
       <h1>SQLite Simpel dengan Flask-SQLAlchemy</h1>
-      <p class="sub">Tampilan HTML &amp; CSS sudah siap dari repositori GitHub. Di pertemuan ini kita fokus mengetik manual ~40 baris kode Python ORM yang ringkas, mudah dihafal, dan menyimpan data secara permanen ke file <code>instance/kantin.db</code>.</p>
+      <p class="sub">Tampilan HTML &amp; CSS sudah siap dari repositori GitHub. Kamu tinggal mengikuti <strong>7 langkah berurutan dari atas ke bawah</strong> di file <code>app.py</code> — tiap blok ringkas, bersih, dan siap dijalankan sampai jadi!</p>
 
-      <div class="cols c3" style="margin-top:16px">
+      <div class="cols c3" style="margin-top:14px">
         <div class="card">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;color:var(--accent)">
             <i data-lucide="git-branch" style="width:18px;height:18px"></i>
-            <span style="font:700 11px/1 var(--mono)">BAGIAN 1 · S2 - S4</span>
+            <span style="font:700 11px/1 var(--mono)">BAGIAN 1 · S2 - S5</span>
           </div>
-          <h3>Clone Starter &amp; Konsep</h3>
-          <p>Buktikan mengapa list memori RAM hilang saat restart, pahami Class ORM = Tabel, lalu <code>git clone</code> proyek starter GitHub.</p>
+          <h3>Konsep &amp; Peta Starter Kit</h3>
+          <p>Pahami kenapa data RAM hilang, cara kerja ORM, lakukan <code>git clone</code>, dan kenali isi template sebelum ngoding.</p>
         </div>
         <div class="card">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;color:var(--teal)">
             <i data-lucide="code" style="width:18px;height:18px"></i>
-            <span style="font:700 11px/1 var(--mono)">BAGIAN 2 · S5 - S12</span>
+            <span style="font:700 11px/1 var(--mono)">BAGIAN 2 · S6 - S13</span>
           </div>
-          <h3>Ketik Manual 7 Langkah</h3>
-          <p>Konfigurasi 2 baris, Model 5 baris, <code>db.create_all()</code>, lalu READ/Search/Order/Count + CREATE + UPDATE + DELETE.</p>
+          <h3>7 Langkah Urut di <code>app.py</code></h3>
+          <p>Dari atas ke bawah: Koneksi SQLite -&gt; Model <code>Menu</code> -&gt; <code>db.create_all()</code> -&gt; READ/Search/Order -&gt; CREATE -&gt; UPDATE -&gt; DELETE.</p>
         </div>
         <div class="card">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;color:var(--blue)">
             <i data-lucide="list-checks" style="width:18px;height:18px"></i>
-            <span style="font:700 11px/1 var(--mono)">BAGIAN 3 · S13 - S16</span>
+            <span style="font:700 11px/1 var(--mono)">BAGIAN 3 · S14 - S17</span>
           </div>
-          <h3>Relasi, Shield &amp; Tugas</h3>
-          <p>Trik tambah <code>ForeignKey</code> 3 baris untuk rubrik 100 poin, jembatan cloud Supabase, debugging kilat, dan kuis.</p>
+          <h3>Relasi, Debugging &amp; Tugas</h3>
+          <p>Trik tambah <code>ForeignKey</code> untuk nilai penuh, solusi 5 error pemula, checklist tugas Data Mahasiswa, dan kuis cepat.</p>
         </div>
       </div>
 
       <div class="check-result-box" style="margin-top:14px">
         <i data-lucide="sparkles"></i>
-        <span><strong>Target Kelas Hari Ini:</strong> Setiap langkah di <code>app.py</code> hanya 2 hingga 10 baris kode. Kamu cukup menyimak layar proyektor dan mengetiknya langsung di VS Code!</span>
+        <span><strong>Dijamin Rapi:</strong> Setiap kotak kode di slide ini sudah disetel presisi tanpa spasi ganda — tinggal ketik atau klik tombol <strong>Salin</strong> lalu tempel di slot berurutan!</span>
       </div>
     </div>
   </section>
@@ -596,7 +612,7 @@ pre.codebody{
     <div class="content">
       <div class="kick"><i data-lucide="hard-drive" style="width:14px;height:14px"></i>Babak 1 · Mengapa List Python Tidak Cukup?</div>
       <h2>RAM Hilang Saat Server Mati · SQLite Tetap Utuh</h2>
-      <p class="sub">Di P04–P06 data disimpan di list Python (<code>menu_kantin = [...]</code>) di dalam RAM. Klik tombol simulasi di bawah untuk melihat perbedaan nyatanya ketika server Flask di-restart.</p>
+      <p class="sub">Di P04–P06 data disimpan di list Python (<code>menu_kantin = [...]</code>) di dalam RAM. Klik tombol simulasi di bawah untuk melihat perbedaan nyatanya saat server Flask di-restart.</p>
 
       <div class="cols c2">
         <div class="card" style="border-color:rgba(220,38,38,0.28)">
@@ -634,7 +650,7 @@ pre.codebody{
     <div class="content">
       <div class="kick"><i data-lucide="layers" style="width:14px;height:14px"></i>Babak 1 · ORM dalam 30 Detik</div>
       <h2>Tabel = Class Python · Baris = Objek</h2>
-      <p class="sub">Dengan <strong>Flask-SQLAlchemy (ORM)</strong>, kita tidak perlu merangkai string SQL mentah yang rawan SQL Injection. Pilih operasi di bawah untuk melihat terjemahan Python ke SQL-nya.</p>
+      <p class="sub">Dengan <strong>Flask-SQLAlchemy (ORM)</strong>, kita tidak perlu merangkai string SQL mentah. Pilih tombol di bawah untuk melihat bagaimana Python diterjemahkan menjadi query SQLite.</p>
 
       <div class="tabbar" id="orm-tabs">
         <button class="tabbtn on" type="button" onclick="showOrmOp(0, this)">1. Buat Tabel</button>
@@ -647,7 +663,7 @@ pre.codebody{
           <div class="codehead">
             <div class="codehead-left">
               <div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div>
-              <span class="codehead-file">Python ORM (Yang Kita Ketik)</span>
+              <span class="codehead-file">Python ORM (Yang Kita Tulis)</span>
             </div>
           </div>
           <pre class="codebody" id="orm-py"></pre>
@@ -675,57 +691,105 @@ pre.codebody{
   <section class="slide" id="s4" data-sec="Babak 1 · Langkah 00">
     <div class="content">
       <div class="kick"><i data-lucide="terminal" style="width:14px;height:14px"></i>Babak 1 · Langkah 00 (Clone GitHub Starter Kit)</div>
-      <h2>Clone Starter Kit — UI Sudah Jadi, Tinggal Fokus Python!</h2>
-      <p class="sub">Repositori GitHub sudah menyiapkan seluruh folder <code>templates/</code> dan <code>static/</code>. Jalankan perintah berikut satu kali saja di awal praktikum.</p>
+      <h2>Clone GitHub, Aktifkan <code>.venv</code>, lalu Jalankan Server Awal</h2>
+      <p class="sub">Jalankan perintah terminal ini <strong>berurutan satu per satu</strong> sebelum mengedit kode apa pun di VS Code.</p>
 
-      <div class="cols c2" style="margin-top:8px">
-        <div class="term hideout" id="term-setup">
-          <div class="term-head">
-            <span class="codehead-file"><i data-lucide="terminal" style="width:13px;height:13px"></i>Terminal Setup P09</span>
-            <div class="term-os">
-              <button class="os-btn on" type="button" onclick="setTermOS('term-setup','win',this)">Windows</button>
-              <button class="os-btn" type="button" onclick="setTermOS('term-setup','nix',this)">Linux / macOS</button>
+      <div class="cols c2" style="margin-top:6px">
+        <div>
+          <div class="term hideout" id="term-setup">
+            <div class="term-head">
+              <span class="codehead-file"><i data-lucide="terminal" style="width:13px;height:13px"></i>Terminal Setup P09</span>
+              <div class="term-os">
+                <button class="os-btn on" type="button" onclick="setTermOS('term-setup','win',this)">Windows</button>
+                <button class="os-btn" type="button" onclick="setTermOS('term-setup','nix',this)">Linux / macOS</button>
+              </div>
+            </div>
+            <div class="term-body" id="term-setup-body"></div>
+            <div class="term-foot">
+              <button class="tbtn" type="button" onclick="runTerm('term-setup', true)"><i data-lucide="play"></i>Putar Ulang</button>
+              <button class="tbtn" type="button" id="term-setup-outbtn" onclick="toggleTermOut('term-setup')"><i data-lucide="eye"></i>tampilkan output</button>
+              <button class="tbtn copy-cmd" type="button" onclick="copyTermCmds('term-setup', this)"><i data-lucide="copy"></i>salin perintah</button>
             </div>
           </div>
-          <div class="term-body" id="term-setup-body"></div>
-          <div class="term-foot">
-            <button class="tbtn" type="button" onclick="runTerm('term-setup', true)"><i data-lucide="play"></i>Putar Ulang</button>
-            <button class="tbtn" type="button" id="term-setup-outbtn" onclick="toggleTermOut('term-setup')"><i data-lucide="eye"></i>tampilkan output</button>
-            <button class="tbtn copy-cmd" type="button" onclick="copyTermCmds('term-setup', this)"><i data-lucide="copy"></i>salin perintah</button>
+
+          <div class="check-result-box warn-box">
+            <i data-lucide="alert-triangle"></i>
+            <span><strong>Jika PowerShell Windows menolak <code>.venv\Scripts\activate</code>:</strong> ganti pakai terminal <strong>Command Prompt (CMD)</strong> lalu ketik <code>.venv\Scripts\activate.bat</code>.</span>
           </div>
         </div>
 
         <div class="card">
-          <h3 style="display:flex;align-items:center;gap:7px"><i data-lucide="folder" style="width:16px;height:16px;color:var(--accent)"></i>Isi Folder Hasil Clone</h3>
-          <pre style="font:500 11.5px/1.55 var(--mono);background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:10px 12px;color:#0F172A;overflow-x:auto">praktikum-p09/
+          <h3 style="display:flex;align-items:center;gap:7px"><i data-lucide="folder" style="width:16px;height:16px;color:var(--accent)"></i>Yang Harus Muncul Setelah <code>python app.py</code></h3>
+          <pre style="font:500 11.2px/1.5 var(--mono);background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:9px 12px;color:#0F172A;overflow-x:auto">praktikum-p09/
 ├── templates/
-│   ├── base.html      (Navbar + Flash)
-│   ├── index.html     (Form + Tabel + Search)
-│   └── edit.html      (Halaman Edit)
+│   ├── base.html      (Navbar + Flash alert)
+│   ├── index.html     (Form tambah + Tabel + Cari)
+│   └── edit.html      (Form halaman edit)
 ├── static/css/
-│   └── style.css      (Sudah rapi)
-├── requirements.txt   (Hanya 2 paket!)
-└── app.py             (32 baris starter)</pre>
+│   └── style.css      (Tampilan sudah rapi)
+├── requirements.txt   (Flask + Flask-SQLAlchemy)
+└── app.py             (Sudah ada slot Langkah 1-7!)</pre>
           <div class="check-result-box" style="margin-top:8px">
             <i data-lucide="circle-check"></i>
-            <span>Coba langsung ketik <code>python app.py</code>! Halaman browser langsung terbuka rapi <code>200 OK</code> dengan tabel kosong (<code>Total: 0 Menu</code>).</span>
+            <span>Buka <code>http://127.0.0.1:5000/</code> di browser: halaman tampil rapi dengan tulisan <strong>"Belum ada menu tersimpan"</strong> &amp; <code>Total: 0 Menu</code> (<code>200 OK</code>). Jika sudah muncul, lanjut ke Langkah 1!</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SLIDE 5: LANGKAH 01 · KONFIGURASI SQLITE ==================== -->
-  <section class="slide" id="s5" data-sec="Babak 2 · Langkah 01">
+  <!-- ==================== SLIDE 5: PETA STARTER KIT & KONEKSI TEMPLATE ==================== -->
+  <section class="slide" id="s5" data-sec="Babak 1 · Peta Kode">
+    <div class="content">
+      <div class="kick"><i data-lucide="file" style="width:14px;height:14px"></i>Babak 1 · Pahami File Starter Kit Sebelum Ngoding</div>
+      <h2>Kenali Peta <code>app.py</code> &amp; Hubungannya ke HTML Template</h2>
+      <p class="sub">Supaya tidak bingung saat menempel kode, lihat bagian yang sudah tersedia di <code>app.py</code> baris 1–12 serta ke mana tombol-tombol di HTML mengirim permintaan.</p>
+
+      <div class="cols c2">
+        <div class="card">
+          <h3><i data-lucide="code" style="width:15px;height:15px;color:var(--accent);vertical-align:-2px"></i> Kepala <code>app.py</code> (Sudah Disediakan)</h3>
+          <div class="codebox" style="margin:6px 0">
+            <pre class="codebody" style="max-height:150px"><span class="code-ln"><span class="kw">from</span> flask <span class="kw">import</span> Flask, render_template, request, redirect, url_for, flash</span><span class="code-ln"><span class="kw">from</span> flask_sqlalchemy <span class="kw">import</span> SQLAlchemy</span><span class="code-ln"></span><span class="code-ln">app = <span class="fn">Flask</span>(__name__)</span><span class="code-ln">app.secret_key = <span class="str">'kunci-rahasia-kantin'</span></span></pre>
+          </div>
+          <ul class="syntax-list" style="margin-top:4px">
+            <li><code>render_template</code> -&gt; Menampilkan file HTML dari folder <code>templates/</code>.</li>
+            <li><code>request</code> -&gt; Mengambil input dari URL (<code>args</code>) atau form (<code>form</code>).</li>
+            <li><code>redirect</code> + <code>url_for</code> -&gt; Mengarahkan ulang halaman setelah simpan/edit/hapus.</li>
+            <li><code>flash</code> + <code>secret_key</code> -&gt; Menampilkan banner notifikasi sukses di <code>base.html</code>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3><i data-lucide="layers" style="width:15px;height:15px;color:var(--teal);vertical-align:-2px"></i> Peta Jalur Template &lt;-&gt; <code>app.py</code></h3>
+          <table class="tbl" style="margin-top:6px;font-size:11.5px">
+            <thead><tr><th>Aksi di Browser</th><th>Dikirim Ke Route</th><th>Langkah</th></tr></thead>
+            <tbody>
+              <tr><td>Buka beranda / klik <strong>Cari</strong></td><td><code>GET /</code> -&gt; <code>def index()</code></td><td><strong>Langkah 4</strong></td></tr>
+              <tr><td>Klik <strong>Simpan ke Database</strong></td><td><code>POST /tambah</code> -&gt; <code>def tambah()</code></td><td><strong>Langkah 5</strong></td></tr>
+              <tr><td>Klik <strong>Edit</strong> / Simpan Perubahan</td><td><code>/edit/&lt;id&gt;</code> -&gt; <code>def edit(id)</code></td><td><strong>Langkah 6</strong></td></tr>
+              <tr><td>Klik tombol <strong>Hapus</strong></td><td><code>POST /hapus/&lt;id&gt;</code> -&gt; <code>def hapus(id)</code></td><td><strong>Langkah 7</strong></td></tr>
+            </tbody>
+          </table>
+          <div class="check-result-box" style="margin-top:8px">
+            <i data-lucide="circle-check"></i>
+            <span><strong>Aturan Emas:</strong> Di <code>app.py</code>, ikuti slot <code>[LANGKAH 1]</code> sampai <code>[LANGKAH 7]</code> berurutan lurus dari ATAS ke BAWAH!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: LANGKAH 01 · KONFIGURASI SQLITE ==================== -->
+  <section class="slide" id="s6" data-sec="Babak 2 · Langkah 01">
     <div class="content">
       <div class="step-nav-bar">
         <span class="step-pill">LANGKAH 1</span>
         <span class="step-crumb"><i data-lucide="file" style="width:12px;height:12px"></i><code>app.py</code></span>
         <span class="step-sep">&gt;</span>
-        <span class="step-action">Ketik tepat 2 baris di bawah <code># LANGKAH 1</code> (Baris 8-9)</span>
+        <span class="step-action">Tempel tepat di bawah <code># [LANGKAH 1] KONEKSI DATABASE SQLITE</code></span>
       </div>
-      <h2>Nyalakan SQLite Lokal Cukup dalam 2 Baris</h2>
-      <p class="sub">Beritahu Flask letak file database lokal kita (<code>sqlite:///kantin.db</code>), lalu inisialisasi objek <code>db</code> dari <code>SQLAlchemy(app)</code>.</p>
+      <h2>Nyalakan Koneksi SQLite Lokal (2 Baris)</h2>
+      <p class="sub">Kita beritahu Flask di mana menyimpan file database lokal, lalu menyambungkan Flask ke objek ORM bernama <code>db</code>.</p>
 
       <div class="cols c2">
         <div>
@@ -734,28 +798,31 @@ pre.codebody{
               <div class="codehead-left">
                 <div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div>
                 <span class="codehead-file">app.py</span>
-                <span class="slot-tag">Baris 8-9</span>
+                <span class="slot-tag">Slot Langkah 1</span>
               </div>
               <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
             </div>
-            <pre class="codebody" data-step="1"><span class="hl-line">app.config[<span class="str">'SQLALCHEMY_DATABASE_URI'</span>] = <span class="str">'sqlite:///kantin.db'</span></span>
-<span class="hl-line">db = <span class="fn">SQLAlchemy</span>(app)</span></pre>
+            <pre class="codebody" data-step="1"><span class="hl-line">app.config[<span class="str">'SQLALCHEMY_DATABASE_URI'</span>] = <span class="str">'sqlite:///kantin.db'</span></span><span class="hl-line">db = <span class="fn">SQLAlchemy</span>(app)</span></pre>
             <div class="codefoot">
               <i data-lucide="check"></i>
-              <span>Tiga garis miring <code>///</code> berarti file lokal di folder <code>instance/kantin.db</code>.</span>
+              <span>Siap copy-paste: tepat 2 baris tanpa spasi kosong tambahan.</span>
             </div>
           </div>
 
-          <div class="check-result-box">
-            <i data-lucide="shield-check"></i>
-            <span><strong>Kenapa 2 baris saja?</strong> Import <code>SQLAlchemy</code>, <code>app = Flask(__name__)</code>, dan <code>secret_key</code> sudah tersedia di baris 1–5 starter kit!</span>
+          <div class="syntax-box">
+            <div class="syntax-title"><i data-lucide="info" style="width:13px;height:13px"></i>FUNGSI TIAP SYNTAX:</div>
+            <ul class="syntax-list">
+              <li><code>SQLALCHEMY_DATABASE_URI</code> -&gt; Kunci pengaturan alamat database di Flask.</li>
+              <li><code>'sqlite:///kantin.db'</code> -&gt; 3 garis miring artinya buat file SQLite lokal <code>kantin.db</code> di dalam folder <code>instance/</code>.</li>
+              <li><code>db = SQLAlchemy(app)</code> -&gt; Membuat jembatan ORM bernama <code>db</code> untuk membuat model &amp; query.</li>
+            </ul>
           </div>
         </div>
 
         <div class="shotcard">
           <div class="imgwrap"><img src="./img/vscode-p09-step-01.webp" alt="Penempatan Langkah 1 di app.py" loading="lazy"></div>
           <div class="shotcap">
-            <span class="shottitle"><i data-lucide="monitor" style="width:13px;height:13px;color:var(--accent)"></i>Posisi di app.py (Baris 8-9)</span>
+            <span class="shottitle"><i data-lucide="monitor" style="width:13px;height:13px;color:var(--accent)"></i>Posisi Langkah 1 di app.py</span>
             <span class="shotbadge"><i data-lucide="zoom-in" style="width:11px;height:11px"></i>tekan gambar untuk memperbesar</span>
           </div>
         </div>
@@ -763,17 +830,17 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 6: LANGKAH 02 · MODEL TABEL MENU ==================== -->
-  <section class="slide" id="s6" data-sec="Babak 2 · Langkah 02">
+  <!-- ==================== SLIDE 7: LANGKAH 02 · MODEL TABEL MENU ==================== -->
+  <section class="slide" id="s7" data-sec="Babak 2 · Langkah 02">
     <div class="content">
       <div class="step-nav-bar">
         <span class="step-pill">LANGKAH 2</span>
         <span class="step-crumb"><i data-lucide="file" style="width:12px;height:12px"></i><code>app.py</code></span>
         <span class="step-sep">&gt;</span>
-        <span class="step-action">Ketik di bawah <code># LANGKAH 2</code> (Baris 13-17)</span>
+        <span class="step-action">Tempel tepat di bawah <code># [LANGKAH 2] MODEL TABEL MENU</code></span>
       </div>
-      <h2>Buat Cetakan Tabel <code>Menu</code> (5 Baris!)</h2>
-      <p class="sub">Setiap 1 Class turunan <code>db.Model</code> mewakili 1 tabel di SQLite, dan setiap atribut <code>db.Column</code> menjadi 1 kolom di tabel tersebut.</p>
+      <h2>Buat Cetakan Tabel <code>Menu</code> (5 Baris)</h2>
+      <p class="sub">1 Class turunan <code>db.Model</code> = 1 Tabel di database. Setiap atribut <code>db.Column(...)</code> menjadi 1 kolom di tabel <code>menu</code>.</p>
 
       <div class="cols c2">
         <div>
@@ -782,31 +849,32 @@ pre.codebody{
               <div class="codehead-left">
                 <div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div>
                 <span class="codehead-file">app.py</span>
-                <span class="slot-tag">Baris 13-17</span>
+                <span class="slot-tag">Slot Langkah 2</span>
               </div>
               <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
             </div>
-            <pre class="codebody" data-step="2"><span class="hl-line"><span class="kw">class</span> <span class="fn">Menu</span>(db.Model):</span>
-<span class="hl-line">    id = db.Column(db.Integer, primary_key=<span class="num">True</span>)</span>
-<span class="hl-line">    nama = db.Column(db.String(<span class="num">100</span>), nullable=<span class="num">False</span>)</span>
-<span class="hl-line">    harga = db.Column(db.Integer, nullable=<span class="num">False</span>)</span>
-<span class="hl-line">    kategori = db.Column(db.String(<span class="num">50</span>), default=<span class="str">'Makanan'</span>)</span></pre>
+            <pre class="codebody" data-step="2"><span class="hl-line"><span class="kw">class</span> <span class="fn">Menu</span>(db.Model):</span><span class="hl-line">    id = db.Column(db.Integer, primary_key=<span class="num">True</span>)</span><span class="hl-line">    nama = db.Column(db.String(<span class="num">100</span>), nullable=<span class="num">False</span>)</span><span class="hl-line">    harga = db.Column(db.Integer, nullable=<span class="num">False</span>)</span><span class="hl-line">    kategori = db.Column(db.String(<span class="num">50</span>), default=<span class="str">'Makanan'</span>)</span></pre>
             <div class="codefoot">
               <i data-lucide="layers"></i>
-              <span><code>primary_key=True</code> otomatis mengisi nomor ID 1, 2, 3... secara berurutan.</span>
+              <span>Pastikan indentasi 4 spasi di bawah baris <code>class Menu(db.Model):</code> terjaga rapi.</span>
             </div>
           </div>
 
-          <div class="check-result-box">
-            <i data-lucide="info"></i>
-            <span><strong>Hafal cepat:</strong> Angka -&gt; <code>db.Integer</code> · Teks -&gt; <code>db.String(panjang)</code> · Wajib diisi -&gt; <code>nullable=False</code>.</span>
+          <div class="syntax-box">
+            <div class="syntax-title"><i data-lucide="info" style="width:13px;height:13px"></i>FUNGSI TIAP SYNTAX:</div>
+            <ul class="syntax-list">
+              <li><code>primary_key=True</code> -&gt; ID nomor unik otomatis (1, 2, 3...) sebagai pengenal tiap menu.</li>
+              <li><code>db.Integer</code> / <code>db.String(100)</code> -&gt; Tipe kolom angka bulat / teks maksimal 100 huruf.</li>
+              <li><code>nullable=False</code> -&gt; Kolom wajib diisi, tidak boleh kosong (NULL).</li>
+              <li><code>default='Makanan'</code> -&gt; Nilai cadangan otomatis jika kategori tidak diisi.</li>
+            </ul>
           </div>
         </div>
 
         <div class="shotcard">
           <div class="imgwrap"><img src="./img/vscode-p09-step-02.webp" alt="Penempatan Class Menu di app.py" loading="lazy"></div>
           <div class="shotcap">
-            <span class="shottitle"><i data-lucide="monitor" style="width:13px;height:13px;color:var(--teal)"></i>Model Menu (Baris 13-17)</span>
+            <span class="shottitle"><i data-lucide="monitor" style="width:13px;height:13px;color:var(--teal)"></i>Posisi Langkah 2 di app.py</span>
             <span class="shotbadge"><i data-lucide="zoom-in" style="width:11px;height:11px"></i>tekan gambar untuk memperbesar</span>
           </div>
         </div>
@@ -814,17 +882,17 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 7: LANGKAH 03 · DB.CREATE_ALL() ==================== -->
-  <section class="slide" id="s7" data-sec="Babak 2 · Langkah 03">
+  <!-- ==================== SLIDE 8: LANGKAH 03 · DB.CREATE_ALL() ==================== -->
+  <section class="slide" id="s8" data-sec="Babak 2 · Langkah 03">
     <div class="content">
       <div class="step-nav-bar">
         <span class="step-pill">LANGKAH 3</span>
         <span class="step-crumb"><i data-lucide="file" style="width:12px;height:12px"></i><code>app.py</code></span>
         <span class="step-sep">&gt;</span>
-        <span class="step-action">Lengkapi bagian paling bawah <code>if __name__ == '__main__':</code></span>
+        <span class="step-action">Tempel tepat di bawah <code># [LANGKAH 3] BUAT FILE DATABASE &amp; TABEL OTOMATIS</code></span>
       </div>
-      <h2>Buat File <code>kantin.db</code> Otomatis Sebelum Server Jalan</h2>
-      <p class="sub">Tambahkan 2 baris <code>with app.app_context(): db.create_all()</code> sebelum <code>app.run(...)</code> agar setiap kali server nyala, SQLAlchemy memastikan tabel sudah terbuat.</p>
+      <h2>Buat File <code>kantin.db</code> Otomatis (2 Baris)</h2>
+      <p class="sub">Tidak perlu loncat ke baris bawah file! Tempel 2 baris ini tepat di bawah Model <code>Menu</code> lalu restart/simpan <code>app.py</code> — file <code>instance/kantin.db</code> langsung muncul!</p>
 
       <div class="cols c2">
         <div>
@@ -833,29 +901,34 @@ pre.codebody{
               <div class="codehead-left">
                 <div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div>
                 <span class="codehead-file">app.py</span>
-                <span class="slot-tag">Bagian Paling Bawah</span>
+                <span class="slot-tag">Slot Langkah 3</span>
               </div>
               <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
             </div>
-            <pre class="codebody" data-step="3"><span class="kw">if</span> __name__ == <span class="str">'__main__'</span>:
-<span class="hl-line">    <span class="kw">with</span> app.app_context():</span>
-<span class="hl-line">        db.create_all()</span>
-    app.run(debug=<span class="num">True</span>, port=<span class="num">5000</span>)</pre>
+            <pre class="codebody" data-step="3"><span class="hl-line"><span class="kw">with</span> app.app_context():</span><span class="hl-line">    db.create_all()</span></pre>
             <div class="codefoot">
               <i data-lucide="database"></i>
-              <span>Aman dijalankan berkali-kali: tidak menimpa data lama jika tabel sudah ada!</span>
+              <span>Aman dieksekusi berkali-kali: hanya membuat tabel jika belum ada, tidak menghapus data lama.</span>
             </div>
+          </div>
+
+          <div class="syntax-box">
+            <div class="syntax-title"><i data-lucide="info" style="width:13px;height:13px"></i>FUNGSI TIAP SYNTAX:</div>
+            <ul class="syntax-list">
+              <li><code>with app.app_context():</code> -&gt; Mengaktifkan konteks aplikasi Flask saat kode dijalankan di luar route (agar tidak error <code>Working outside of application context</code>).</li>
+              <li><code>db.create_all()</code> -&gt; Membaca semua class <code>db.Model</code> di atasnya lalu menciptakan file <code>instance/kantin.db</code> + tabel <code>menu</code>.</li>
+            </ul>
           </div>
 
           <div class="term hideout" id="term-db" style="margin-top:8px">
             <div class="term-head">
-              <span class="codehead-file"><i data-lucide="terminal" style="width:13px;height:13px"></i>Jalankan &amp; Lihat File Tercipta</span>
+              <span class="codehead-file"><i data-lucide="terminal" style="width:13px;height:13px"></i>Jalankan Ulang Server &amp; Cek Explorer</span>
               <div class="term-os">
                 <button class="os-btn on" type="button" onclick="setTermOS('term-db','win',this)">Windows</button>
                 <button class="os-btn" type="button" onclick="setTermOS('term-db','nix',this)">Linux / macOS</button>
               </div>
             </div>
-            <div class="term-body" id="term-db-body" style="min-height:66px"></div>
+            <div class="term-body" id="term-db-body" style="min-height:58px"></div>
             <div class="term-foot">
               <button class="tbtn" type="button" onclick="runTerm('term-db', true)"><i data-lucide="play"></i>Putar Ulang</button>
               <button class="tbtn" type="button" id="term-db-outbtn" onclick="toggleTermOut('term-db')"><i data-lucide="eye"></i>tampilkan output</button>
@@ -866,39 +939,39 @@ pre.codebody{
 
         <div>
           <div class="shotcard">
-            <div class="imgwrap"><img src="./img/vscode-p09-step-03.webp" alt="Penempatan db.create_all() di __main__" loading="lazy"></div>
+            <div class="imgwrap"><img src="./img/vscode-p09-step-03.webp" alt="Penempatan Langkah 3 db.create_all()" loading="lazy"></div>
             <div class="shotcap">
-              <span class="shottitle"><i data-lucide="monitor" style="width:13px;height:13px;color:var(--amber)"></i>Folder instance/kantin.db muncul!</span>
+              <span class="shottitle"><i data-lucide="monitor" style="width:13px;height:13px;color:var(--amber)"></i>Folder instance/kantin.db langsung muncul!</span>
               <span class="shotbadge"><i data-lucide="zoom-in" style="width:11px;height:11px"></i>tekan gambar untuk memperbesar</span>
             </div>
           </div>
           <div class="check-result-box">
             <i data-lucide="eye"></i>
-            <span><strong>Tips Ekstensi:</strong> Pasang <strong>SQLite Viewer</strong> di VS Code, lalu klik file <code>instance/kantin.db</code> untuk mengintip isi tabelmu secara visual!</span>
+            <span><strong>Tips Visual VS Code:</strong> Pasang ekstensi <strong>SQLite Viewer</strong> di VS Code, lalu klik file <code>instance/kantin.db</code> untuk mengintip isi tabelmu langsung!</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SLIDE 8: PAHAMI DB.SESSION ==================== -->
-  <section class="slide" id="s8" data-sec="Babak 3 · Transaksi DB">
+  <!-- ==================== SLIDE 9: PAHAMI DB.SESSION & PRG ==================== -->
+  <section class="slide" id="s9" data-sec="Babak 3 · Transaksi DB">
     <div class="content">
-      <div class="kick"><i data-lucide="refresh-cw" style="width:14px;height:14px"></i>Babak 3 · Pola Transaksi Database</div>
+      <div class="kick"><i data-lucide="refresh-cw" style="width:14px;height:14px"></i>Babak 3 · Bekal Sebelum Menulis Route CRUD</div>
       <h2>Pahami <code>db.session</code> Seperti Belanja ke Kasir</h2>
-      <p class="sub">Setiap mengubah isi tabel (Tambah, Edit, Hapus), SQLAlchemy bekerja dua tahap agar database tetap aman. Klik kartu di bawah untuk melihat peran tiap perintah.</p>
+      <p class="sub">Setiap mengubah isi tabel (Tambah, Edit, Hapus), SQLAlchemy memakai alur antrean transaksi agar data aman. Klik kartu di bawah untuk melihat perbedaannya.</p>
 
-      <div class="cols c3" style="margin-top:10px">
+      <div class="cols c3" style="margin-top:8px">
         <div class="sess-card on" onclick="showSess(0, this)">
           <div class="sess-tag">1. TARUH DI TROLI</div>
           <h3><code>db.session.add(obj)</code></h3>
-          <p>Menyiapkan objek baru di antrean transaksi sementara. Data <strong>belum</strong> masuk ke file <code>kantin.db</code>.</p>
+          <p>Menyiapkan objek baru di antrean sementara. Data <strong>belum</strong> masuk ke file <code>kantin.db</code>.</p>
         </div>
 
         <div class="sess-card" onclick="showSess(1, this)">
-          <div class="sess-tag">2. BAYAR &amp; SIMPAN PERMANEN</div>
+          <div class="sess-tag">2. BAYAR &amp; SIMPAN</div>
           <h3><code>db.session.commit()</code></h3>
-          <p>Mengunci transaksi dan menulis perubahan secara permanen ke file <code>kantin.db</code>. Wajib ada di C, U, D!</p>
+          <p>Mengunci transaksi dan menulis perubahan secara permanen ke <code>kantin.db</code>. Wajib ada di Tambah, Edit, Hapus!</p>
         </div>
 
         <div class="sess-card" onclick="showSess(2, this)">
@@ -908,29 +981,29 @@ pre.codebody{
         </div>
       </div>
 
-      <div class="check-result-box" style="margin-top:12px">
+      <div class="check-result-box" style="margin-top:10px">
         <i data-lucide="circle-check"></i>
-        <span id="sess-detail"><strong>add():</strong> Dipakai hanya saat membuat baris baru (CREATE). Saat EDIT data yang sudah diambil dari DB, cukup ubah field lalu langsung commit()!</span>
+        <span id="sess-detail">add(): Dipakai hanya saat membuat baris baru (CREATE). Saat EDIT data yang sudah ada, cukup ubah field lalu langsung commit()!</span>
       </div>
 
       <div class="card" style="margin-top:10px;background:#071310;color:#ECFDF5;border-color:rgba(52,211,153,0.35)">
-        <div style="font:700 11px/1 var(--mono);color:#34D399;margin-bottom:4px">POLA POST-REDIRECT-GET (PRG)</div>
-        <p style="color:#E2E8F0;font-size:12.5px">Setelah <code>db.session.commit()</code> di route POST, selalu panggil <code>flash(...)</code> lalu <code>return redirect(url_for('index'))</code> agar data tidak terkirim ulang saat mahasiswa menekan Refresh (F5) di browser.</p>
+        <div style="font:700 11px/1 var(--mono);color:#34D399;margin-bottom:4px">POLA POST -&gt; REDIRECT -&gt; GET (PRG)</div>
+        <p style="color:#E2E8F0;font-size:12.5px">Setelah <code>db.session.commit()</code>, route <code>POST</code> selalu memanggil <code>flash(...)</code> lalu <code>return redirect(url_for('index'))</code> agar data tidak tersimpan dua kali saat pengguna menekan Refresh (F5) di browser.</p>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SLIDE 9: LANGKAH 04 · READ, SEARCH, ORDER, COUNT ==================== -->
-  <section class="slide" id="s9" data-sec="Babak 3 · Langkah 04">
+  <!-- ==================== SLIDE 10: LANGKAH 04 · READ, SEARCH, ORDER, COUNT ==================== -->
+  <section class="slide" id="s10" data-sec="Babak 3 · Langkah 04">
     <div class="content">
       <div class="step-nav-bar">
         <span class="step-pill">LANGKAH 4</span>
         <span class="step-crumb"><i data-lucide="file" style="width:12px;height:12px"></i><code>app.py</code></span>
         <span class="step-sep">&gt;</span>
-        <span class="step-action">Ganti isi fungsi <code>index()</code> (Baris 21-28)</span>
+        <span class="step-action">HAPUS 3 baris stub <code>@app.route('/')</code> lama di <code>[LANGKAH 4]</code>, ganti dengan kode ini</span>
       </div>
-      <h2>READ + Cari Nama + Urutkan Harga + Hitung Total</h2>
-      <p class="sub">Hanya 5 baris logika di dalam <code>index()</code> sudah menyelesaikan fitur tampil daftar, pencarian <code>.contains()</code>, pengurutan <code>.order_by()</code>, dan badge <code>.count()</code>.</p>
+      <h2>READ · Tampil Data + Cari + Urutkan + Hitung Total</h2>
+      <p class="sub">Kode di bawah menggantikan halaman kosong awal supaya tabel <code>index.html</code> menampilkan data asli SQLite lengkap dengan pencarian, urutan harga, dan total menu.</p>
 
       <div class="cols c2">
         <div>
@@ -939,34 +1012,32 @@ pre.codebody{
               <div class="codehead-left">
                 <div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div>
                 <span class="codehead-file">app.py</span>
-                <span class="slot-tag">Baris 21-28</span>
+                <span class="slot-tag">Ganti Stub Langkah 4</span>
               </div>
               <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
             </div>
-            <pre class="codebody" data-step="4"><span class="hl-line"><span class="kw">@app.route</span>(<span class="str">'/'</span>)</span>
-<span class="hl-line"><span class="kw">def</span> <span class="fn">index</span>():</span>
-<span class="hl-line">    cari = request.args.get(<span class="str">'cari'</span>, <span class="str">''</span>)</span>
-<span class="hl-line">    urut = request.args.get(<span class="str">'urut'</span>, <span class="str">'baru'</span>)</span>
-<span class="hl-line"></span>
-<span class="hl-line">    q = Menu.query.filter(Menu.nama.contains(cari))</span>
-<span class="hl-line">    menu_list = q.order_by(Menu.harga.asc() <span class="kw">if</span> urut == <span class="str">'murah'</span> <span class="kw">else</span> Menu.id.desc()).all()</span>
-<span class="hl-line">    <span class="kw">return</span> <span class="fn">render_template</span>(<span class="str">'index.html'</span>, menu_list=menu_list, total=Menu.query.count(), cari=cari, urut=urut)</span></pre>
+            <pre class="codebody" data-step="4"><span class="hl-line"><span class="kw">@app.route</span>(<span class="str">'/'</span>)</span><span class="hl-line"><span class="kw">def</span> <span class="fn">index</span>():</span><span class="hl-line">    cari = request.args.get(<span class="str">'cari'</span>, <span class="str">''</span>)</span><span class="hl-line">    urut = request.args.get(<span class="str">'urut'</span>, <span class="str">'baru'</span>)</span><span class="hl-line"></span><span class="hl-line">    q = Menu.query.filter(Menu.nama.contains(cari))</span><span class="hl-line">    menu_list = q.order_by(Menu.harga.asc() <span class="kw">if</span> urut == <span class="str">'murah'</span> <span class="kw">else</span> Menu.id.desc()).all()</span><span class="hl-line">    <span class="kw">return</span> <span class="fn">render_template</span>(<span class="str">'index.html'</span>, menu_list=menu_list, total=Menu.query.count(), cari=cari, urut=urut)</span></pre>
             <div class="codefoot">
-              <i data-lucide="search"></i>
-              <span><code>contains(cari)</code> otomatis cocok meski ketik sebagian kata, e.g. <code>"Nasi"</code>.</span>
+              <i data-lucide="alert-triangle"></i>
+              <span>Wajib timpa (hapus) 3 baris stub <code>def index()</code> awal agar tidak ada fungsi kembar!</span>
             </div>
           </div>
 
-          <div class="check-result-box">
-            <i data-lucide="filter"></i>
-            <span><strong>3 Query Wajib Modul Terpenuhi:</strong> <code>.filter(...)</code> (Cari), <code>.order_by(...)</code> (Urutkan termurah/terbaru), dan <code>Menu.query.count()</code> (Hitung total).</span>
+          <div class="syntax-box">
+            <div class="syntax-title"><i data-lucide="search" style="width:13px;height:13px"></i>FUNGSI TIAP SYNTAX:</div>
+            <ul class="syntax-list">
+              <li><code>request.args.get('cari', '')</code> -&gt; Baca parameter URL <code>/?cari=...</code> (default string kosong).</li>
+              <li><code>.filter(Menu.nama.contains(cari))</code> -&gt; Saring menu yang namanya mengandung kata <code>cari</code>.</li>
+              <li><code>.order_by(...)</code> + <code>.all()</code> -&gt; Urutkan harga termurah (<code>asc</code>) atau terbaru (<code>desc</code>), lalu ambil hasilnya.</li>
+              <li><code>Menu.query.count()</code> -&gt; Menghitung total semua baris menu di tabel untuk badge <code>Total</code>.</li>
+            </ul>
           </div>
         </div>
 
         <div class="shotcard">
           <div class="imgwrap"><img src="./img/vscode-p09-step-04.webp" alt="Penempatan Langkah 4 READ Query" loading="lazy"></div>
           <div class="shotcap">
-            <span class="shottitle"><i data-lucide="monitor" style="width:13px;height:13px;color:var(--blue)"></i>Fungsi index() Lengkap (Baris 21-28)</span>
+            <span class="shottitle"><i data-lucide="monitor" style="width:13px;height:13px;color:var(--blue)"></i>Posisi Langkah 4 (Timpa Stub index)</span>
             <span class="shotbadge"><i data-lucide="zoom-in" style="width:11px;height:11px"></i>tekan gambar untuk memperbesar</span>
           </div>
         </div>
@@ -974,17 +1045,17 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 10: LANGKAH 05 · CREATE TAMBAH() ==================== -->
-  <section class="slide" id="s10" data-sec="Babak 3 · Langkah 05">
+  <!-- ==================== SLIDE 11: LANGKAH 05 · CREATE TAMBAH() ==================== -->
+  <section class="slide" id="s11" data-sec="Babak 3 · Langkah 05">
     <div class="content">
       <div class="step-nav-bar">
         <span class="step-pill">LANGKAH 5</span>
         <span class="step-crumb"><i data-lucide="file" style="width:12px;height:12px"></i><code>app.py</code></span>
         <span class="step-sep">&gt;</span>
-        <span class="step-action">Ketik di bawah <code># LANGKAH 5</code> (Baris 32-42)</span>
+        <span class="step-action">Tempel tepat di bawah <code># [LANGKAH 5] CREATE (TAMBAH MENU BARU)</code></span>
       </div>
-      <h2>CREATE · Tambah Menu Baru ke SQLite</h2>
-      <p class="sub">Form HTML di sebelah kiri pada <code>index.html</code> mengirim data lewat <code>POST /tambah</code>. Tangkap inputnya, buat objek <code>Menu(...)</code>, lalu <code>add</code> + <code>commit</code>.</p>
+      <h2>CREATE · Tangkap Form &amp; Simpan ke SQLite</h2>
+      <p class="sub">Form kiri di <code>index.html</code> mengirim isian ke <code>POST /tambah</code>. Kita bungkus datanya ke objek <code>Menu(...)</code> lalu simpan permanen.</p>
 
       <div class="cols c2">
         <div>
@@ -993,37 +1064,31 @@ pre.codebody{
               <div class="codehead-left">
                 <div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div>
                 <span class="codehead-file">app.py</span>
-                <span class="slot-tag">Baris 32-42</span>
+                <span class="slot-tag">Slot Langkah 5</span>
               </div>
               <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
             </div>
-            <pre class="codebody" data-step="5"><span class="hl-line"><span class="kw">@app.route</span>(<span class="str">'/tambah'</span>, methods=[<span class="str">'POST'</span>])</span>
-<span class="hl-line"><span class="kw">def</span> <span class="fn">tambah</span>():</span>
-<span class="hl-line">    baru = <span class="fn">Menu</span>(</span>
-<span class="hl-line">        nama=request.form[<span class="str">'nama'</span>],</span>
-<span class="hl-line">        harga=<span class="fn">int</span>(request.form[<span class="str">'harga'</span>]),</span>
-<span class="hl-line">        kategori=request.form[<span class="str">'kategori'</span>]</span>
-<span class="hl-line">    )</span>
-<span class="hl-line">    db.session.add(baru)</span>
-<span class="hl-line">    db.session.commit()</span>
-<span class="hl-line">    <span class="fn">flash</span>(<span class="str">'Menu berhasil disimpan ke SQLite!'</span>, <span class="str">'success'</span>)</span>
-<span class="hl-line">    <span class="kw">return</span> <span class="fn">redirect</span>(<span class="fn">url_for</span>(<span class="str">'index'</span>))</span></pre>
+            <pre class="codebody" data-step="5"><span class="hl-line"><span class="kw">@app.route</span>(<span class="str">'/tambah'</span>, methods=[<span class="str">'POST'</span>])</span><span class="hl-line"><span class="kw">def</span> <span class="fn">tambah</span>():</span><span class="hl-line">    baru = <span class="fn">Menu</span>(</span><span class="hl-line">        nama=request.form[<span class="str">'nama'</span>],</span><span class="hl-line">        harga=<span class="fn">int</span>(request.form[<span class="str">'harga'</span>]),</span><span class="hl-line">        kategori=request.form[<span class="str">'kategori'</span>]</span><span class="hl-line">    )</span><span class="hl-line">    db.session.add(baru)</span><span class="hl-line">    db.session.commit()</span><span class="hl-line">    <span class="fn">flash</span>(<span class="str">'Menu berhasil disimpan ke SQLite!'</span>, <span class="str">'success'</span>)</span><span class="hl-line">    <span class="kw">return</span> <span class="fn">redirect</span>(<span class="fn">url_for</span>(<span class="str">'index'</span>))</span></pre>
             <div class="codefoot">
               <i data-lucide="send"></i>
-              <span>Pastikan <code>harga</code> diubah memakai <code>int(...)</code> karena data form berjenis teks.</span>
+              <span><code>int(request.form['harga'])</code> mengubah teks harga dari form menjadi angka bulat.</span>
             </div>
           </div>
 
-          <div class="check-result-box">
-            <i data-lucide="circle-check"></i>
-            <span><strong>Uji Coba Live:</strong> Setelah simpan 1 menu, tekan <code>Ctrl+C</code> di terminal, jalankan lagi <code>python app.py</code>, lalu refresh browser — menu tetap ada!</span>
+          <div class="syntax-box">
+            <div class="syntax-title"><i data-lucide="circle-check" style="width:13px;height:13px"></i>FUNGSI &amp; UJI COBA LANGSUNG:</div>
+            <ul class="syntax-list">
+              <li><code>methods=['POST']</code> -&gt; Route ini khusus menerima kiriman form (<code>action="/tambah"</code>).</li>
+              <li><code>add(baru)</code> + <code>commit()</code> -&gt; Menaruh data ke antrean lalu menyimpannya ke <code>kantin.db</code>.</li>
+              <li><strong>Tes Sekarang:</strong> Tambah 1 menu di browser -&gt; matikan server (<code>Ctrl+C</code>) -&gt; jalankan lagi <code>python app.py</code> -&gt; refresh browser!</li>
+            </ul>
           </div>
         </div>
 
         <div class="shotcard">
           <div class="imgwrap"><img src="./img/vscode-p09-step-05.webp" alt="Penempatan Langkah 5 tambah()" loading="lazy"></div>
           <div class="shotcap">
-            <span class="shottitle"><i data-lucide="monitor" style="width:13px;height:13px;color:var(--accent)"></i>Route CREATE (Baris 32-42)</span>
+            <span class="shottitle"><i data-lucide="monitor" style="width:13px;height:13px;color:var(--accent)"></i>Posisi Langkah 5 di app.py</span>
             <span class="shotbadge"><i data-lucide="zoom-in" style="width:11px;height:11px"></i>tekan gambar untuk memperbesar</span>
           </div>
         </div>
@@ -1031,17 +1096,17 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 11: LANGKAH 06 · UPDATE EDIT() ==================== -->
-  <section class="slide" id="s11" data-sec="Babak 3 · Langkah 06">
+  <!-- ==================== SLIDE 12: LANGKAH 06 · UPDATE EDIT() ==================== -->
+  <section class="slide" id="s12" data-sec="Babak 3 · Langkah 06">
     <div class="content">
       <div class="step-nav-bar">
         <span class="step-pill">LANGKAH 6</span>
         <span class="step-crumb"><i data-lucide="file" style="width:12px;height:12px"></i><code>app.py</code></span>
         <span class="step-sep">&gt;</span>
-        <span class="step-action">Ketik di bawah <code># LANGKAH 6</code> (Baris 46-56)</span>
+        <span class="step-action">Tempel tepat di bawah <code># [LANGKAH 6] UPDATE (EDIT MENU)</code></span>
       </div>
       <h2>UPDATE · Ambil Data Lewat <code>db.get_or_404</code> &amp; Ubah</h2>
-      <p class="sub">Saat klik tombol <strong>Edit</strong> (<code>GET</code>), tampilkan form <code>edit.html</code> terisi data lama. Saat tombol Simpan ditekan (<code>POST</code>), ubah atribut lalu cukup <code>commit()</code>.</p>
+      <p class="sub">1 fungsi ini menangani dua tugas sekaligus: buka halaman form edit terisi data lama (<code>GET</code>) dan simpan perubahan saat tombol ditekan (<code>POST</code>).</p>
 
       <div class="cols c2">
         <div>
@@ -1050,32 +1115,31 @@ pre.codebody{
               <div class="codehead-left">
                 <div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div>
                 <span class="codehead-file">app.py</span>
-                <span class="slot-tag">Baris 46-56</span>
+                <span class="slot-tag">Slot Langkah 6</span>
               </div>
               <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
             </div>
-            <pre class="codebody" data-step="6"><span class="hl-line"><span class="kw">@app.route</span>(<span class="str">'/edit/&lt;int:id&gt;'</span>, methods=[<span class="str">'GET'</span>, <span class="str">'POST'</span>])</span>
-<span class="hl-line"><span class="kw">def</span> <span class="fn">edit</span>(id):</span>
-<span class="hl-line">    menu = db.get_or_404(Menu, id)</span>
-<span class="hl-line">    <span class="kw">if</span> request.method == <span class="str">'POST'</span>:</span>
-<span class="hl-line">        menu.nama = request.form[<span class="str">'nama'</span>]</span>
-<span class="hl-line">        menu.harga = <span class="fn">int</span>(request.form[<span class="str">'harga'</span>])</span>
-<span class="hl-line">        menu.kategori = request.form[<span class="str">'kategori'</span>]</span>
-<span class="hl-line">        db.session.commit()</span>
-<span class="hl-line">        <span class="fn">flash</span>(<span class="str">'Menu berhasil diperbarui!'</span>, <span class="str">'success'</span>)</span>
-<span class="hl-line">        <span class="kw">return</span> <span class="fn">redirect</span>(<span class="fn">url_for</span>(<span class="str">'index'</span>))</span>
-<span class="hl-line">    <span class="kw">return</span> <span class="fn">render_template</span>(<span class="str">'edit.html'</span>, menu=menu)</span></pre>
+            <pre class="codebody" data-step="6"><span class="hl-line"><span class="kw">@app.route</span>(<span class="str">'/edit/&lt;int:id&gt;'</span>, methods=[<span class="str">'GET'</span>, <span class="str">'POST'</span>])</span><span class="hl-line"><span class="kw">def</span> <span class="fn">edit</span>(id):</span><span class="hl-line">    menu = db.get_or_404(Menu, id)</span><span class="hl-line">    <span class="kw">if</span> request.method == <span class="str">'POST'</span>:</span><span class="hl-line">        menu.nama = request.form[<span class="str">'nama'</span>]</span><span class="hl-line">        menu.harga = <span class="fn">int</span>(request.form[<span class="str">'harga'</span>])</span><span class="hl-line">        menu.kategori = request.form[<span class="str">'kategori'</span>]</span><span class="hl-line">        db.session.commit()</span><span class="hl-line">        <span class="fn">flash</span>(<span class="str">'Menu berhasil diperbarui!'</span>, <span class="str">'success'</span>)</span><span class="hl-line">        <span class="kw">return</span> <span class="fn">redirect</span>(<span class="fn">url_for</span>(<span class="str">'index'</span>))</span><span class="hl-line">    <span class="kw">return</span> <span class="fn">render_template</span>(<span class="str">'edit.html'</span>, menu=menu)</span></pre>
             <div class="codefoot">
               <i data-lucide="shield-check"></i>
-              <span><code>db.get_or_404(Menu, id)</code> otomatis memberi halaman 404 rapi jika ID tidak ada.</span>
+              <span>Perhatikan: saat mengedit objek yang sudah ada, kita <strong>tidak perlu</strong> memanggil <code>add()</code> lagi.</span>
             </div>
+          </div>
+
+          <div class="syntax-box">
+            <div class="syntax-title"><i data-lucide="info" style="width:13px;height:13px"></i>FUNGSI TIAP SYNTAX:</div>
+            <ul class="syntax-list">
+              <li><code>&lt;int:id&gt;</code> -&gt; Menangkap angka ID dari URL, contoh <code>/edit/1</code> -&gt; <code>id = 1</code>.</li>
+              <li><code>db.get_or_404(Menu, id)</code> -&gt; Cari Menu berdasarkan ID; jika ID tak ada, otomatis kirim halaman 404.</li>
+              <li><code>if request.method == 'POST':</code> -&gt; Jalan hanya saat tombol <em>Simpan Perubahan</em> di <code>edit.html</code> diklik.</li>
+            </ul>
           </div>
         </div>
 
         <div class="shotcard">
           <div class="imgwrap"><img src="./img/vscode-p09-step-06.webp" alt="Penempatan Langkah 6 edit()" loading="lazy"></div>
           <div class="shotcap">
-            <span class="shottitle"><i data-lucide="monitor" style="width:13px;height:13px;color:var(--teal)"></i>Route UPDATE (Baris 46-56)</span>
+            <span class="shottitle"><i data-lucide="monitor" style="width:13px;height:13px;color:var(--teal)"></i>Posisi Langkah 6 di app.py</span>
             <span class="shotbadge"><i data-lucide="zoom-in" style="width:11px;height:11px"></i>tekan gambar untuk memperbesar</span>
           </div>
         </div>
@@ -1083,17 +1147,17 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 12: LANGKAH 07 · DELETE HAPUS() ==================== -->
-  <section class="slide" id="s12" data-sec="Babak 3 · Langkah 07">
+  <!-- ==================== SLIDE 13: LANGKAH 07 · DELETE HAPUS() ==================== -->
+  <section class="slide" id="s13" data-sec="Babak 3 · Langkah 07">
     <div class="content">
       <div class="step-nav-bar">
         <span class="step-pill">LANGKAH 7</span>
         <span class="step-crumb"><i data-lucide="file" style="width:12px;height:12px"></i><code>app.py</code></span>
         <span class="step-sep">&gt;</span>
-        <span class="step-action">Ketik di bawah <code># LANGKAH 7</code> (Baris 60-66)</span>
+        <span class="step-action">Tempel tepat di bawah <code># [LANGKAH 7] DELETE (HAPUS MENU)</code></span>
       </div>
-      <h2>DELETE · Hapus 1 Baris Lewat <code>POST /hapus/&lt;id&gt;</code></h2>
-      <p class="sub">Tombol <strong>Hapus</strong> di tabel memakai <code>&lt;form method="POST"&gt;</code> agar penghapusan data lebih aman dibandingkan URL <code>GET</code> biasa.</p>
+      <h2>DELETE · Hapus 1 Baris Menu dengan Aman</h2>
+      <p class="sub">Tombol <strong>Hapus</strong> di tabel memakai <code>&lt;form method="POST"&gt;</code> + popup konfirmasi supaya data tidak sengaja terhapus hanya karena URL terbuka.</p>
 
       <div class="cols c2">
         <div>
@@ -1102,33 +1166,30 @@ pre.codebody{
               <div class="codehead-left">
                 <div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div>
                 <span class="codehead-file">app.py</span>
-                <span class="slot-tag">Baris 60-66</span>
+                <span class="slot-tag">Slot Langkah 7</span>
               </div>
               <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
             </div>
-            <pre class="codebody" data-step="7"><span class="hl-line"><span class="kw">@app.route</span>(<span class="str">'/hapus/&lt;int:id&gt;'</span>, methods=[<span class="str">'POST'</span>])</span>
-<span class="hl-line"><span class="kw">def</span> <span class="fn">hapus</span>(id):</span>
-<span class="hl-line">    menu = db.get_or_404(Menu, id)</span>
-<span class="hl-line">    db.session.delete(menu)</span>
-<span class="hl-line">    db.session.commit()</span>
-<span class="hl-line">    <span class="fn">flash</span>(<span class="str">'Menu berhasil dihapus!'</span>, <span class="str">'info'</span>)</span>
-<span class="hl-line">    <span class="kw">return</span> <span class="fn">redirect</span>(<span class="fn">url_for</span>(<span class="str">'index'</span>))</span></pre>
+            <pre class="codebody" data-step="7"><span class="hl-line"><span class="kw">@app.route</span>(<span class="str">'/hapus/&lt;int:id&gt;'</span>, methods=[<span class="str">'POST'</span>])</span><span class="hl-line"><span class="kw">def</span> <span class="fn">hapus</span>(id):</span><span class="hl-line">    menu = db.get_or_404(Menu, id)</span><span class="hl-line">    db.session.delete(menu)</span><span class="hl-line">    db.session.commit()</span><span class="hl-line">    <span class="fn">flash</span>(<span class="str">'Menu berhasil dihapus!'</span>, <span class="str">'info'</span>)</span><span class="hl-line">    <span class="kw">return</span> <span class="fn">redirect</span>(<span class="fn">url_for</span>(<span class="str">'index'</span>))</span></pre>
             <div class="codefoot">
               <i data-lucide="circle-check"></i>
-              <span>Selamat! Aplikasi Kantin SQLite lengkap (CRUD + Search + Urutkan + Count) selesai!</span>
+              <span>Selesai! Seluruh aplikasi Kantin SQLite (C-R-U-D + Search + Order + Count) sudah lengkap.</span>
             </div>
           </div>
 
-          <div class="check-result-box">
-            <i data-lucide="sparkles"></i>
-            <span><strong>Ringkasan Hafalan Session:</strong> Tambah = <code>add()</code> + <code>commit()</code> · Edit = ubah field + <code>commit()</code> · Hapus = <code>delete()</code> + <code>commit()</code>.</span>
+          <div class="syntax-box">
+            <div class="syntax-title"><i data-lucide="sparkles" style="width:13px;height:13px"></i>FUNGSI &amp; VERIFIKASI AKHIR:</div>
+            <ul class="syntax-list">
+              <li><code>db.session.delete(menu)</code> -&gt; Tandai objek <code>menu</code> agar dihapus saat <code>commit()</code> dijalankan.</li>
+              <li><strong>Uji Coba Penuh:</strong> Tambah 3 menu -&gt; ketik di kotak <em>Cari</em> -&gt; ubah urutan <em>Harga Termurah</em> -&gt; klik <em>Edit</em> -&gt; klik <em>Hapus</em>!</li>
+            </ul>
           </div>
         </div>
 
         <div class="shotcard">
           <div class="imgwrap"><img src="./img/vscode-p09-step-07.webp" alt="Penempatan Langkah 7 hapus()" loading="lazy"></div>
           <div class="shotcap">
-            <span class="shottitle"><i data-lucide="monitor" style="width:13px;height:13px;color:var(--amber)"></i>Route DELETE (Baris 60-66)</span>
+            <span class="shottitle"><i data-lucide="monitor" style="width:13px;height:13px;color:var(--amber)"></i>Posisi Langkah 7 (Baris __main__ aman)</span>
             <span class="shotbadge"><i data-lucide="zoom-in" style="width:11px;height:11px"></i>tekan gambar untuk memperbesar</span>
           </div>
         </div>
@@ -1136,27 +1197,19 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 13: BONUS RELASI & CLOUD ==================== -->
-  <section class="slide" id="s13" data-sec="Babak 4 · Bonus & Cloud">
+  <!-- ==================== SLIDE 14: BONUS RELASI & CLOUD ==================== -->
+  <section class="slide" id="s14" data-sec="Babak 4 · Bonus & Cloud">
     <div class="content">
       <div class="kick"><i data-lucide="cloud" style="width:14px;height:14px"></i>Babak 4 · Upgrade Nilai Maksimal &amp; Siap Cloud</div>
       <h2>Tambah Relasi <code>ForeignKey</code> &amp; Jembatan Cloud Supabase</h2>
-      <p class="sub">Setelah aplikasi 1 tabelmu berjalan mulus, dua peningkatan kecil ini membuat skema tugasmu memenuhi rubrik relasi 100% dan siap online nanti.</p>
+      <p class="sub">Setelah aplikasi 1 tabelmu berjalan mulus, dua tambahan ringkas ini membuat skema tugasmu memenuhi rubrik relasi 100% dan siap online nanti.</p>
 
       <div class="cols c2">
         <div class="card">
           <h3 style="display:flex;align-items:center;gap:6px"><i data-lucide="link" style="width:16px;height:16px;color:var(--accent)"></i>Bonus 1 · Upgrade Jadi 2 Tabel Berelasi</h3>
           <p style="margin-bottom:6px">Untuk tugas <strong>Data Mahasiswa</strong> (rubrik Model 20% = <em>Lengkap, relasi</em>), sambungkan <code>Mahasiswa</code> ke tabel induk <code>Prodi</code> lewat <code>ForeignKey</code>:</p>
           <div class="codebox" style="margin:0">
-            <pre class="codebody" style="max-height:175px"><span class="kw">class</span> <span class="fn">Prodi</span>(db.Model):
-    id = db.Column(db.Integer, primary_key=<span class="num">True</span>)
-    nama = db.Column(db.String(<span class="num">80</span>), unique=<span class="num">True</span>)
-
-<span class="kw">class</span> <span class="fn">Mahasiswa</span>(db.Model):
-    id = db.Column(db.Integer, primary_key=<span class="num">True</span>)
-    nim = db.Column(db.String(<span class="num">20</span>), unique=<span class="num">True</span>)
-    nama = db.Column(db.String(<span class="num">100</span>), nullable=<span class="num">False</span>)
-    prodi_id = db.Column(db.Integer, db.ForeignKey(<span class="str">'prodi.id'</span>))</pre>
+            <pre class="codebody" style="max-height:175px"><span class="code-ln"><span class="kw">class</span> <span class="fn">Prodi</span>(db.Model):</span><span class="code-ln">    id = db.Column(db.Integer, primary_key=<span class="num">True</span>)</span><span class="code-ln">    nama = db.Column(db.String(<span class="num">80</span>), unique=<span class="num">True</span>)</span><span class="code-ln"></span><span class="code-ln"><span class="kw">class</span> <span class="fn">Mahasiswa</span>(db.Model):</span><span class="code-ln">    id = db.Column(db.Integer, primary_key=<span class="num">True</span>)</span><span class="code-ln">    nim = db.Column(db.String(<span class="num">20</span>), unique=<span class="num">True</span>)</span><span class="code-ln">    nama = db.Column(db.String(<span class="num">100</span>), nullable=<span class="num">False</span>)</span><span class="code-ln">    prodi_id = db.Column(db.Integer, db.ForeignKey(<span class="str">'prodi.id'</span>))</span></pre>
           </div>
         </div>
 
@@ -1164,74 +1217,79 @@ pre.codebody{
           <h3 style="display:flex;align-items:center;gap:6px"><i data-lucide="cloud" style="width:16px;height:16px;color:var(--blue)"></i>Bonus 2 · Pindah ke Supabase Saat Deploy</h3>
           <p style="margin-bottom:6px">Di laptop pakai file lokal <code>sqlite:///kantin.db</code>. Saat nanti deploy ke Vercel/Render (serverless tidak menyimpan file lokal), cukup ubah <strong>1 baris URI koneksi</strong>:</p>
           <div class="codebox" style="margin:0">
-            <pre class="codebody" style="max-height:175px"><span class="cm"># Lokal di Laptop (Praktikum P09):</span>
-app.config[<span class="str">'SQLALCHEMY_DATABASE_URI'</span>] = <span class="str">'sqlite:///kantin.db'</span>
-
-<span class="cm"># Cloud PostgreSQL Supabase (Deploy):</span>
-app.config[<span class="str">'SQLALCHEMY_DATABASE_URI'</span>] = os.getenv(<span class="str">'DATABASE_URL'</span>)</pre>
+            <pre class="codebody" style="max-height:175px"><span class="code-ln"><span class="cm"># Lokal di Laptop (Praktikum P09):</span></span><span class="code-ln">app.config[<span class="str">'SQLALCHEMY_DATABASE_URI'</span>] = <span class="str">'sqlite:///kantin.db'</span></span><span class="code-ln"></span><span class="code-ln"><span class="cm"># Cloud PostgreSQL Supabase (Deploy):</span></span><span class="code-ln">app.config[<span class="str">'SQLALCHEMY_DATABASE_URI'</span>] = os.getenv(<span class="str">'DATABASE_URL'</span>)</span></pre>
           </div>
           <div class="check-result-box" style="margin-top:8px">
             <i data-lucide="sparkles"></i>
-            <span>Seluruh kode <strong>Model, add(), commit(), filter(), order_by()</strong> tidak perlu diubah sedikit pun saat bermigrasi ke PostgreSQL!</span>
+            <span>Semua kode <strong>Model, add(), commit(), filter(), order_by()</strong> tidak perlu diubah sedikit pun saat pindah ke PostgreSQL!</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SLIDE 14: FRESHMEN SHIELD (4 ERROR KLASIK) ==================== -->
-  <section class="slide" id="s14" data-sec="Babak 4 · Debugging">
+  <!-- ==================== SLIDE 15: FRESHMEN SHIELD (5 ERROR KLASIK) ==================== -->
+  <section class="slide" id="s15" data-sec="Babak 4 · Debugging">
     <div class="content">
       <div class="kick"><i data-lucide="shield-alert" style="width:14px;height:14px"></i>Babak 4 · Freshmen Shield (Anti-Panik di Lab)</div>
-      <h2>4 Error Klasik SQLite &amp; Solusi Kilatnya</h2>
-      <p class="sub">Hampir semua bug praktikum SQLAlchemy berasal dari 4 hal ini. Cocokkan pesan error terminalmu dengan kartu perbaikan di bawah.</p>
+      <h2>5 Error Klasik Pemula &amp; Solusi Kilatnya</h2>
+      <p class="sub">Kalau muncul error merah di terminal atau browser saat praktikum, cocokkan langsung dengan panduan perbaikan di bawah ini.</p>
 
       <div class="shield-grid">
         <div class="shield-card">
           <div class="shield-top">
-            <span class="shield-err">OperationalError: no such table: menu</span>
-            <span class="shield-badge">Paling Sering #1</span>
+            <span class="shield-err">AssertionError: overwriting endpoint 'index'</span>
+            <span class="shield-badge">Langkah 4</span>
           </div>
-          <p class="shield-why">File <code>kantin.db</code> belum berisi tabel terbaru atau lupa panggil <code>db.create_all()</code>.</p>
-          <code class="shield-fix">Hapus file instance/kantin.db jika habis ubah kolom, lalu jalankan ulang python app.py</code>
+          <p class="shield-why">Kamu menempel kode Langkah 4 tapi lupa menghapus 3 baris stub <code>def index()</code> awal.</p>
+          <code class="shield-fix">Hapus fungsi def index() stub yang lama sehingga hanya ada 1 def index()!</code>
         </div>
 
         <div class="shield-card">
           <div class="shield-top">
-            <span class="shield-err">Klik Simpan / Edit / Hapus tapi data tidak berubah</span>
-            <span class="shield-badge">Paling Sering #2</span>
+            <span class="shield-err">OperationalError: no such table: menu</span>
+            <span class="shield-badge">Langkah 3</span>
           </div>
-          <p class="shield-why">Transaksi hanya ada di memori sementara karena lupa memanggil commit.</p>
-          <code class="shield-fix">Tambahkan baris db.session.commit() setelah add(), ubah atribut, atau delete()</code>
+          <p class="shield-why">Lupa menempel <code>db.create_all()</code> atau habis mengubah kolom Model tapi <code>kantin.db</code> lama masih tersimpan.</p>
+          <code class="shield-fix">Hapus file instance/kantin.db lalu jalankan ulang python app.py</code>
+        </div>
+
+        <div class="shield-card">
+          <div class="shield-top">
+            <span class="shield-err">Simpan / Edit / Hapus berhasil tapi tabel tidak berubah</span>
+            <span class="shield-badge">Lupa Commit</span>
+          </div>
+          <p class="shield-why">Transaksi baru tertahan di memori sementara SQLAlchemy karena belum dikunci ke disk.</p>
+          <code class="shield-fix">Tambahkan baris db.session.commit() di akhir tambah(), edit(), hapus()</code>
         </div>
 
         <div class="shield-card">
           <div class="shield-top">
             <span class="shield-err">RuntimeError: Working outside of application context</span>
-            <span class="shield-badge">Context Error</span>
+            <span class="shield-badge">Langkah 3</span>
           </div>
-          <p class="shield-why"><code>db.create_all()</code> dipanggil langsung tanpa blok <code>app_context()</code>.</p>
-          <code class="shield-fix">Bungkus dengan: with app.app_context(): db.create_all()</code>
+          <p class="shield-why">Menulis <code>db.create_all()</code> langsung tanpa blok <code>with app.app_context():</code>.</p>
+          <code class="shield-fix">Bungkus seperti Langkah 3: with app.app_context(): db.create_all()</code>
         </div>
 
-        <div class="shield-card">
+        <div class="shield-card" style="grid-column:span 2">
           <div class="shield-top">
-            <span class="shield-err">ValueError: invalid literal for int()</span>
-            <span class="shield-badge">Input Error</span>
+            <span class="shield-err">ValueError: invalid literal for int() / BuildError / Tidak terhubung ke Flask</span>
+            <span class="shield-badge">Cek Server &amp; Input</span>
           </div>
-          <p class="shield-why">Kolom angka (<code>harga</code> / <code>angkatan</code>) dikirim teks kosong atau bukan angka.</p>
-          <code class="shield-fix">Pastikan input HTML memakai type="number" dan required sebelum int(...)</code>
+          <p class="shield-why">Pastikan input angka HTML memakai <code>type="number"</code>, jangan ubah nama fungsi <code>index()</code>, dan pastikan terminal <code>(.venv)</code> menjalankan <code>python app.py</code> tanpa error merah.</p>
+          <code class="shield-fix">Cek terminal: pastikan muncul "* Running on http://127.0.0.1:5000" lalu tekan Ctrl+F5 (Hard Refresh) di browser</code>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SLIDE 15: RUBRIK & TUGAS MAHASISWA ==================== -->
-  <section class="slide" id="s15" data-sec="Babak 5 · Tugas Lab">
+  <!-- ==================== SLIDE 16: RUBRIK & TUGAS MAHASISWA ==================== -->
+  <section class="slide" id="s16" data-sec="Babak 5 · Tugas Lab">
     <div class="content">
       <div class="kick"><i data-lucide="list-checks" style="width:14px;height:14px"></i>Babak 5 · Rubrik Penilaian &amp; Tugas Mandiri</div>
       <h2>Tugas: CRUD Data Mahasiswa (SQLite + Template Inheritance)</h2>
-      <p class="sub">Ubah konsep menu kantin menjadi aplikasi pengelolaan <strong>Data Mahasiswa</strong> (<code>NIM</code>, <code>Nama</code>, <code>Program Studi</code>, <code>Angkatan</code>) dengan pencarian &amp; pengurutan.</p>
+      <p class="sub">Terapkan pola yang sama untuk membuat aplikasi pengelolaan <strong>Data Mahasiswa</strong> (<code>NIM</code>, <code>Nama</code>, <code>Program Studi</code>, <code>Angkatan</code>) lengkap dengan pencarian &amp; filter.</p>
 
       <div class="cols c2">
         <div class="card">
@@ -1268,21 +1326,21 @@ app.config[<span class="str">'SQLALCHEMY_DATABASE_URI'</span>] = os.getenv(<span
             <label class="chkitem"><input type="checkbox" onchange="updateTaskChk()"><span>Uji restart server &amp; hapus folder <code>.venv</code> sebelum ZIP!</span></label>
           </div>
 
-          <div class="check-result-box" style="margin-top:8px;background:#FFFBEB;border-color:#FDE68A;color:#92400E">
-            <i data-lucide="alert-triangle" style="color:#D97706"></i>
-            <span><strong>Pengumpulan:</strong> Jangan ikutkan folder <code>.venv</code> ke file ZIP (ukurannya puluhan MB). Cukup sertakan <code>app.py</code>, <code>templates/</code>, <code>static/</code>, dan <code>requirements.txt</code>.</span>
+          <div class="check-result-box warn-box" style="margin-top:8px">
+            <i data-lucide="alert-triangle"></i>
+            <span><strong>Pengumpulan LMS:</strong> Jangan ikutkan folder <code>.venv</code> ke file ZIP (ukurannya puluhan MB). Cukup sertakan <code>app.py</code>, <code>templates/</code>, <code>static/</code>, dan <code>requirements.txt</code>.</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SLIDE 16: KUIS CEPAT & REKAP ==================== -->
-  <section class="slide" id="s16" data-sec="Babak 5 · Kuis & Penutup">
+  <!-- ==================== SLIDE 17: KUIS CEPAT & REKAP ==================== -->
+  <section class="slide" id="s17" data-sec="Babak 5 · Kuis & Penutup">
     <div class="content">
       <div class="kick"><i data-lucide="help-circle" style="width:14px;height:14px"></i>Babak 5 · Cek Pemahaman &amp; Penutup</div>
       <h2>Kuis Cepat 4 Soal &amp; Rekapitulasi P09</h2>
-      <p class="sub">Uji ingatanmu setelah mengetik kode dari awal hingga selesai hari ini, lalu simak ringkasan materi berikutnya.</p>
+      <p class="sub">Uji ingatanmu setelah menyelesaikan ketujuh langkah hari ini, lalu simak materi pertemuan berikutnya.</p>
 
       <div class="cols c2" style="align-items:start">
         <div class="quizbox">
@@ -1324,7 +1382,7 @@ app.config[<span class="str">'SQLALCHEMY_DATABASE_URI'</span>] = os.getenv(<span
     <i data-lucide="chevron-left"></i>
   </button>
   <div class="count">
-    <span id="curNum">01</span> / <span id="totNum">16</span>
+    <span id="curNum">01</span> / <span id="totNum">17</span>
     <span class="seclabel" id="secLabel">Pembuka</span>
   </div>
   <button class="dock-btn" id="nextBtn" type="button" title="Slide Berikutnya (Panah Kanan)" aria-label="Slide Berikutnya">
@@ -1368,6 +1426,8 @@ const T = {
       { c:'out', t:'(.venv) PS>  # lingkungan virtual aktif', k:'hi' },
       { c:'cmd', t:'pip install -r requirements.txt' },
       { c:'out', t:'Successfully installed Flask-3.1.3 Flask-SQLAlchemy-3.1.1', k:'ok' },
+      { c:'cmd', t:'python app.py' },
+      { c:'out', t:'* Running on http://127.0.0.1:5000 (buka di browser, lalu code .)', k:'hi' },
       { c:'cmd', t:'code .' }
     ],
     nix: [
@@ -1379,21 +1439,23 @@ const T = {
       { c:'out', t:'(.venv) $  # lingkungan virtual aktif', k:'hi' },
       { c:'cmd', t:'pip install -r requirements.txt' },
       { c:'out', t:'Successfully installed Flask-3.1.3 Flask-SQLAlchemy-3.1.1', k:'ok' },
+      { c:'cmd', t:'python3 app.py' },
+      { c:'out', t:'* Running on http://127.0.0.1:5000 (buka di browser, lalu code .)', k:'hi' },
       { c:'cmd', t:'code .' }
     ]
   },
   'term-db': {
     win: [
       { c:'cmd', t:'python app.py' },
-      { c:'out', t:'* Serving Flask app \'app\'', k:'hi' },
+      { c:'out', t:"* Serving Flask app 'app'", k:'hi' },
       { c:'out', t:'* Running on http://127.0.0.1:5000', k:'ok' },
-      { c:'out', t:'Database instance/kantin.db otomatis terbuat!', k:'ok' }
+      { c:'out', t:'File instance/kantin.db otomatis terbuat di Explorer kiri!', k:'ok' }
     ],
     nix: [
       { c:'cmd', t:'python3 app.py' },
-      { c:'out', t:'* Serving Flask app \'app\'', k:'hi' },
+      { c:'out', t:"* Serving Flask app 'app'", k:'hi' },
       { c:'out', t:'* Running on http://127.0.0.1:5000', k:'ok' },
-      { c:'out', t:'Database instance/kantin.db otomatis terbuat!', k:'ok' }
+      { c:'out', t:'File instance/kantin.db otomatis terbuat di Explorer kiri!', k:'ok' }
     ]
   }
 };
@@ -1549,21 +1611,21 @@ function showOrmOp(idx, btn){
 showOrmOp(0, null);
 
 /* ========================================================
-   WIDGET 3: DB SESSION EXPLORER (SLIDE 8)
+   WIDGET 3: DB SESSION EXPLORER (SLIDE 9)
    ======================================================== */
 const SESS_NOTES = [
-  'add(): Dipakai hanya saat membuat baris baru (CREATE). Saat EDIT data yang sudah diambil dari DB, cukup ubah field lalu langsung commit()!',
+  'add(): Dipakai hanya saat membuat baris baru (CREATE). Saat EDIT data yang sudah ada, cukup ubah field lalu langsung commit()!',
   'commit(): Titik final transaksi! SQLAlchemy mengeksekusi penulisan permanen ke kantin.db. Lupa memanggil commit() adalah penyebab utama data tidak tersimpan.',
   'delete(): Menandai objek dari db.get_or_404(Menu, id) agar dihapus permanen saat commit() dipanggil berikutnya.'
 ];
 function showSess(i, card){
-  $$('#s8 .sess-card').forEach(c => c.classList.remove('on'));
+  $$('#s9 .sess-card').forEach(c => c.classList.remove('on'));
   if(card) card.classList.add('on');
   $('#sess-detail').textContent = SESS_NOTES[i];
 }
 
 /* ========================================================
-   WIDGET 4: RUBRIK, QUIZ & CHECKLIST (SLIDE 15 & 16)
+   WIDGET 4: RUBRIK, QUIZ & CHECKLIST (SLIDE 16 & 17)
    ======================================================== */
 const RUBRIK_NOTES = [
   'Konfigurasi DB (20%): SQLALCHEMY_DATABASE_URI tersetel benar dan file .db otomatis tercipta.',
@@ -1628,7 +1690,7 @@ function renderQuiz(reset){
     $('#q-no').textContent = 'Hasil Evaluasi Kuis P09';
     $('#q-dots').innerHTML = QUIZ.map((_, i) => `<span style="width:8px;height:8px;border-radius:50%;background:${qMarks[i] ? '#16A34A' : '#DC2626'}"></span>`).join('');
     $('#q-text').innerHTML = `<span style="font-size:20px;font-family:var(--disp);color:#059669">Skor Kamu: ${qScore} / ${QUIZ.length}</span>`;
-    $('#q-options').innerHTML = `<p style="grid-column:span 2;font:400 12.5px/1.5 var(--sans);color:var(--dim)">${qScore >= 3 ? 'Mantap! Konsep SQLite, ORM, CRUD session commit, dan query filtering sudah kamu kuasai.' : 'Bagus! Coba tinjau ulang Slide 8 (Session) dan Slide 9-12 (CRUD).'}</p>`;
+    $('#q-options').innerHTML = `<p style="grid-column:span 2;font:400 12.5px/1.5 var(--sans);color:var(--dim)">${qScore >= 3 ? 'Mantap! Konsep SQLite, ORM, CRUD session commit, dan query filtering sudah kamu kuasai.' : 'Bagus! Coba tinjau ulang Slide 9 (Session) dan Slide 10-13 (CRUD).'}</p>`;
     $('#q-footer').innerHTML = '<button class="sim-btn" type="button" onclick="renderQuiz(true)">Ulangi Kuis</button>';
     return;
   }
@@ -1700,10 +1762,10 @@ const totalSlides = slides.length;
 let curSlide = 0;
 let fitTimer = null;
 
-let t4Done = false, t7Done = false;
+let t4Done = false, t8Done = false;
 const HOOKS = {
   s4(){ if(!t4Done){ t4Done = true; runTerm('term-setup', true); } },
-  s7(){ if(!t7Done){ t7Done = true; runTerm('term-db', true); } }
+  s8(){ if(!t8Done){ t8Done = true; runTerm('term-db', true); } }
 };
 
 function fitActive(){
@@ -1798,8 +1860,12 @@ document.addEventListener('fullscreenchange', updateFsUI);
 document.addEventListener('webkitfullscreenchange', updateFsUI);
 
 function copyCode(btn){
-  const box = btn.closest('.codebox');
-  const code = box.querySelector('pre.codebody').innerText;
+  const pre = btn.closest('.codebox').querySelector('pre.codebody');
+  const rows = pre.querySelectorAll('.hl-line, .code-ln');
+  const code = (rows.length
+    ? Array.from(rows).map(el => el.textContent).join('\n')
+    : pre.textContent
+  ).replace(/\u00a0/g, ' ').replace(/\n{3,}/g, '\n\n').replace(/^\n+|\n+$/g, '');
   navigator.clipboard.writeText(code).then(() => {
     const orig = btn.innerHTML;
     btn.innerHTML = '<i data-lucide="check" style="width:11px;height:11px"></i>Tersalin!';
