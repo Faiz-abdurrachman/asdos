@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>P11 · Django: Autentikasi &amp; User Management — Deck Praktikum Interaktif</title>
-<meta name="description" content="Deck praktikum Pemrograman Web P11 (Modul P12) — Autentikasi Django: LOGIN_URL, UserCreationForm, Register, Login, Logout POST, @login_required Dashboard & Profile.">
+<meta name="description" content="Deck praktikum Pemrograman Web P11 (Modul P12) ramah pemula — Analogi Login & Session, Simulator Hashing Password PBKDF2, CSRF, LOGIN_URL, Register, Login, Logout POST, @login_required & perbandingan Auth Flask vs Django.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +49,9 @@ const ICONS={
   "eye-off":"<path d='M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49'/><path d='M14.084 14.158a3 3 0 0 1-4.242-4.242'/><path d='M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143'/><path d='m2 2 20 20'/>",
   "info":"<circle cx='12' cy='12' r='10'/><path d='M12 16v-4'/><path d='M12 8h.01'/>",
   "help-circle":"<circle cx='12' cy='12' r='10'/><path d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'/><path d='M12 17h.01'/>",
-  "alert-triangle":"<path d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z'/><path d='M12 9v4'/><path d='M12 17h.01'/>"
+  "alert-triangle":"<path d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z'/><path d='M12 9v4'/><path d='M12 17h.01'/>",
+  "scale":"<path d='m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z'/><path d='m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z'/><path d='M7 21h10'/><path d='M12 3v18'/><path d='M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2'/>",
+  "server":"<rect width='20' height='8' x='2' y='2' rx='2' ry='2'/><rect width='20' height='8' x='2' y='14' rx='2' ry='2'/><line x1='6' x2='6.01' y1='6' y2='6'/><line x1='6' x2='6.01' y1='18' y2='18'/>"
 };
 window.lucide={createIcons:function(){
 document.querySelectorAll('i[data-lucide]').forEach(function(el){
@@ -165,7 +167,7 @@ html,body{
 }
 .dock-btn:hover{transform:scale(1.08);box-shadow:0 6px 14px rgba(225,29,72,.18)}
 .dock-btn svg{width:16px;height:16px}
-.count{font:600 12px/1 var(--mono);color:var(--dim);padding:0 8px;min-width:118px;text-align:center}
+.count{font:600 12px/1 var(--mono);color:var(--dim);padding:0 8px;min-width:128px;text-align:center}
 .count .seclabel{display:block;margin-top:3px;font:600 10px/1 var(--sans);color:var(--faint)}
 
 #deck{position:relative;width:100%;height:100dvh;display:grid;place-items:center;z-index:1}
@@ -185,7 +187,7 @@ html,body{
 }
 h1{font:700 clamp(24px,3.1vw,37px)/1.14 var(--disp);letter-spacing:-0.03em;color:var(--ink);margin-bottom:10px}
 h2{font:700 clamp(18px,2.05vw,24px)/1.2 var(--disp);letter-spacing:-0.02em;color:var(--ink);margin-bottom:6px}
-p.sub{font:400 clamp(12.5px,1.2vw,14px)/1.45 var(--sans);color:var(--dim);margin-bottom:10px;max-width:900px}
+p.sub{font:400 clamp(12.5px,1.2vw,14px)/1.45 var(--sans);color:var(--dim);margin-bottom:10px;max-width:920px}
 code{font-family:var(--mono);font-size:.9em;background:rgba(190,18,60,0.08);padding:1px 5px;border-radius:4px;color:var(--accent-dark)}
 
 .step-nav-bar{display:flex;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap}
@@ -205,10 +207,10 @@ code{font-family:var(--mono);font-size:.9em;background:rgba(190,18,60,0.08);padd
   backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
   border:1px solid var(--glass-bd);border-radius:var(--rad);
   box-shadow:var(--out-sh),var(--inner-light);
-  padding:14px 17px;display:flex;flex-direction:column;justify-content:flex-start;min-width:0;
+  padding:13px 16px;display:flex;flex-direction:column;justify-content:flex-start;min-width:0;
 }
-.card h3{font:700 14px/1.3 var(--disp);color:var(--ink);margin-bottom:6px}
-.card p{font:400 12.2px/1.48 var(--sans);color:var(--dim)}
+.card h3{font:700 13.8px/1.3 var(--disp);color:var(--ink);margin-bottom:6px}
+.card p{font:400 12.2px/1.46 var(--sans);color:var(--dim)}
 
 .codebox{
   background:#1C0C14;border-radius:14px;overflow:hidden;
@@ -236,7 +238,7 @@ code{font-family:var(--mono);font-size:.9em;background:rgba(190,18,60,0.08);padd
 .codehead-copy:hover{background:var(--accent);color:#FFF}
 pre.codebody{
   padding:10px 14px;overflow-x:auto;overflow-y:auto;
-  max-height:clamp(165px, 34vh, 275px);
+  max-height:clamp(160px, 33vh, 265px);
   font:400 11.2px/1.45 var(--mono);color:#FFF1F2;margin:0;tab-size:4;
 }
 .kw{color:#FB7185;font-weight:600}.fn{color:#38BDF8;font-weight:500}.str{color:#FDE68A}.cm{color:#94A3B8;font-style:italic}.num{color:#A5B4FC;font-weight:600}
@@ -246,12 +248,12 @@ pre.codebody{
   background:#240F19;padding:6px 12px;border-top:1px solid #451A2B;
   font:500 11px/1.35 var(--sans);color:#FECDD3;display:flex;align-items:center;gap:7px;
 }
-.codefoot code{background:rgba(251,113,133,0.22);color:#FFE4E6}
+.codefoot code,.card[style*="#1C0C14"] code{background:rgba(251,113,133,0.22);color:#FFE4E6}
 .codefoot svg{width:13px;height:13px;color:#FB7185;flex-shrink:0}
 
 .syntax-box{
   margin-top:8px;padding:9px 12px;border-radius:10px;
-  background:rgba(255,255,255,0.92);border:1px solid #FECDD3;font-size:11.5px;color:var(--dim);
+  background:rgba(255,255,255,0.92);border:1px solid #FECDD3;font-size:11.4px;color:var(--dim);
 }
 .syntax-title{
   font:700 10.5px/1 var(--mono);color:var(--accent-dark);margin-bottom:5px;
@@ -298,6 +300,9 @@ pre.codebody{
 .warn-box{background:#FFFBEB;border-color:#FDE68A;color:#92400E}
 .warn-box strong{color:#78350F}
 .warn-box svg{color:#D97706}
+.ok-box{background:#ECFDF5;border-color:#A7F3D0;color:#065F46}
+.ok-box strong{color:#064E3B}
+.ok-box svg{color:#059669}
 
 .shotcard{
   background:var(--spec-top),var(--grad-glass);
@@ -307,7 +312,7 @@ pre.codebody{
   transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;min-width:0;align-self:start;
 }
 .shotcard:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(225,29,72,0.18)}
-.shotcard .imgwrap{border-radius:8px;overflow:hidden;background:#14080e;border:1px solid rgba(0,0,0,.15);height:clamp(165px, 28vh, 255px);position:relative}
+.shotcard .imgwrap{border-radius:8px;overflow:hidden;background:#14080e;border:1px solid rgba(0,0,0,.15);height:clamp(165px, 28vh, 250px);position:relative}
 .shotcard img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .shotcap{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding:2px 4px;flex-wrap:wrap}
 .shottitle{font:600 11.5px/1.3 var(--sans);color:var(--ink);display:flex;align-items:center;gap:5px}
@@ -347,9 +352,24 @@ pre.codebody{
 .sim-btn:hover{background:var(--accent-dark)}
 .sim-btn.sec{background:#F1F5F9;color:#1E293B;border:1px solid #CBD5E1}
 
-.flow-card{border:1px solid #FECDD3;background:#FFF;border-radius:12px;padding:11px 13px;cursor:pointer;transition:.15s}
+.flow-card{border:1px solid #FECDD3;background:#FFF;border-radius:12px;padding:10px 12px;cursor:pointer;transition:.15s}
 .flow-card:hover,.flow-card.on{border-color:var(--accent);background:#FFF1F2;box-shadow:0 4px 14px rgba(225,29,72,0.12)}
 .flow-tag{font:700 10px/1 var(--mono);color:var(--accent-dark);margin-bottom:4px}
+
+.hash-input{
+  width:100%;padding:8px 11px;border-radius:8px;border:1.5px solid #FDA4AF;
+  font:600 12.5px/1 var(--mono);color:var(--ink);background:#FFF;margin-bottom:8px;
+}
+.hash-out{
+  font:500 11px/1.45 var(--mono);padding:8px 10px;border-radius:8px;word-break:break-all;
+}
+.hash-bad{background:#FEE2E2;border:1px solid #FCA5A5;color:#991B1B}
+.hash-good{background:#1C0C14;border:1px solid rgba(251,113,133,0.45);color:#4ADE80}
+
+.procon{list-style:none;display:flex;flex-direction:column;gap:4px;font-size:11.8px;margin-top:6px}
+.procon li{display:flex;align-items:flex-start;gap:6px;line-height:1.38}
+.tag-pro{font:700 9.5px/1 var(--mono);background:#DCFCE7;color:#166534;padding:2px 5px;border-radius:4px;flex:none;margin-top:2px}
+.tag-con{font:700 9.5px/1 var(--mono);background:#FEF3C7;color:#92400E;padding:2px 5px;border-radius:4px;flex:none;margin-top:2px}
 
 .shield-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
 .shield-card{background:#FFF;border-radius:10px;border:1px solid rgba(190,18,60,0.12);padding:8px 11px;min-width:0}
@@ -359,7 +379,9 @@ pre.codebody{
 .shield-why{font:400 11px/1.35 var(--sans);color:#4B2A38;margin:2px 0 4px}
 .shield-fix{font:600 10.5px/1.32 var(--mono);color:#881337;background:#FFF1F2;border:1px solid #FECDD3;padding:3px 7px;border-radius:4px;display:block;overflow-x:auto}
 
+.tbl-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid #FECDD3}
 .tbl{width:100%;border-collapse:collapse;font-size:12px;background:#FFF;border-radius:10px;overflow:hidden;border:1px solid #FECDD3}
+.tbl-wrap .tbl{border:none;border-radius:0}
 .tbl th,.tbl td{padding:7px 10px;border-bottom:1px solid #FFE4E6;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .tbl th{background:#FFF1F2;color:#881337;font:700 11px/1.2 var(--mono)}
 .tbl tr.sel-row{cursor:pointer;transition:.15s}
@@ -443,90 +465,133 @@ pre.codebody{
     <div class="content">
       <div class="kick"><i data-lucide="shield-check" style="width:14px;height:14px"></i>Pertemuan 11 (Modul P12) · Pemrograman Web · Django Auth</div>
       <h1>Django: Autentikasi, Session &amp; <code>@login_required</code></h1>
-      <p class="sub">Melanjutkan proyek <strong>Blog Kampus</strong> dari P10! Hari ini kita pasang sistem <strong>Register, Login, Logout, Dashboard, dan Edit Profil</strong> memakai modul keamanan bawaan Django.</p>
+      <p class="sub">Di P10 kemarin <strong>Blog Kampus</strong> sudah bisa menampilkan artikel. Hari ini kita lengkapi dengan pintu akun nyata: <strong>Daftar, Login, Logout, Dashboard khusus member, dan Edit Profil</strong> — dijelaskan dari nol pakai analogi gampang!</p>
 
-      <div class="cols c3" style="margin-top:14px">
+      <div class="cols c4" style="margin-top:14px">
         <div class="card">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;color:var(--accent)">
-            <i data-lucide="lock" style="width:18px;height:18px"></i>
-            <span style="font:700 11px/1 var(--mono)">BAGIAN 1 · S2 - S4</span>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;color:var(--accent)">
+            <i data-lucide="lock" style="width:17px;height:17px"></i>
+            <span style="font:700 10.5px/1 var(--mono)">BABAK 1 · S2 - S5</span>
           </div>
-          <h3>Alur Auth &amp; Setup</h3>
-          <p>Pahami siklus <code>csrf_token</code>, hashing PBKDF2, session cookie, lalu <code>git clone</code> starter kit P11.</p>
+          <h3>Konsep Awam &amp; Setup</h3>
+          <p>Analogi masuk konser (Session), simulator Hashing Password &amp; CSRF, lalu clone starter kit P11.</p>
         </div>
         <div class="card">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;color:var(--indigo)">
-            <i data-lucide="key" style="width:18px;height:18px"></i>
-            <span style="font:700 11px/1 var(--mono)">BAGIAN 2 · S5 - S9</span>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;color:var(--indigo)">
+            <i data-lucide="key" style="width:17px;height:17px"></i>
+            <span style="font:700 10.5px/1 var(--mono)">BABAK 2 · S6 - S10</span>
           </div>
-          <h3>5 Langkah Rapi di VS Code</h3>
-          <p>Setel <code>LOGIN_URL</code>, buat <code>RegisterForm</code>, tulis Auth Views, pasang <code>@login_required</code>, dan 5 URL Auth.</p>
+          <h3>5 Langkah di VS Code</h3>
+          <p><code>LOGIN_URL</code>, <code>RegisterForm</code>, 3 Auth Views, <code>@login_required</code>, &amp; 5 URL Auth + uji live.</p>
         </div>
         <div class="card">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;color:var(--teal)">
-            <i data-lucide="list-checks" style="width:18px;height:18px"></i>
-            <span style="font:700 11px/1 var(--mono)">BAGIAN 3 · S10 - S14</span>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;color:var(--teal)">
+            <i data-lucide="shield-alert" style="width:17px;height:17px"></i>
+            <span style="font:700 10.5px/1 var(--mono)">BABAK 3 · S11 - S13</span>
           </div>
-          <h3>Keamanan, Shield &amp; Tugas</h3>
-          <p>Bedah <code>POST</code> logout, 5 error klasik Auth, rubrik 100 poin Slot 2, peta integrasi, dan kuis penutup.</p>
+          <h3>Keamanan &amp; Shield</h3>
+          <p>Bedah Logout <code>POST</code>, perbandingan Auth Flask vs Django, dan 5 error klasik pemula.</p>
+        </div>
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;color:var(--amber)">
+            <i data-lucide="list-checks" style="width:17px;height:17px"></i>
+            <span style="font:700 10.5px/1 var(--mono)">BABAK 4 · S14 - S16</span>
+          </div>
+          <h3>Tugas &amp; Kuis</h3>
+          <p>Rubrik 100 poin Slot 2, 2 pilihan jalur tugas, kuis 4 soal &amp; rekap seri Flask &rarr; Django.</p>
         </div>
       </div>
 
       <div class="check-result-box" style="margin-top:14px">
         <i data-lucide="sparkles"></i>
-        <span><strong>UI Auth Sudah Siap:</strong> Seluruh template <code>login.html</code>, <code>register.html</code>, <code>dashboard.html</code>, dan <code>profile.html</code> sudah ada di starter kit — kamu fokus menulis logika autentikasi di <strong>5 langkah</strong>!</span>
+        <span><strong>Tampilan Auth Sudah Siap:</strong> Halaman <code>login.html</code>, <code>register.html</code>, <code>dashboard.html</code>, dan <code>profile.html</code> sudah ada di starter kit — kamu fokus memahami &amp; menulis <strong>5 langkah logika Auth</strong>!</span>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SLIDE 2: ALUR AUTENTIKASI DJANGO ==================== -->
-  <section class="slide" id="s2" data-sec="Babak 1 · Alur Auth">
+  <!-- ==================== SLIDE 2: ANALOGI KONSER / GEDUNG VIP ==================== -->
+  <section class="slide" id="s2" data-sec="Babak 1 · Analogi Login">
     <div class="content">
-      <div class="kick"><i data-lucide="shield-check" style="width:14px;height:14px"></i>Babak 1 · Keamanan Bawaan Django Auth</div>
-      <h2>4 Lapisan Autentikasi Django (Klik Kartu Untuk Bedah)</h2>
-      <p class="sub">Kita tidak perlu bikin enkripsi password atau cookie manual dari nol — <code>django.contrib.auth</code> sudah menyediakan 4 mekanisme standar industri.</p>
+      <div class="kick"><i data-lucide="user" style="width:14px;height:14px"></i>Babak 1 · Pahami Tanpa Ribet (Analogi Masuk Konser / Ruang VIP)</div>
+      <h2>Cara Kerja Login, Session &amp; <code>@login_required</code></h2>
+      <p class="sub">Pernah bingung kenapa setelah login kita nggak perlu ketik password lagi tiap pindah halaman? Klik 4 kartu di bawah untuk melihat analogi nyatanya!</p>
 
       <div class="cols c4" id="flow-cards">
         <div class="flow-card on" onclick="showFlow(0, this)">
-          <div class="flow-tag">LAPIS 1 · FORM &amp; CSRF</div>
-          <h3><code>{% csrf_token %}</code></h3>
-          <p>Melindungi form <code>POST</code> agar tidak bisa dibajak situs luar (Cross-Site Request Forgery).</p>
+          <div class="flow-tag">1. DAFTAR · REGISTER</div>
+          <h3>Bikin Kartu Anggota</h3>
+          <p>Isi <code>username</code>, <code>email</code>, &amp; <code>password</code> di loket (<code>UserCreationForm</code>). Sandi langsung diacak aman.</p>
         </div>
         <div class="flow-card" onclick="showFlow(1, this)">
-          <div class="flow-tag">LAPIS 2 · VERIFIKASI</div>
-          <h3><code>authenticate()</code></h3>
-          <p>Mencocokkan username &amp; password terhadap hash <strong>PBKDF2</strong> di tabel <code>auth_user</code>.</p>
+          <div class="flow-tag">2. CEK KTP · authenticate()</div>
+          <h3>Cocokkan Identitas</h3>
+          <p>Petugas memeriksa: <em>"Username &amp; password ini cocok sama data di gudang nggak?"</em></p>
         </div>
         <div class="flow-card" onclick="showFlow(2, this)">
-          <div class="flow-tag">LAPIS 3 · SESI</div>
-          <h3><code>login()</code> &amp; <code>logout()</code></h3>
-          <p>Menyimpan <code>sessionid</code> di browser agar server mengenali <code>request.user</code> di tiap halaman.</p>
+          <div class="flow-tag">3. GELANG TIKET · login()</div>
+          <h3>Buka Sesi Cookie</h3>
+          <p>Kalau cocok, kamu dikasih <strong>gelang tiket</strong> (cookie <code>sessionid</code>) agar server ingat namamu di tiap halaman!</p>
         </div>
         <div class="flow-card" onclick="showFlow(3, this)">
-          <div class="flow-tag">LAPIS 4 · SATPAM</div>
-          <h3><code>@login_required</code></h3>
-          <p>Decorator penjaga view; tamu yang belum login langsung dilempar ke <code>LOGIN_URL</code>.</p>
+          <div class="flow-tag">4. SATPAM VIP · @login_required</div>
+          <h3>Jaga Pintu &amp; Logout</h3>
+          <p>Pintu Dashboard dicek satpam: nggak ada gelang &rarr; balik ke loket Login! Saat <code>logout()</code>, gelang digunting.</p>
         </div>
       </div>
 
       <div class="check-result-box" style="margin-top:10px">
         <i data-lucide="info"></i>
-        <span id="flow-detail">Lapis 1 ({% csrf_token %}): Tanpa token rahasia ini di dalam &lt;form method="post"&gt;, Django langsung menolak request dengan status 403 Forbidden.</span>
+        <span id="flow-detail">Tahap 1 (Register): Sama seperti membuat kartu anggota baru. Django menyimpan akun ke tabel bawaan auth_user, tetapi password-nya langsung diubah jadi kode acak (hash) agar tidak terbaca siapa pun!</span>
       </div>
 
       <div class="card" style="margin-top:10px;background:#1C0C14;color:#FFF1F2;border-color:rgba(251,113,133,0.4)">
-        <div style="font:700 10.5px/1 var(--mono);color:#FDA4AF;margin-bottom:4px">ATURAN EMAS KEAMANAN PASSWORD</div>
-        <p style="color:#FECDD3;font-size:12.2px">Django <strong>tidak pernah menyimpan password asli</strong> di database! Saat <code>UserCreationForm.save()</code> dipanggil, password otomatis diacak menjadi hash panjang (misal <code>pbkdf2_sha256$...</code>) lengkap dengan <em>salt</em> unik per user.</p>
+        <div style="font:700 10.5px/1 var(--mono);color:#FDA4AF;margin-bottom:4px">KENAPA <code>authenticate()</code> DAN <code>login()</code> DIPISAH?</div>
+        <p style="color:#FECDD3;font-size:12.2px"><code>authenticate()</code> cuma <strong>mengecek KTP</strong> (benar atau salah), belum memasangkan gelang tiket. Baru setelah kita panggil <code>login(request, user)</code>, browser menerima gelang <code>sessionid</code> sehingga <code>request.user</code> otomatis berisi akunmu!</p>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SLIDE 3: PETA STARTER KIT P11 ==================== -->
-  <section class="slide" id="s3" data-sec="Babak 1 · Peta Starter Kit">
+  <!-- ==================== SLIDE 3: SIMULATOR HASHING & CSRF ==================== -->
+  <section class="slide" id="s3" data-sec="Babak 1 · Hashing & CSRF">
+    <div class="content">
+      <div class="kick"><i data-lucide="shield-check" style="width:14px;height:14px"></i>Babak 1 · 2 Konsep Keamanan Wajib Tahu Pemula</div>
+      <h2>Kenapa Password Wajib Di-Hash? &amp; Apa Itu <code>{% csrf_token %}</code>?</h2>
+      <p class="sub">Coba ketik kata sandi percobaan di kotak kiri untuk melihat perbedaan besar antara menyimpan sandi polos (berbahaya!) vs cara <strong>Django PBKDF2 + Salt</strong>.</p>
+
+      <div class="cols c2">
+        <div class="card">
+          <h3><i data-lucide="key" style="width:15px;height:15px;color:var(--accent);vertical-align:-2px"></i> Simulator Mini: Isi Tabel <code>auth_user</code></h3>
+          <label for="hash-in" style="font:600 11.5px/1.3 var(--sans);color:var(--faint);margin-bottom:4px">Ketik contoh password (bebas, hanya simulasi lokal):</label>
+          <input class="hash-input" id="hash-in" type="text" value="Kampus2026!" oninput="simHash()" placeholder="Ketik password contoh...">
+          <div style="font:700 10px/1 var(--mono);color:#991B1B;margin-bottom:3px">CARA SALAH (PLAIN-TEXT — JANGAN PERNAH DILAKUKAN!):</div>
+          <div class="hash-out hash-bad" id="hash-plain">Kampus2026!</div>
+          <div style="font:700 10px/1 var(--mono);color:#065F46;margin:8px 0 3px">CARA DJANGO OTOMATIS (PBKDF2-SHA256 + SALT):</div>
+          <div class="hash-out hash-good" id="hash-django"></div>
+        </div>
+
+        <div class="card">
+          <h3><i data-lucide="shield-alert" style="width:15px;height:15px;color:var(--indigo);vertical-align:-2px"></i> Apa Itu <code>{% csrf_token %}</code>? (Stempel Basah Asli!)</h3>
+          <p style="margin-bottom:8px">Bayangkan formulir pengajuan kampus: kalau nggak ada <strong>stempel basah asli dari tata usaha</strong>, orang iseng bisa bikin formulir palsu atas namamu.</p>
+          <ul class="syntax-list">
+            <li><strong>Ancaman CSRF:</strong> Website jahat bisa diam-diam mengirim form <code>POST</code> (ganti profil atau paksa logout) memakai sesi login yang masih aktif di browsermu.</li>
+            <li><strong>Solusi Django:</strong> Setiap <code>&lt;form method="post"&gt;</code> wajib disisipi <code>{% csrf_token %}</code> — kode rahasia unik yang otomatis dicocokkan server.</li>
+            <li><strong>Jika Lupa Menulisnya:</strong> Django langsung memblokir kiriman itu dengan layar <strong>403 Forbidden (CSRF verification failed)</strong>!</li>
+          </ul>
+          <div class="check-result-box ok-box" style="margin-top:8px">
+            <i data-lucide="circle-check"></i>
+            <span>Kabar baik: semua template form di starter kit P11 sudah kami pasangi <code>{% csrf_token %}</code>!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: PETA STARTER KIT P11 ==================== -->
+  <section class="slide" id="s4" data-sec="Babak 1 · Peta Starter Kit">
     <div class="content">
       <div class="kick"><i data-lucide="folder" style="width:14px;height:14px"></i>Babak 1 · Peta File Proyek P11</div>
       <h2>Yang Sudah Siap dari P10 vs 5 Slot yang Kita Isi</h2>
-      <p class="sub">Starter kit P11 mewarisi seluruh proyek <strong>Blog Kampus</strong> (<code>Category</code>, <code>Post</code>, Custom Admin, ORM Views) ditambah 4 halaman HTML autentikasi.</p>
+      <p class="sub">Starter kit P11 mewarisi seluruh proyek <strong>Blog Kampus</strong> (<code>Category</code>, <code>Post</code>, Custom Admin, ORM Views) ditambah 4 halaman HTML autentikasi siap pakai.</p>
 
       <div class="cols c2">
         <div class="card">
@@ -539,7 +604,7 @@ pre.codebody{
 │   ├── views.py            &lt;- [Langkah 3 &amp; 4] Auth + Guard
 │   └── urls.py             &lt;- [Langkah 5] 5 URL Auth
 ├── templates/
-│   ├── base.html           (Navbar adaptif + messages!)
+│   ├── base.html           (Navbar pintar + messages!)
 │   ├── login.html, register.html
 │   └── dashboard.html, profile.html
 └── static/css/style.css    (Tema Rose-Crimson siap!)</pre>
@@ -548,25 +613,25 @@ pre.codebody{
         <div class="card">
           <h3><i data-lucide="sparkles" style="width:15px;height:15px;color:var(--indigo);vertical-align:-2px"></i> Kenapa Starter Kit P11 Anti-Error?</h3>
           <ul class="syntax-list" style="margin-top:6px">
-            <li><strong>1. Navbar Pintar di <code>base.html</code>:</strong> Otomatis menampilkan <code>Login / Daftar</code> bagi tamu, dan berganti jadi <code>Dashboard / Profil / Logout</code> setelah berhasil masuk.</li>
-            <li><strong>2. Kotak Flash <code>messages</code> Aktif:</strong> Pesan <em>"Registrasi berhasil!"</em> atau <em>"Username/password salah"</em> langsung tampil rapi tanpa edit CSS.</li>
-            <li><strong>3. Bebas Error <code>NoReverseMatch</code>:</strong> Template awal aman dijalankan bahkan sebelum Langkah 5 selesai, sehingga beranda langsung bisa dicek di Step 0!</li>
+            <li><strong>1. Navbar Pintar di <code>base.html</code>:</strong> Otomatis menampilkan <code>Login / Daftar</code> bagi tamu, dan berubah jadi <code>Dashboard / Profil / Logout</code> begitu kamu login!</li>
+            <li><strong>2. Kotak Notifikasi <code>messages</code> Aktif:</strong> Pesan <em>"Registrasi berhasil!"</em> atau <em>"Username/password salah"</em> langsung tampil manis di atas halaman.</li>
+            <li><strong>3. Semua Import Sudah Siap:</strong> Di baris paling atas <code>blog/views.py</code> sudah terimport <code>authenticate</code>, <code>login</code>, <code>logout</code>, <code>login_required</code>, dan <code>messages</code>.</li>
           </ul>
           <div class="check-result-box" style="margin-top:10px">
             <i data-lucide="circle-check"></i>
-            <span>Semua <strong>import</strong> (<code>authenticate</code>, <code>login</code>, <code>logout</code>, <code>login_required</code>, <code>messages</code>) sudah tersedia di baris atas file.</span>
+            <span>Kamu tinggal isi <strong>5 slot kode bertanda <code>[LANGKAH 1]</code> s.d. <code>[LANGKAH 5]</code></strong> dengan santai!</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SLIDE 4: LANGKAH 00 SETUP ==================== -->
-  <section class="slide" id="s4" data-sec="Babak 1 · Langkah 00">
+  <!-- ==================== SLIDE 5: LANGKAH 00 SETUP ==================== -->
+  <section class="slide" id="s5" data-sec="Babak 1 · Langkah 00">
     <div class="content">
       <div class="kick"><i data-lucide="terminal" style="width:14px;height:14px"></i>Babak 1 · Langkah 00 (Clone, Migrate &amp; Runserver)</div>
       <h2>Setup Starter Kit P11 &amp; Verifikasi Beranda Awal</h2>
-      <p class="sub">Clone repository P11, aktifkan <code>.venv</code>, pasang Django, jalankan <code>migrate</code> untuk membentuk tabel <code>auth_user</code> + <code>blog</code>, lalu buka VS Code.</p>
+      <p class="sub">Clone repository P11, nyalakan <code>.venv</code>, pasang Django, jalankan <code>migrate</code> agar tabel <code>auth_user</code> + <code>blog</code> terbentuk, lalu buka VS Code dan nyalakan server.</p>
 
       <div class="cols c2">
         <div>
@@ -588,28 +653,28 @@ pre.codebody{
 
           <div class="check-result-box warn-box">
             <i data-lucide="alert-triangle"></i>
-            <span><strong>Catatan:</strong> <code>createsuperuser</code> opsional di P11 karena nanti kita juga akan mendaftar akun baru langsung lewat halaman <code>/register/</code>!</span>
+            <span><strong>Kenapa tidak perlu <code>createsuperuser</code> dulu?</strong> Karena sebentar lagi kita langsung mendaftar akun baru lewat halaman <code>/register/</code> buatan kita sendiri!</span>
           </div>
         </div>
 
         <div class="card">
-          <h3><i data-lucide="circle-check" style="width:15px;height:15px;color:var(--accent);vertical-align:-2px"></i> Cek Sukses Sebelum Masuk Langkah 1</h3>
+          <h3><i data-lucide="circle-check" style="width:15px;height:15px;color:var(--accent);vertical-align:-2px"></i> Cek Sukses Step 0 (Jangan Kaget Lihat 404!)</h3>
           <ul class="syntax-list" style="margin-top:6px">
             <li><strong>1. Buka <code>http://127.0.0.1:8000/</code>:</strong> Tampil beranda <strong>Blog Kampus</strong> bernuansa Rose-Crimson dengan tombol <code>Login</code> dan <code>Daftar</code> di navbar atas.</li>
-            <li><strong>2. Klik <code>Login</code> atau <code>Daftar</code> sekarang:</strong> Masih muncul <strong>404 Not Found</strong> — itu wajar karena kita belum menambahkan 5 langkah autentikasi!</li>
-            <li><strong>3. Biarkan server tetap menyala</strong> di terminal bawah VS Code supaya setiap perubahan <code>Ctrl + S</code> otomatis di-reload Django.</li>
+            <li><strong>2. Klik <code>Login</code> atau <code>Daftar</code> sekarang:</strong> Muncul <strong>404 Page not found</strong> — <em>ini 100% normal</em> karena kita belum memasang 5 langkah autentikasi!</li>
+            <li><strong>3. Biarkan terminal <code>runserver</code> menyala</strong> di VS Code supaya tiap kali tekan <code>Ctrl + S</code> server langsung memuat ulang otomatis.</li>
           </ul>
-          <div class="check-result-box" style="margin-top:10px">
+          <div class="check-result-box ok-box" style="margin-top:10px">
             <i data-lucide="lock"></i>
-            <span>Target akhir kita: semua tombol <code>Daftar</code>, <code>Login</code>, <code>Dashboard</code>, <code>Profil</code>, dan <code>Logout</code> berfungsi 100% aman!</span>
+            <span>Setelah selesai Langkah 5 nanti, semua tombol <code>Daftar</code>, <code>Login</code>, <code>Dashboard</code>, <code>Profil</code>, &amp; <code>Logout</code> akan hidup 100%!</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SLIDE 5: LANGKAH 01 LOGIN_URL ==================== -->
-  <section class="slide" id="s5" data-sec="Babak 2 · Langkah 01">
+  <!-- ==================== SLIDE 6: LANGKAH 01 LOGIN_URL ==================== -->
+  <section class="slide" id="s6" data-sec="Babak 2 · Langkah 01">
     <div class="content">
       <div class="step-nav-bar">
         <span class="step-pill">LANGKAH 1</span>
@@ -617,8 +682,8 @@ pre.codebody{
         <span class="step-sep">&gt;</span>
         <span class="step-action">Tempel 1 baris di paling bawah file (slot <code>[LANGKAH 1]</code>)</span>
       </div>
-      <h2>Setel <code>LOGIN_URL = 'login'</code> — Kunci Anti-404!</h2>
-      <p class="sub">Secara bawaan, decorator <code>@login_required</code> akan melempar tamu ke <code>/accounts/login/</code> (yang tidak kita buat). Tambahkan 1 baris ini agar tamu diarahkan ke route <code>/login/</code> milik kita!</p>
+      <h2>Setel <code>LOGIN_URL = 'login'</code> — Biar Satpam Nggak Nyasar!</h2>
+      <p class="sub">Secara bawaan, satpam <code>@login_required</code> melempar tamu ke <code>/accounts/login/</code> (yang tidak kita buat &rarr; error 404!). Tambahkan 1 baris ini agar tamu diarahkan ke pintu <code>/login/</code> milik kita.</p>
 
       <div class="cols c2">
         <div>
@@ -628,15 +693,15 @@ pre.codebody{
               <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
             </div>
             <pre class="codebody" data-step="1"><span class="hl-line">LOGIN_URL = <span class="str">'login'</span></span></pre>
-            <div class="codefoot"><i data-lucide="shield-check"></i><span>Nilai <code>'login'</code> merujuk pada <code>name='login'</code> yang akan kita daftarkan di <code>blog/urls.py</code>.</span></div>
+            <div class="codefoot"><i data-lucide="shield-check"></i><span>Teks <code>'login'</code> menunjuk pada nama route <code>name='login'</code> yang kita daftarkan di Langkah 5.</span></div>
           </div>
 
           <div class="syntax-box">
-            <div class="syntax-title"><i data-lucide="info" style="width:13px;height:13px"></i>APA YANG TERJADI JIKA BARIS INI LUPA?</div>
+            <div class="syntax-title"><i data-lucide="info" style="width:13px;height:13px"></i>ALURNYA DALAM BAHASA MANUSIA:</div>
             <ul class="syntax-list">
-              <li>Saat tamu membuka <code>/dashboard/</code> tanpa login, Django melempar ke <code>/accounts/login/?next=/dashboard/</code>.</li>
-              <li>Karena URL <code>/accounts/login/</code> tidak ada, browser memunculkan <strong>Page not found (404)</strong>!</li>
-              <li>Dengan <code>LOGIN_URL = 'login'</code>, tamu otomatis diarahkan mulus ke <code>/login/?next=/dashboard/</code>.</li>
+              <li>Tamu belum login nekat ketik <code>/dashboard/</code> di address bar.</li>
+              <li>Satpam <code>@login_required</code> membaca <code>LOGIN_URL</code> di <code>settings.py</code>.</li>
+              <li>Tamu otomatis diarahkan mulus ke <code>/login/?next=/dashboard/</code> (bebas 404!).</li>
             </ul>
           </div>
         </div>
@@ -652,8 +717,8 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 6: LANGKAH 02 REGISTER FORM ==================== -->
-  <section class="slide" id="s6" data-sec="Babak 2 · Langkah 02">
+  <!-- ==================== SLIDE 7: LANGKAH 02 REGISTER FORM ==================== -->
+  <section class="slide" id="s7" data-sec="Babak 2 · Langkah 02">
     <div class="content">
       <div class="step-nav-bar">
         <span class="step-pill">LANGKAH 2</span>
@@ -662,7 +727,7 @@ pre.codebody{
         <span class="step-action">Tempel tepat di bawah <code># [LANGKAH 2] FORM REGISTRASI USER</code></span>
       </div>
       <h2>Buat <code>RegisterForm</code> Mewarisi <code>UserCreationForm</code></h2>
-      <p class="sub">Kita perpanjang form bawaan Django (<code>UserCreationForm</code>) dengan menambahkan kolom <code>email</code> wajib isi — hash password &amp; cek kecocokan sandi otomatis ditangani Django!</p>
+      <p class="sub">Kita nggak perlu bikin validasi cek username kembar atau hash password manual — cukup "warisi" form bawaan Django (<code>UserCreationForm</code>) lalu tambahkan kolom <code>email</code> wajib isi!</p>
 
       <div class="cols c2">
         <div>
@@ -672,12 +737,12 @@ pre.codebody{
               <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
             </div>
             <pre class="codebody" data-step="2"><span class="hl-line"><span class="kw">class</span> <span class="fn">RegisterForm</span>(UserCreationForm):</span><span class="hl-line">    email = forms.EmailField(required=<span class="num">True</span>)</span><span class="hl-line"></span><span class="hl-line">    <span class="kw">class</span> <span class="fn">Meta</span>:</span><span class="hl-line">        model = User</span><span class="hl-line">        fields = [<span class="str">'username'</span>, <span class="str">'email'</span>, <span class="str">'password1'</span>, <span class="str">'password2'</span>]</span></pre>
-            <div class="codefoot"><i data-lucide="user-plus"></i><span><code>UserCreationForm</code> otomatis membuat 2 input sandi (<code>password1</code> &amp; konfirmasi <code>password2</code>).</span></div>
+            <div class="codefoot"><i data-lucide="user-plus"></i><span><code>UserCreationForm</code> otomatis menyediakan 2 kolom sandi (<code>password1</code> &amp; ulangi <code>password2</code>).</span></div>
           </div>
 
           <div class="check-result-box warn-box" style="margin-top:8px">
             <i data-lucide="alert-triangle"></i>
-            <span><strong>Validasi Sandi Ketat Django:</strong> Sandi seperti <code>123456</code> atau <code>password</code> akan otomatis ditolak! Saat uji coba registrasi, gunakan minimal 8 karakter campuran seperti <code>Kampus2026!</code>.</span>
+            <span><strong>Aturan Sandi Ketat Bawaan Django:</strong> Sandi terlalu pendek atau pasaran seperti <code>123456</code> / <code>password</code> otomatis ditolak! Saat mencoba daftar nanti, pakai kombinasi minimal 8 karakter seperti <code>Kampus2026!</code>.</span>
           </div>
         </div>
 
@@ -692,8 +757,8 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 7: LANGKAH 03 AUTH VIEWS ==================== -->
-  <section class="slide" id="s7" data-sec="Babak 2 · Langkah 03">
+  <!-- ==================== SLIDE 8: LANGKAH 03 AUTH VIEWS ==================== -->
+  <section class="slide" id="s8" data-sec="Babak 2 · Langkah 03">
     <div class="content">
       <div class="step-nav-bar">
         <span class="step-pill">LANGKAH 3</span>
@@ -702,7 +767,7 @@ pre.codebody{
         <span class="step-action">Tempel tepat di bawah <code># [LANGKAH 3] AUTH VIEWS: REGISTER, LOGIN &amp; LOGOUT</code></span>
       </div>
       <h2>Tulis 3 Auth Views: Register, Login &amp; Logout</h2>
-      <p class="sub">Tiga fungsi inti autentikasi: memvalidasi pendaftaran akun baru, memeriksa kredensial + membuka sesi login, dan menghapus sesi saat logout.</p>
+      <p class="sub">Tiga fungsi inti autentikasi — lihat polanya sama persis seperti Flask P06: kalau user baru buka halaman (<code>GET</code>) tampilkan form; kalau user klik tombol kirim (<code>POST</code>) proses datanya!</p>
 
       <div class="cols c2">
         <div>
@@ -712,7 +777,7 @@ pre.codebody{
               <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
             </div>
             <pre class="codebody" data-step="3"><span class="hl-line"><span class="kw">from</span> .forms <span class="kw">import</span> RegisterForm</span><span class="hl-line"></span><span class="hl-line"></span><span class="hl-line"><span class="kw">def</span> <span class="fn">register_view</span>(request):</span><span class="hl-line">    <span class="kw">if</span> request.method == <span class="str">'POST'</span>:</span><span class="hl-line">        form = <span class="fn">RegisterForm</span>(request.POST)</span><span class="hl-line">        <span class="kw">if</span> form.is_valid():</span><span class="hl-line">            form.save()</span><span class="hl-line">            messages.success(request, <span class="str">'Registrasi berhasil! Silakan login.'</span>)</span><span class="hl-line">            <span class="kw">return</span> <span class="fn">redirect</span>(<span class="str">'login'</span>)</span><span class="hl-line">    <span class="kw">else</span>:</span><span class="hl-line">        form = <span class="fn">RegisterForm</span>()</span><span class="hl-line">    <span class="kw">return</span> <span class="fn">render</span>(request, <span class="str">'register.html'</span>, {<span class="str">'form'</span>: form})</span><span class="hl-line"></span><span class="hl-line"></span><span class="hl-line"><span class="kw">def</span> <span class="fn">login_view</span>(request):</span><span class="hl-line">    <span class="kw">if</span> request.method == <span class="str">'POST'</span>:</span><span class="hl-line">        username = request.POST.get(<span class="str">'username'</span>)</span><span class="hl-line">        password = request.POST.get(<span class="str">'password'</span>)</span><span class="hl-line">        user = <span class="fn">authenticate</span>(request, username=username, password=password)</span><span class="hl-line">        <span class="kw">if</span> user <span class="kw">is not</span> <span class="num">None</span>:</span><span class="hl-line">            <span class="fn">login</span>(request, user)</span><span class="hl-line">            messages.success(request, f<span class="str">'Selamat datang, {user.username}!'</span>)</span><span class="hl-line">            <span class="kw">return</span> <span class="fn">redirect</span>(<span class="str">'dashboard'</span>)</span><span class="hl-line">        messages.error(request, <span class="str">'Username atau password salah.'</span>)</span><span class="hl-line">    <span class="kw">return</span> <span class="fn">render</span>(request, <span class="str">'login.html'</span>)</span><span class="hl-line"></span><span class="hl-line"></span><span class="hl-line"><span class="kw">def</span> <span class="fn">logout_view</span>(request):</span><span class="hl-line">    <span class="fn">logout</span>(request)</span><span class="hl-line">    messages.info(request, <span class="str">'Anda telah logout.'</span>)</span><span class="hl-line">    <span class="kw">return</span> <span class="fn">redirect</span>(<span class="str">'home'</span>)</span></pre>
-            <div class="codefoot"><i data-lucide="log-in"></i><span>Bedakan: <code>authenticate()</code> hanya mengecek benar/salah; <code>login()</code> yang benar-benar membuat sesi!</span></div>
+            <div class="codefoot"><i data-lucide="log-in"></i><span>Ingat analogi konser: <code>authenticate()</code> = cek KTP; <code>login()</code> = pasang gelang tiket!</span></div>
           </div>
         </div>
 
@@ -725,11 +790,11 @@ pre.codebody{
             </div>
           </div>
           <div class="syntax-box">
-            <div class="syntax-title"><i data-lucide="info" style="width:13px;height:13px"></i>ALUR 3 FUNGSI AUTH:</div>
+            <div class="syntax-title"><i data-lucide="info" style="width:13px;height:13px"></i>BACA ALURNYA KAYAK BAHASA MANUSIA:</div>
             <ul class="syntax-list">
-              <li><code>form.save()</code> -&gt; Simpan user baru + otomatis hash password PBKDF2.</li>
-              <li><code>messages.success / error / info</code> -&gt; Flash alert mirip <code>flash()</code> Flask!</li>
-              <li><code>logout(request)</code> -&gt; Hapus data sesi dari DB &amp; cookie browser.</li>
+              <li><code>if request.method == 'POST'</code> -&gt; User baru saja klik tombol Submit; <code>else:</code> user baru membuka halaman kosong (<code>GET</code>).</li>
+              <li><code>form.save()</code> -&gt; Simpan akun baru ke <code>auth_user</code> + otomatis hash password PBKDF2.</li>
+              <li><code>messages.success / error / info</code> -&gt; Notifikasi flash 1x tampil (sama kayak <code>flash()</code> Flask!).</li>
             </ul>
           </div>
         </div>
@@ -737,8 +802,8 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 8: LANGKAH 04 PROTECTED VIEWS ==================== -->
-  <section class="slide" id="s8" data-sec="Babak 2 · Langkah 04">
+  <!-- ==================== SLIDE 9: LANGKAH 04 PROTECTED VIEWS ==================== -->
+  <section class="slide" id="s9" data-sec="Babak 2 · Langkah 04">
     <div class="content">
       <div class="step-nav-bar">
         <span class="step-pill">LANGKAH 4</span>
@@ -747,7 +812,7 @@ pre.codebody{
         <span class="step-action">Tempel tepat di bawah <code># [LANGKAH 4] PROTECTED VIEWS DENGAN @login_required</code></span>
       </div>
       <h2>Kunci Dashboard &amp; Profil Pakai <code>@login_required</code></h2>
-      <p class="sub">Cukup letakkan decorator <code>@login_required</code> tepat di atas fungsi view — hanya pengguna yang sudah login yang boleh masuk ke halaman <code>/dashboard/</code> dan <code>/profile/</code>!</p>
+      <p class="sub"><strong>Apa itu tanda <code>@</code> (Decorator)?</strong> Bayangkan <code>@login_required</code> seperti <strong>stempel satpam</strong> yang ditempel di atas fungsi: sebelum isi fungsi dijalankan, Django otomatis cek dulu apakah user sudah login!</p>
 
       <div class="cols c2">
         <div>
@@ -757,15 +822,14 @@ pre.codebody{
               <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
             </div>
             <pre class="codebody" data-step="4"><span class="hl-line">@login_required</span><span class="hl-line"><span class="kw">def</span> <span class="fn">dashboard</span>(request):</span><span class="hl-line">    posts = Post.objects.filter(author=request.user).order_by(<span class="str">'-created_at'</span>)</span><span class="hl-line">    <span class="kw">return</span> <span class="fn">render</span>(request, <span class="str">'dashboard.html'</span>, {<span class="str">'user'</span>: request.user, <span class="str">'posts'</span>: posts})</span><span class="hl-line"></span><span class="hl-line"></span><span class="hl-line">@login_required</span><span class="hl-line"><span class="kw">def</span> <span class="fn">profile</span>(request):</span><span class="hl-line">    <span class="kw">if</span> request.method == <span class="str">'POST'</span>:</span><span class="hl-line">        request.user.first_name = request.POST.get(<span class="str">'first_name'</span>, <span class="str">''</span>).strip()</span><span class="hl-line">        request.user.email = request.POST.get(<span class="str">'email'</span>, <span class="str">''</span>).strip()</span><span class="hl-line">        request.user.save()</span><span class="hl-line">        messages.success(request, <span class="str">'Profil berhasil diperbarui!'</span>)</span><span class="hl-line">        <span class="kw">return</span> <span class="fn">redirect</span>(<span class="str">'profile'</span>)</span><span class="hl-line">    <span class="kw">return</span> <span class="fn">render</span>(request, <span class="str">'profile.html'</span>, {<span class="str">'user'</span>: request.user})</span></pre>
-            <div class="codefoot"><i data-lucide="lock"></i><span><code>Post.objects.filter(author=request.user)</code> hanya mengambil artikel milik akun yang sedang login!</span></div>
+            <div class="codefoot"><i data-lucide="lock"></i><span><code>Post.objects.filter(author=request.user)</code> memastikan tiap member cuma melihat artikel miliknya sendiri!</span></div>
           </div>
 
           <div class="syntax-box">
-            <div class="syntax-title"><i data-lucide="info" style="width:13px;height:13px"></i>KENAPA ADA <code>request.user.save()</code>?</div>
+            <div class="syntax-title"><i data-lucide="info" style="width:13px;height:13px"></i>PAHAMI 2 KUNCI DI LANGKAH 4:</div>
             <ul class="syntax-list">
-              <li><code>request.user</code> adalah objek <code>User</code> aktif dari tabel <code>auth_user</code>.</li>
-              <li>Mengubah <code>first_name</code> &amp; <code>email</code> baru tersimpan permanen di SQLite setelah memanggil <code>.save()</code>!</li>
-              <li>Pola <code>redirect('profile')</code> mencegah data terkirim ganda saat browser di-refresh (PRG pattern).</li>
+              <li><code>request.user</code> -&gt; Variabel ajaib Django berisi data akun yang sedang login (punya <code>.username</code>, <code>.email</code>, <code>.first_name</code>).</li>
+              <li><code>request.user.save()</code> -&gt; Wajib dipanggil di <code>profile()</code> agar editan Nama Lengkap &amp; Email benar-benar tersimpan ke SQLite!</li>
             </ul>
           </div>
         </div>
@@ -781,8 +845,8 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 9: LANGKAH 05 URL AUTH & UJI LIVE ==================== -->
-  <section class="slide" id="s9" data-sec="Babak 2 · Langkah 05">
+  <!-- ==================== SLIDE 10: LANGKAH 05 URL AUTH & UJI LIVE ==================== -->
+  <section class="slide" id="s10" data-sec="Babak 2 · Langkah 05">
     <div class="content">
       <div class="step-nav-bar">
         <span class="step-pill">LANGKAH 5</span>
@@ -791,7 +855,7 @@ pre.codebody{
         <span class="step-action">Tempel 5 baris path tepat di bawah <code># [LANGKAH 5] ROUTE AUTENTIKASI</code></span>
       </div>
       <h2>Daftarkan 5 Route Auth &amp; Uji Skenario Penuh!</h2>
-      <p class="sub">Langkah terakhir! Sambungkan kelima fungsi view autentikasi ke <code>urlpatterns</code> di <code>blog/urls.py</code>, tekan <code>Ctrl + S</code>, lalu uji alur lengkap di browser.</p>
+      <p class="sub">Langkah terakhir! Sambungkan kelima fungsi view autentikasi ke <code>blog/urls.py</code>, tekan <code>Ctrl + S</code>, lalu jalankan 5 tes nyata di browser bawah ini.</p>
 
       <div class="cols c2">
         <div>
@@ -801,17 +865,17 @@ pre.codebody{
               <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
             </div>
             <pre class="codebody" data-step="5"><span class="hl-line">    <span class="fn">path</span>(<span class="str">'register/'</span>, views.register_view, name=<span class="str">'register'</span>),</span><span class="hl-line">    <span class="fn">path</span>(<span class="str">'login/'</span>, views.login_view, name=<span class="str">'login'</span>),</span><span class="hl-line">    <span class="fn">path</span>(<span class="str">'logout/'</span>, views.logout_view, name=<span class="str">'logout'</span>),</span><span class="hl-line">    <span class="fn">path</span>(<span class="str">'dashboard/'</span>, views.dashboard, name=<span class="str">'dashboard'</span>),</span><span class="hl-line">    <span class="fn">path</span>(<span class="str">'profile/'</span>, views.profile, name=<span class="str">'profile'</span>),</span></pre>
-            <div class="codefoot"><i data-lucide="circle-check"></i><span>Pastikan <code>name='login'</code> cocok 100% dengan <code>LOGIN_URL = 'login'</code> di Langkah 1!</span></div>
+            <div class="codefoot"><i data-lucide="circle-check"></i><span><code>name='login'</code> ini yang dicari oleh <code>LOGIN_URL = 'login'</code> di Langkah 1!</span></div>
           </div>
 
           <div class="syntax-box">
-            <div class="syntax-title"><i data-lucide="list-checks" style="width:13px;height:13px"></i>SKENARIO UJI LIVE 5 LANGKAH DI BROWSER:</div>
+            <div class="syntax-title"><i data-lucide="list-checks" style="width:13px;height:13px"></i>UJI LIVE 5 SKENARIO DI BROWSER (EKSPEKTASI HASIL):</div>
             <ul class="syntax-list">
-              <li><strong>1.</strong> Buka <code>/dashboard/</code> sebelum login -&gt; otomatis dilempar ke <code>/login/?next=/dashboard/</code>.</li>
-              <li><strong>2.</strong> Klik <strong>Daftar</strong> (<code>/register/</code>) -&gt; buat akun baru (sandi kuat misal <code>Kampus2026!</code>).</li>
-              <li><strong>3.</strong> Masuk di <code>/login/</code> -&gt; masuk ke <strong>Dashboard</strong> + pesan <em>"Selamat datang, ...!"</em>.</li>
+              <li><strong>1.</strong> Buka <code>/dashboard/</code> sebelum login -&gt; langsung dilempar ke <code>/login/?next=/dashboard/</code>.</li>
+              <li><strong>2.</strong> Klik <strong>Daftar</strong> (<code>/register/</code>) -&gt; buat akun baru pakai sandi kuat (<code>Kampus2026!</code>).</li>
+              <li><strong>3.</strong> Masuk di <code>/login/</code> -&gt; masuk <strong>Dashboard</strong> + pesan <em>"Selamat datang, ...!"</em>.</li>
               <li><strong>4.</strong> Buka <strong>Profil</strong> (<code>/profile/</code>), isi Nama Lengkap &amp; Simpan -&gt; refresh, data tetap tersimpan!</li>
-              <li><strong>5.</strong> Klik <strong>Logout</strong> -&gt; balik ke Beranda, lalu coba akses <code>/dashboard/</code> lagi -&gt; terkunci kembali!</li>
+              <li><strong>5.</strong> Klik <strong>Logout</strong> -&gt; balik ke Beranda, lalu coba buka <code>/dashboard/</code> lagi -&gt; terkunci kembali!</li>
             </ul>
           </div>
         </div>
@@ -827,12 +891,12 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 10: BEDAH TEMPLATE KEAMANAN ==================== -->
-  <section class="slide" id="s10" data-sec="Babak 3 · Bedah Template">
+  <!-- ==================== SLIDE 11: BEDAH TEMPLATE KEAMANAN ==================== -->
+  <section class="slide" id="s11" data-sec="Babak 3 · Bedah Template">
     <div class="content">
       <div class="kick"><i data-lucide="code" style="width:14px;height:14px"></i>Babak 3 · Di Balik Layar Template Starter Kit</div>
       <h2>Bedah 3 Pola Keamanan Template: Navbar, Flash &amp; Logout POST</h2>
-      <p class="sub">Klik tab di bawah untuk melihat bagaimana <code>base.html</code> dan <code>login.html</code> berkomunikasi aman dengan Django Auth.</p>
+      <p class="sub">Klik 3 tab di bawah untuk memahami bagaimana <code>base.html</code> dan <code>login.html</code> berkomunikasi aman dengan Django Auth.</p>
 
       <div class="tabbar" id="tpl-tabs">
         <button class="tabbtn on" type="button" onclick="showTpl(0, this)">1. Navbar Adaptif &amp; POST Logout</button>
@@ -854,12 +918,46 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 11: FRESHMEN SHIELD ==================== -->
-  <section class="slide" id="s11" data-sec="Babak 3 · Debugging">
+  <!-- ==================== SLIDE 12: FLASK VS DJANGO UNTUK AUTENTIKASI ==================== -->
+  <section class="slide" id="s12" data-sec="Babak 3 · Flask vs Django Auth">
+    <div class="content">
+      <div class="kick"><i data-lucide="scale" style="width:14px;height:14px"></i>Babak 3 · Kenapa Developer Suka Django Auth?</div>
+      <h2>Perbandingan Autentikasi: Flask vs Django</h2>
+      <p class="sub">Setelah merasakan sendiri memasang sistem login dalam 5 langkah ringkas, lihat bedanya kalau kamu harus membangun fitur yang sama di <strong>Flask</strong>!</p>
+
+      <div class="cols c2">
+        <div class="card">
+          <h3><i data-lucide="layers" style="width:15px;height:15px;color:var(--teal);vertical-align:-2px"></i> Autentikasi di Flask (Rakit Sendiri)</h3>
+          <ul class="procon">
+            <li><span class="tag-pro">PLUS</span><span>Bebas merancang skema tabel user &amp; token (misal JWT murni untuk API mobile).</span></li>
+            <li><span class="tag-con">MINUS</span><span>Harus instal &amp; gabungkan beberapa library luar: <code>Flask-Login</code> + <code>Werkzeug</code> hash + <code>Flask-WTF</code> (CSRF).</span></li>
+            <li><span class="tag-con">MINUS</span><span>Harus tulis sendiri tabel <code>User</code>, fungsi <code>set_password()</code>, <code>check_password()</code>, dan aturan validasi sandi kuat.</span></li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-color:var(--accent-border)">
+          <h3><i data-lucide="server" style="width:15px;height:15px;color:var(--accent);vertical-align:-2px"></i> Autentikasi di Django (Siap Pakai!)</h3>
+          <ul class="procon">
+            <li><span class="tag-pro">PLUS</span><span><strong>100% bawaan resmi:</strong> tabel <code>auth_user</code>, PBKDF2 hashing + salt, <code>UserCreationForm</code>, session, &amp; <code>@login_required</code>.</span></li>
+            <li><span class="tag-pro">PLUS</span><span>Standar keamanan CSRF, validasi sandi, &amp; manajemen izin/grup langsung teruji industri.</span></li>
+            <li><span class="tag-con">MINUS</span><span>Kalau butuh ubah struktur model <code>User</code> bawaan secara total, perlu tahu konsep <code>AbstractUser</code> sejak awal proyek.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="check-result-box" style="margin-top:10px">
+        <i data-lucide="sparkles"></i>
+        <span><strong>Kesimpulan Praktis:</strong> Untuk web dengan halaman login, peran user/admin, dan keamanan standar industri, <strong>Django Auth menghemat puluhan jam kerja</strong> sekaligus mengurangi risiko celah keamanan buatan sendiri!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 13: FRESHMEN SHIELD ==================== -->
+  <section class="slide" id="s13" data-sec="Babak 3 · Debugging">
     <div class="content">
       <div class="kick"><i data-lucide="shield-alert" style="width:14px;height:14px"></i>Babak 3 · Freshmen Shield (Anti-Panik Auth)</div>
-      <h2>5 Error Klasik Django Auth &amp; Solusi Kilatnya</h2>
-      <p class="sub">Ketemu layar kuning/merah saat menguji login atau registrasi? Cocokkan dengan 5 kartu diagnosa di bawah ini.</p>
+      <h2>5 Error Klasik Pemula Django Auth &amp; Solusi Kilatnya</h2>
+      <p class="sub">Ketemu layar kuning atau error merah saat mengetes login/daftar? Cocokkan dengan 5 kartu diagnosa cepat di bawah ini.</p>
 
       <div class="shield-grid">
         <div class="shield-card">
@@ -870,7 +968,7 @@ pre.codebody{
 
         <div class="shield-card">
           <div class="shield-top"><span class="shield-err">Forbidden (403): CSRF verification failed</span><span class="shield-badge">Template Form</span></div>
-          <p class="shield-why">Form dengan <code>method="post"</code> tidak memiliki token anti-pembajakan CSRF.</p>
+          <p class="shield-why">Form dengan <code>method="post"</code> lupa diberi stempel token anti-pembajakan CSRF.</p>
           <code class="shield-fix">Selalu tulis {% csrf_token %} tepat di bawah tag &lt;form method="post"&gt;</code>
         </div>
 
@@ -882,21 +980,21 @@ pre.codebody{
 
         <div class="shield-card">
           <div class="shield-top"><span class="shield-err">Edit Profil sukses tapi data balik kosong saat refresh</span><span class="shield-badge">Langkah 4</span></div>
-          <p class="shield-why">Atribut <code>request.user.first_name</code> sudah diubah di memori, tapi lupa disimpan ke DB.</p>
+          <p class="shield-why">Atribut <code>request.user.first_name</code> baru diubah di memori, lupa disimpan ke database.</p>
           <code class="shield-fix">Pastikan memanggil request.user.save() sebelum redirect('profile')</code>
         </div>
 
         <div class="shield-card" style="grid-column:span 2">
           <div class="shield-top"><span class="shield-err">NoReverseMatch: Reverse for 'dashboard' / 'login' not found</span><span class="shield-badge">Langkah 5</span></div>
-          <p class="shield-why">Nama route di <code>redirect('...')</code> tidak ditemukan di <code>blog/urls.py</code> atau lupa <code>Ctrl + S</code>.</p>
+          <p class="shield-why">Nama route di <code>redirect('...')</code> belum didaftarkan di <code>blog/urls.py</code> atau lupa <code>Ctrl + S</code>.</p>
           <code class="shield-fix">Cek blog/urls.py: pastikan name='register', 'login', 'logout', 'dashboard', 'profile' lengkap</code>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SLIDE 12: RUBRIK & TUGAS SLOT 2 ==================== -->
-  <section class="slide" id="s12" data-sec="Babak 4 · Tugas Lab">
+  <!-- ==================== SLIDE 14: RUBRIK & TUGAS SLOT 2 ==================== -->
+  <section class="slide" id="s14" data-sec="Babak 4 · Tugas Lab">
     <div class="content">
       <div class="kick"><i data-lucide="list-checks" style="width:14px;height:14px"></i>Babak 4 · Tugas Slot 2 (Modul P12 · Django Auth)</div>
       <h2>Tugas: Sistem Autentikasi Lengkap + Dashboard User</h2>
@@ -905,7 +1003,7 @@ pre.codebody{
       <div class="cols c2">
         <div class="card">
           <h3 style="display:flex;align-items:center;gap:6px"><i data-lucide="shield-check" style="width:15px;height:15px;color:var(--accent)"></i>Rubrik 100 Poin (Klik Baris Untuk Detail)</h3>
-          <table class="tbl" id="rubrik-tbl" style="margin-top:6px">
+          <div class="tbl-wrap" style="margin-top:6px"><table class="tbl" id="rubrik-tbl">
             <thead><tr><th>Kriteria</th><th>Bobot</th><th>Target Skor Penuh</th></tr></thead>
             <tbody>
               <tr class="sel-row on" onclick="pickRubrik(0, this)"><td>Login</td><td><strong>25%</strong></td><td><code>authenticate()</code> + <code>login()</code> + error handling</td></tr>
@@ -913,7 +1011,7 @@ pre.codebody{
               <tr class="sel-row" onclick="pickRubrik(2, this)"><td>Protected Views</td><td><strong>25%</strong></td><td><code>@login_required</code> + <code>LOGIN_URL = 'login'</code></td></tr>
               <tr class="sel-row" onclick="pickRubrik(3, this)"><td>Dashboard</td><td><strong>25%</strong></td><td>Welcome nama user, daftar data pribadi, Logout</td></tr>
             </tbody>
-          </table>
+          </table></div>
           <div class="check-result-box" style="margin-top:8px">
             <i data-lucide="info"></i>
             <span id="rubrik-detail-text">Login (25%): Verifikasi akun memakai authenticate(), buat sesi via login(), dan tampilkan pesan error jika kredensial salah.</span>
@@ -946,12 +1044,12 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 13: PETA INTEGRASI ==================== -->
-  <section class="slide" id="s13" data-sec="Babak 4 · Peta Integrasi">
+  <!-- ==================== SLIDE 15: PETA INTEGRASI ==================== -->
+  <section class="slide" id="s15" data-sec="Babak 4 · Peta Integrasi">
     <div class="content">
       <div class="kick"><i data-lucide="link" style="width:14px;height:14px"></i>Babak 4 · Dua Pilihan Jalur Pengumpulan Slot 2</div>
       <h2>Pasang Auth ke Blog Kampus <em>atau</em> Proyek Katalog Produkmu</h2>
-      <p class="sub">Kerennya Django Auth: 5 langkah hari ini tidak bergantung pada tema proyek — kamu bisa memilih salah satu jalur di bawah sesuai kenyamananmu.</p>
+      <p class="sub">Kerennya Django Auth: 5 langkah hari ini tidak bergantung pada tema proyek — kamu bebas memilih salah satu jalur di bawah sesuai kenyamananmu.</p>
 
       <div class="cols c2">
         <div class="card">
@@ -959,8 +1057,8 @@ pre.codebody{
           <h3>Blog Kampus + Sistem Autentikasi</h3>
           <ul class="syntax-list" style="margin-top:6px">
             <li>Selesaikan Langkah 1 sampai 5 di proyek <code>praktikum-p11</code>.</li>
-            <li>Coba buat 1 akun member baru via <code>/register/</code>, login, edit profil di <code>/profile/</code>, dan pastikan Dashboard menampilkan sambutan nama user.</li>
-            <li>Bonus: Login di <code>/admin/</code> lalu buat 1 artikel atas nama member tersebut agar muncul di Dashboard pribadinya!</li>
+            <li>Daftar 1 akun member baru via <code>/register/</code>, login, edit profil di <code>/profile/</code>, dan pastikan Dashboard menampilkan sambutan nama user.</li>
+            <li>Bonus: Login di <code>/admin/</code> lalu buat 1 artikel atas nama member tersebut agar tampil di Dashboard pribadinya!</li>
           </ul>
         </div>
 
@@ -970,20 +1068,20 @@ pre.codebody{
           <ul class="syntax-list" style="margin-top:6px">
             <li>Salin <code>LOGIN_URL = 'login'</code>, <code>forms.py</code>, 5 views auth, 5 URL, dan 4 template auth ke proyek <code>Katalog Produk</code> Slot 1-mu.</li>
             <li>Di <code>dashboard(request)</code>, tampilkan ringkasan pesanan (<code>Order</code>) atau produk katalog milik user.</li>
-            <li>Kumpulkan hasil gabungan sebagai 1 aplikasi full-stack Django yang siap jadi portofolio!</li>
+            <li>Kumpulkan hasil gabungan sebagai 1 aplikasi full-stack Django yang layak masuk portofolio!</li>
           </ul>
         </div>
       </div>
 
       <div class="check-result-box" style="margin-top:12px">
         <i data-lucide="sparkles"></i>
-        <span><strong>Tips Skor 100:</strong> Pastikan saat Asdos mengetes membuka <code>/dashboard/</code> di mode Incognito, browser langsung mengarahkan ke <code>/login/?next=/dashboard/</code> tanpa error 404!</span>
+        <span><strong>Tips Skor 100:</strong> Uji membuka <code>/dashboard/</code> di jendela Incognito/Private Browser — pastikan langsung diarahkan ke <code>/login/?next=/dashboard/</code> tanpa 404!</span>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SLIDE 14: KUIS & PENUTUP ==================== -->
-  <section class="slide" id="s14" data-sec="Babak 4 · Kuis & Penutup">
+  <!-- ==================== SLIDE 16: KUIS & PENUTUP ==================== -->
+  <section class="slide" id="s16" data-sec="Babak 4 · Kuis & Penutup">
     <div class="content">
       <div class="kick"><i data-lucide="help-circle" style="width:14px;height:14px"></i>Babak 4 · Cek Pemahaman &amp; Penutup Seri Django</div>
       <h2>Kuis Cepat 4 Soal &amp; Rekap Perjalanan Flask &rarr; Django</h2>
@@ -1004,8 +1102,8 @@ pre.codebody{
           <div class="card">
             <h3 style="display:flex;align-items:center;gap:6px"><i data-lucide="circle-check" style="width:16px;height:16px;color:var(--accent)"></i>Yang Kamu Kuasai di P11</h3>
             <ul style="margin-left:18px;font-size:12.2px;color:var(--dim);display:flex;flex-direction:column;gap:4px">
+              <li>Analogi gelang tiket (Session), hashing PBKDF2 + salt, &amp; stempel <code>{% csrf_token %}</code>.</li>
               <li>Konfigurasi <code>LOGIN_URL = 'login'</code> untuk mencegah 404 <code>/accounts/login/</code>.</li>
-              <li>Registrasi aman &amp; hashing PBKDF2 otomatis via <code>UserCreationForm</code>.</li>
               <li>Siklus <code>authenticate()</code>, <code>login()</code>, <code>logout()</code> + <code>messages</code> flash.</li>
               <li>Proteksi halaman privat (<code>dashboard</code> &amp; <code>profile</code>) memakai <code>@login_required</code>.</li>
             </ul>
@@ -1014,7 +1112,7 @@ pre.codebody{
           <div class="card" style="background:#1C0C14;color:#FFF1F2;border-color:rgba(251,113,133,0.4)">
             <div style="font:700 10.5px/1 var(--mono);color:#FDA4AF;margin-bottom:4px">REKAP SERI BACKEND (P09 &rarr; P11)</div>
             <h3 style="color:#FFF;margin-bottom:4px">Database + Full-Stack MVT + Autentikasi</h3>
-            <p style="color:#FECDD3;font-size:12px">Kamu sudah melewati SQLite ORM di Flask (P09), Django MVT + Model Relasi + Custom Admin (P10), hingga Sistem Autentikasi &amp; Proteksi Halaman (P11)!</p>
+            <p style="color:#FECDD3;font-size:12px">Selamat! Kamu sudah menguasai SQLite ORM di Flask (P09), Django MVT + Model Relasi + Custom Admin (P10), hingga Sistem Autentikasi &amp; Proteksi Halaman (P11)!</p>
           </div>
         </div>
       </div>
@@ -1025,7 +1123,7 @@ pre.codebody{
 
 <nav class="dock" aria-label="Navigasi Slide">
   <button class="dock-btn" id="prevBtn" type="button" title="Slide Sebelumnya" aria-label="Slide Sebelumnya"><i data-lucide="chevron-left"></i></button>
-  <div class="count"><span id="curNum">01</span> / <span id="totNum">14</span><span class="seclabel" id="secLabel">Pembuka</span></div>
+  <div class="count"><span id="curNum">01</span> / <span id="totNum">16</span><span class="seclabel" id="secLabel">Pembuka</span></div>
   <button class="dock-btn" id="nextBtn" type="button" title="Slide Berikutnya" aria-label="Slide Berikutnya"><i data-lucide="chevron-right"></i></button>
   <button class="dock-btn" id="fsBtn" type="button" title="Layar Penuh (F)" aria-label="Toggle Layar Penuh"><i data-lucide="maximize-2"></i></button>
 </nav>
@@ -1139,12 +1237,12 @@ function copyTermCmds(id, btn){
   });
 }
 
-/* WIDGET 1: 4 LAPISAN AUTH (SLIDE 2) */
+/* WIDGET 1: ANALOGI KONSER / VIP (SLIDE 2) */
 const FLOW_NOTES = [
-  "Lapis 1 ({% csrf_token %}): Tanpa token rahasia ini di dalam <form method=\"post\">, Django langsung menolak request dengan status 403 Forbidden.",
-  "Lapis 2 (authenticate): Mengambil password yang diketik user, meng-hash ulang dengan salt dari DB, lalu mencocokkannya. Jika cocok -> objek User; jika salah -> None.",
-  "Lapis 3 (login & logout): login(request, user) menulis sessionid ke tabel django_session & mengirim cookie HTTPOnly ke browser. logout(request) langsung menghapus sesi itu.",
-  "Lapis 4 (@login_required): Mengecek request.user.is_authenticated sebelum fungsi view berjalan. Jika False, browser di-redirect 302 ke LOGIN_URL ('login')."
+  "Tahap 1 (Register): Sama seperti membuat kartu anggota baru. Django menyimpan akun ke tabel bawaan auth_user, tetapi password-nya langsung diubah jadi kode acak (hash) agar tidak terbaca siapa pun!",
+  "Tahap 2 (authenticate): Petugas loket mengambil sandi yang kamu ketik, meng-hash ulang dengan salt milik akunmu, lalu mencocokkannya. Jika cocok -> dikembalikan objek User; jika salah -> None.",
+  "Tahap 3 (login & sessionid): Setelah cocok, login(request, user) memasang 'gelang tiket' (cookie sessionid HttpOnly) di browser. Tiap pindah halaman, gelang ini otomatis ditunjukkan ke server!",
+  "Tahap 4 (@login_required & logout): Satpam di depan /dashboard/ & /profile/ selalu mengecek gelang tiketmu. Saat logout(request) dipanggil, gelang langsung digunting sehingga halaman privat terkunci lagi!"
 ];
 function showFlow(i, card){
   $$('#flow-cards .flow-card').forEach(c => c.classList.remove('on'));
@@ -1152,7 +1250,31 @@ function showFlow(i, card){
   $('#flow-detail').textContent = FLOW_NOTES[i];
 }
 
-/* WIDGET 2: BEDAH TEMPLATE KEAMANAN (SLIDE 10) */
+/* WIDGET 2: SIMULATOR HASHING PASSWORD (SLIDE 3) */
+function simHash(){
+  const raw = ($('#hash-in') && $('#hash-in').value) || '';
+  $('#hash-plain').textContent = raw ? raw : '(kosong)';
+  if(!raw){
+    $('#hash-django').textContent = '(ketik contoh password di atas untuk melihat hasil hash PBKDF2)';
+    return;
+  }
+  // Deterministic visual PBKDF2-like preview for offline teaching demo
+  let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+  for(let i = 0; i < raw.length; i++){
+    const ch = raw.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 0x01000193) >>> 0;
+    h2 = Math.imul(h2 ^ (ch + i * 17), 0x85ebca6b) >>> 0;
+  }
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  let salt = '', digest = '';
+  let s = (h1 ^ 0x5f3759df) >>> 0, d = (h2 ^ 0x27d4eb2d) >>> 0;
+  for(let i = 0; i < 12; i++){ s = (Math.imul(s, 1664525) + 1013904223) >>> 0; salt += chars[s % 62]; }
+  for(let i = 0; i < 43; i++){ d = (Math.imul(d ^ (i * 31), 22695477) + 1) >>> 0; digest += chars[d % 64]; }
+  $('#hash-django').textContent = `pbkdf2_sha256$870000$${salt}$${digest}=`;
+}
+simHash();
+
+/* WIDGET 3: BEDAH TEMPLATE KEAMANAN (SLIDE 11) */
 const TPL_TABS = [
   {
     f: "templates/base.html (Navbar Adaptif & Logout POST)",
@@ -1178,7 +1300,7 @@ function showTpl(i, btn){
 }
 showTpl(0, null);
 
-/* WIDGET 3: RUBRIK, CHECKLIST & QUIZ */
+/* WIDGET 4: RUBRIK, CHECKLIST & QUIZ */
 const RUBRIK = [
   "Login (25%): Verifikasi akun memakai authenticate(), buat sesi via login(), dan tampilkan pesan error jika kredensial salah.",
   "Register (25%): Menggunakan RegisterForm turunan UserCreationForm (username, email, password1, password2) yang memvalidasi & meng-hash sandi.",
@@ -1231,9 +1353,9 @@ const QUIZ = [
     a: 1
   },
   {
-    q: "Apa perbedaan utama antara fungsi authenticate() dan login() pada Django Auth?",
+    q: "Dalam analogi konser, apa perbedaan utama antara authenticate() dan login() pada Django Auth?",
     o: [
-      "authenticate() hanya memverifikasi username & password, sedangkan login() menyimpan sesi login ke cookie browser",
+      "authenticate() hanya mengecek KTP (username & password cocok/tidak), sedangkan login() memasang gelang tiket sesi (cookie) di browser",
       "login() menghapus user, sedangkan authenticate() membuat tabel baru",
       "Keduanya identik dan boleh dipakai salah satu saja",
       "authenticate() hanya berjalan di file HTML"
@@ -1269,7 +1391,7 @@ function renderQuiz(reset){
     $('#q-no').textContent = 'Hasil Evaluasi Kuis P11';
     $('#q-dots').innerHTML = QUIZ.map((_, i) => `<span style="background:${qMarks[i] ? '#16A34A' : '#DC2626'}"></span>`).join('');
     $('#q-text').innerHTML = `<span style="font-size:20px;font-family:var(--disp);color:#E11D48">Skor Kamu: ${qScore} / ${QUIZ.length}</span>`;
-    $('#q-options').innerHTML = `<p style="grid-column:span 2;font:400 12.5px/1.5 var(--sans);color:var(--dim)">${qScore >= 3 ? 'Luar biasa! Kamu sudah paham fondasi keamanan autentikasi Django dari CSRF, PBKDF2 hash, sesi, sampai @login_required.' : 'Coba tinjau ulang Slide 2 (Alur Auth), Slide 5 (LOGIN_URL), dan Slide 7–8 (Views).'}</p>`;
+    $('#q-options').innerHTML = `<p style="grid-column:span 2;font:400 12.5px/1.5 var(--sans);color:var(--dim)">${qScore >= 3 ? 'Luar biasa! Kamu sudah paham konsep autentikasi Django dari analogi gelang tiket (Session), hashing PBKDF2, CSRF, sampai @login_required.' : 'Coba tinjau ulang Slide 2–3 (Analogi & Hashing), Slide 6 (LOGIN_URL), dan Slide 8–9 (Views).'}</p>`;
     $('#q-footer').innerHTML = '<button class="sim-btn" type="button" onclick="renderQuiz(true)">Ulangi Kuis</button>';
     return;
   }
@@ -1295,9 +1417,9 @@ function renderQuiz(reset){
 /* DECK ENGINE, COPY & LIGHTBOX */
 const slides = Array.from($$('.slide'));
 const totalSlides = slides.length;
-let curSlide = 0, fitTimer = null, t4Done = false;
+let curSlide = 0, fitTimer = null, t5Done = false;
 const HOOKS = {
-  s4(){ if(!t4Done){ t4Done = true; runTerm('term-setup', true); } }
+  s5(){ if(!t5Done){ t5Done = true; runTerm('term-setup', true); } }
 };
 
 function fitActive(){

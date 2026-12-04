@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>P10 · Django: MVT, Model &amp; Admin Instan — Deck Praktikum Interaktif</title>
-<meta name="description" content="Deck praktikum Pemrograman Web P10 (Modul P10-P11) — Pengenalan Django MVT, Model Category & Post dengan ForeignKey, Migrasi, Custom Django Admin, dan ORM Views.">
+<meta name="description" content="Deck praktikum Pemrograman Web P10 (Modul P10-P11) ramah pemula — Apa itu Django, Flask vs Django, MVT, peta file, Model Category & Post, Migrasi, Custom Admin, dan ORM Views.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,7 +48,11 @@ const ICONS={
   "info":"<circle cx='12' cy='12' r='10'/><path d='M12 16v-4'/><path d='M12 8h.01'/>",
   "help-circle":"<circle cx='12' cy='12' r='10'/><path d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'/><path d='M12 17h.01'/>",
   "alert-triangle":"<path d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z'/><path d='M12 9v4'/><path d='M12 17h.01'/>",
-  "sliders":"<line x1='4' x2='4' y1='21' y2='14'/><line x1='4' x2='4' y1='10' y2='3'/><line x1='12' x2='12' y1='21' y2='12'/><line x1='12' x2='12' y1='8' y2='3'/><line x1='20' x2='20' y1='21' y2='16'/><line x1='20' x2='20' y1='12' y2='3'/><line x1='2' x2='6' y1='14' y2='14'/><line x1='10' x2='14' y1='8' y2='8'/><line x1='18' x2='22' y1='16' y2='16'/>"
+  "sliders":"<line x1='4' x2='4' y1='21' y2='14'/><line x1='4' x2='4' y1='10' y2='3'/><line x1='12' x2='12' y1='21' y2='12'/><line x1='12' x2='12' y1='8' y2='3'/><line x1='20' x2='20' y1='21' y2='16'/><line x1='20' x2='20' y1='12' y2='3'/><line x1='2' x2='6' y1='14' y2='14'/><line x1='10' x2='14' y1='8' y2='8'/><line x1='18' x2='22' y1='16' y2='16'/>",
+  "compass":"<circle cx='12' cy='12' r='10'/><polygon points='16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76'/>",
+  "scale":"<path d='m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z'/><path d='m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z'/><path d='M7 21h10'/><path d='M12 3v18'/><path d='M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2'/>",
+  "book-open":"<path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/><path d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/>",
+  "home":"<path d='m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><polyline points='9 22 9 12 15 12 15 22'/>"
 };
 window.lucide={createIcons:function(){
 document.querySelectorAll('i[data-lucide]').forEach(function(el){
@@ -69,7 +73,7 @@ el.replaceWith(svg);
 </script>
 <style>
 /* ========================================================
-   THEME DEEP INDIGO & ROYAL SLATE — SOP P10 DJANGO MVT
+   THEME DEEP INDIGO & ROYAL SLATE — SOP P10 DJANGO AWAM
    ======================================================== */
 :root{
   --disp:'Unbounded',sans-serif;
@@ -164,7 +168,7 @@ html,body{
 }
 .dock-btn:hover{transform:scale(1.08);box-shadow:0 6px 14px rgba(79,70,229,.18)}
 .dock-btn svg{width:16px;height:16px}
-.count{font:600 12px/1 var(--mono);color:var(--dim);padding:0 8px;min-width:118px;text-align:center}
+.count{font:600 12px/1 var(--mono);color:var(--dim);padding:0 8px;min-width:124px;text-align:center}
 .count .seclabel{display:block;margin-top:3px;font:600 10px/1 var(--sans);color:var(--faint)}
 
 #deck{position:relative;width:100%;height:100dvh;display:grid;place-items:center;z-index:1}
@@ -197,6 +201,7 @@ code{font-family:var(--mono);font-size:.9em;background:rgba(15,23,42,0.06);paddi
 .cols>*{min-width:0;max-width:100%}
 .cols.c2{grid-template-columns:1fr 1fr}
 .cols.c3{grid-template-columns:repeat(3,1fr)}
+.cols.c4{grid-template-columns:repeat(4,1fr)}
 
 .card{
   background:var(--spec-top),var(--grad-glass);
@@ -234,7 +239,7 @@ code{font-family:var(--mono);font-size:.9em;background:rgba(15,23,42,0.06);paddi
 .codehead-copy:hover{background:var(--accent);color:#FFF}
 pre.codebody{
   padding:10px 14px;overflow-x:auto;overflow-y:auto;
-  max-height:clamp(165px, 34vh, 275px);
+  max-height:clamp(160px, 32vh, 265px);
   font:400 11.2px/1.45 var(--mono);color:#F8FAFC;margin:0;tab-size:4;
 }
 .kw{color:#FB7185;font-weight:600}.fn{color:#818CF8;font-weight:500}.str{color:#FDE68A}.cm{color:#94A3B8;font-style:italic}.num{color:#38BDF8;font-weight:600}
@@ -244,7 +249,7 @@ pre.codebody{
   background:#0F1533;padding:6px 12px;border-top:1px solid #1E285A;
   font:500 11px/1.35 var(--sans);color:#C7D2FE;display:flex;align-items:center;gap:7px;
 }
-.codefoot code{background:rgba(129,140,248,0.22);color:#E0E7FF}
+.codefoot code,.card[style*="#0B0F26"] code{background:rgba(129,140,248,0.22);color:#E0E7FF}
 .codefoot svg{width:13px;height:13px;color:#818CF8;flex-shrink:0}
 
 .syntax-box{
@@ -270,7 +275,7 @@ pre.codebody{
 .term-os{display:inline-flex;gap:4px;background:rgba(0,0,0,0.28);padding:2px;border-radius:7px}
 .os-btn{border:none;background:transparent;color:#94A3B8;font:600 10.5px/1 var(--mono);padding:4px 8px;border-radius:5px;cursor:pointer;transition:.15s}
 .os-btn.on{background:var(--accent);color:#FFF}
-.term-body{padding:10px 14px;font:400 11.3px/1.55 var(--mono);color:#E2E8F0;min-height:80px;max-height:190px;overflow:auto}
+.term-body{padding:10px 14px;font:400 11.3px/1.55 var(--mono);color:#E2E8F0;min-height:80px;max-height:185px;overflow:auto}
 .term .ln{display:block;white-space:pre-wrap;word-break:break-word}
 .term .ln.cmd{color:#C7D2FE;font-weight:600}
 .term .ln.out{color:#94A3B8}.term .ln.out.ok{color:#4ADE80}.term .ln.out.hi{color:#38BDF8}
@@ -296,6 +301,9 @@ pre.codebody{
 .warn-box{background:#FFFBEB;border-color:#FDE68A;color:#92400E}
 .warn-box strong{color:#78350F}
 .warn-box svg{color:#D97706}
+.ok-box{background:#ECFDF5;border-color:#A7F3D0;color:#065F46}
+.ok-box strong{color:#064E3B}
+.ok-box svg{color:#059669}
 
 .shotcard{
   background:var(--spec-top),var(--grad-glass);
@@ -305,7 +313,7 @@ pre.codebody{
   transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;min-width:0;align-self:start;
 }
 .shotcard:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(79,70,229,0.18)}
-.shotcard .imgwrap{border-radius:8px;overflow:hidden;background:#080b1c;border:1px solid rgba(0,0,0,.15);height:clamp(165px, 28vh, 255px);position:relative}
+.shotcard .imgwrap{border-radius:8px;overflow:hidden;background:#080b1c;border:1px solid rgba(0,0,0,.15);height:clamp(165px, 27vh, 250px);position:relative}
 .shotcard img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .shotcap{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding:2px 4px;flex-wrap:wrap}
 .shottitle{font:600 11.5px/1.3 var(--sans);color:var(--ink);display:flex;align-items:center;gap:5px}
@@ -334,7 +342,7 @@ pre.codebody{
 .tabbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .tabbtn{
   border:1px solid var(--accent-border);background:rgba(255,255,255,0.85);
-  color:var(--dim);font:600 11.5px/1 var(--mono);padding:6px 11px;border-radius:8px;cursor:pointer;transition:.15s;
+  color:var(--dim);font:600 11.2px/1 var(--mono);padding:6px 10px;border-radius:8px;cursor:pointer;transition:.15s;
 }
 .tabbtn.on{background:var(--accent);color:#FFF;border-color:var(--accent)}
 
@@ -345,9 +353,25 @@ pre.codebody{
 .sim-btn:hover{background:var(--accent-dark)}
 .sim-btn.sec{background:#F1F5F9;color:#1E293B;border:1px solid #CBD5E1}
 
-.mvt-card{border:1px solid #CBD5E1;background:#FFF;border-radius:12px;padding:12px 14px;cursor:pointer;transition:.15s}
+.mvt-card{border:1px solid #CBD5E1;background:#FFF;border-radius:12px;padding:11px 13px;cursor:pointer;transition:.15s}
 .mvt-card:hover,.mvt-card.on{border-color:var(--accent);background:#EEF2FF;box-shadow:0 4px 14px rgba(79,70,229,0.12)}
-.mvt-tag{font:700 10.5px/1 var(--mono);color:var(--accent-dark);margin-bottom:4px}
+.mvt-tag{font:700 10px/1 var(--mono);color:var(--accent-dark);margin-bottom:4px}
+
+.file-list{display:flex;flex-direction:column;gap:5px}
+.file-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
+  background:#FFF;border:1px solid #CBD5E1;border-radius:9px;padding:7px 11px;cursor:pointer;
+  font:600 11.5px/1.2 var(--mono);color:var(--ink);text-align:left;transition:.15s;
+}
+.file-btn:hover,.file-btn.on{border-color:var(--accent);background:#EEF2FF;color:var(--accent-dark)}
+.file-chip{font:700 9.5px/1 var(--sans);padding:2px 7px;border-radius:999px;background:#E0E7FF;color:#3730A3;white-space:nowrap}
+.file-chip.ro{background:#F1F5F9;color:#475569}
+
+.procon-list{list-style:none;display:flex;flex-direction:column;gap:5px;margin-top:6px;font-size:12px;color:var(--dim)}
+.procon-list li{display:flex;align-items:flex-start;gap:7px;line-height:1.38}
+.pc-badge{font:700 10px/1 var(--mono);padding:2px 5px;border-radius:4px;flex:none;margin-top:2px}
+.pc-pro{background:#DCFCE7;color:#166534}
+.pc-con{background:#FEE2E2;color:#991B1B}
 
 .shield-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
 .shield-card{background:#FFF;border-radius:10px;border:1px solid rgba(15,23,42,0.08);padding:8px 11px;min-width:0}
@@ -400,7 +424,7 @@ pre.codebody{
 @media (max-width:900px){
   .slide{padding:60px 16px 84px;overflow-y:auto;-webkit-overflow-scrolling:touch;align-items:flex-start}
   .content{zoom:1!important;max-width:100%!important;width:100%!important;margin:0}
-  .cols.c2,.cols.c3,.qopts,.shield-grid{grid-template-columns:1fr}
+  .cols.c2,.cols.c3,.cols.c4,.qopts,.shield-grid{grid-template-columns:1fr}
   .brand-sub{display:none}
   code,.step-action{overflow-wrap:anywhere;word-break:break-word;flex-wrap:wrap}
 }
@@ -441,50 +465,141 @@ pre.codebody{
   <!-- ==================== SLIDE 1: COVER ==================== -->
   <section class="slide on" id="s1" data-sec="Pembuka">
     <div class="content">
-      <div class="kick"><i data-lucide="layers" style="width:14px;height:14px"></i>Pertemuan 10 (Modul P10–P11) · Pemrograman Web · Django Kilat</div>
-      <h1>Django: MVT, Model Relasi &amp; Admin Instan</h1>
-      <p class="sub">Naik kelas dari micro-framework Flask ke full-stack framework <strong>Django</strong>! Dalam 1 sesi ini kita bangun aplikasi <strong>Blog Kampus</strong> dengan 2 tabel berelasi, panel Admin CRUD gratis, dan query ORM lengkap.</p>
+      <div class="kick"><i data-lucide="layers" style="width:14px;height:14px"></i>Pertemuan 10 (Modul P10–P11) · Pemrograman Web · Django Dari Nol</div>
+      <h1>Kenalan Django: MVT, Model Relasi &amp; Admin Instan</h1>
+      <p class="sub">Baru pertama kali dengar <strong>Django</strong>? Tenang! Kita mulai dari analogi super sederhana, bedah bedanya dengan <strong>Flask</strong>, lalu bangun aplikasi <strong>Blog Kampus</strong> lewat 6 langkah rapi di VS Code.</p>
 
-      <div class="cols c3" style="margin-top:14px">
+      <div class="cols c4" style="margin-top:14px">
         <div class="card">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;color:var(--accent)">
-            <i data-lucide="git-branch" style="width:18px;height:18px"></i>
-            <span style="font:700 11px/1 var(--mono)">BAGIAN 1 · S2 - S4</span>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;color:var(--accent)">
+            <i data-lucide="compass" style="width:16px;height:16px"></i>
+            <span style="font:700 10.5px/1 var(--mono)">BABAK 1 · S2 - S6</span>
           </div>
-          <h3>Transisi Flask &rarr; Django</h3>
-          <p>Kamus padanan P09 ke Django, arsitektur MVT, lalu <code>git clone</code> starter kit + <code>migrate</code> + <code>createsuperuser</code>.</p>
+          <h3>Kenalan Dari Nol</h3>
+          <p>Apa itu Django, kelebihan &amp; kekurangan vs Flask, analogi MVT, &amp; peta 7 file.</p>
         </div>
         <div class="card">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;color:var(--teal)">
-            <i data-lucide="database" style="width:18px;height:18px"></i>
-            <span style="font:700 11px/1 var(--mono)">BAGIAN 2 · S5 - S10</span>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;color:var(--teal)">
+            <i data-lucide="database" style="width:16px;height:16px"></i>
+            <span style="font:700 10.5px/1 var(--mono)">BABAK 2 · S7 - S14</span>
           </div>
-          <h3>6 Langkah Rapi di VS Code</h3>
-          <p>Daftar app <code>blog</code>, Model <code>Category</code> &amp; <code>Post</code>, Migrasi, Custom Admin, ORM Views, hingga URL Routing.</p>
+          <h3>6 Langkah Praktik</h3>
+          <p>Clone starter kit, Model berelasi, Migrasi, Custom Admin, ORM Views &amp; URL.</p>
         </div>
         <div class="card">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;color:var(--blue)">
-            <i data-lucide="list-checks" style="width:18px;height:18px"></i>
-            <span style="font:700 11px/1 var(--mono)">BAGIAN 3 · S11 - S16</span>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;color:var(--blue)">
+            <i data-lucide="shield-alert" style="width:16px;height:16px"></i>
+            <span style="font:700 10.5px/1 var(--mono)">BABAK 3 · S15 - S17</span>
           </div>
-          <h3>ORM Shell, Shield &amp; Tugas</h3>
-          <p>Cheat sheet <code>manage.py shell</code>, 5 error klasik Django, peta konversi tugas <code>Product</code> &amp; <code>Order</code>, dan kuis.</p>
+          <h3>Shell, DTL &amp; Shield</h3>
+          <p>Cheat sheet ORM shell, beda HTML Django vs Flask, &amp; 5 solusi error klasik.</p>
+        </div>
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;color:var(--amber)">
+            <i data-lucide="list-checks" style="width:16px;height:16px"></i>
+            <span style="font:700 10.5px/1 var(--mono)">BABAK 4 · S18 - S20</span>
+          </div>
+          <h3>Tugas &amp; Kuis</h3>
+          <p>Rubrik Slot 1 (<code>Product</code> + <code>Order</code>), peta konversi instan, &amp; kuis 4 soal.</p>
         </div>
       </div>
 
       <div class="check-result-box" style="margin-top:14px">
         <i data-lucide="sparkles"></i>
-        <span><strong>Kabar Baik:</strong> HTML, CSS, dan pengaturan <code>TEMPLATES</code> sudah disiapkan di starter kit — kamu cukup ikuti <strong>Langkah 1 sampai 6</strong> tanpa tersandung bug konfigurasi!</span>
+        <span><strong>Santai Saja:</strong> Kamu tidak bikin tampilan dari nol — HTML &amp; CSS sudah siap di starter kit, jadi fokus penuh memahami cara kerja Django tanpa pusing CSS!</span>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SLIDE 2: KAMUS FLASK -> DJANGO ==================== -->
-  <section class="slide" id="s2" data-sec="Babak 1 · Kamus Django">
+  <!-- ==================== SLIDE 2: APA ITU DJANGO (ANALOGI AWAM) ==================== -->
+  <section class="slide" id="s2" data-sec="Babak 1 · Apa Itu Django?">
     <div class="content">
-      <div class="kick"><i data-lucide="refresh-cw" style="width:14px;height:14px"></i>Babak 1 · Jangan Takut Pindah Framework</div>
-      <h2>Kamus Kilat: Flask (P09) &rarr; Django (P10)</h2>
-      <p class="sub">Konsepnya 90% sama persis dengan yang sudah kamu kuasai di P09 — Django hanya memisahkan file lebih rapi dan memberimu panel <strong>Admin</strong> serta <strong>Migrasi</strong> bawaan.</p>
+      <div class="kick"><i data-lucide="home" style="width:14px;height:14px"></i>Babak 1 · Mulai dari Nol (Tanpa Istilah Ribet)</div>
+      <h2>Apa Itu Django? Bayangkan Apartemen <em>Full-Furnished</em>!</h2>
+      <p class="sub"><strong>Django</strong> adalah web framework berbasis <strong>Python</strong> (sama seperti Flask di P01–P09), tetapi mengusung prinsip <em>"Batteries Included"</em> — artinya hampir semua fitur penting web sudah tersedia dari pabrik!</p>
+
+      <div class="cols c2">
+        <div class="card">
+          <div style="font:700 10.5px/1 var(--mono);color:var(--teal);margin-bottom:4px">ANALOGI FLASK (YANG SUDAH KAMU PELAJARI)</div>
+          <h3>Rumah Kosong Siap Huni</h3>
+          <p style="margin-bottom:8px">Ringan dan bebas! Kamu bisa langsung masuk, tapi kalau butuh lemari (<strong>Database ORM</strong>), kunci pintu (<strong>Login</strong>), atau meja resepsionis (<strong>Panel Admin</strong>), kamu harus beli dan rakit sendiri satu per satu.</p>
+          <div class="syntax-box" style="margin-top:auto">
+            <div class="syntax-title">INGAT P09 KEMARIN?</div>
+            <p style="font-size:11.5px">Untuk bisa Tambah, Edit, Hapus data Menu di Flask, kita harus bikin form HTML dan 4 route manual di <code>app.py</code>.</p>
+          </div>
+        </div>
+
+        <div class="card" style="border-color:var(--accent-border)">
+          <div style="font:700 10.5px/1 var(--mono);color:var(--accent-dark);margin-bottom:4px">ANALOGI DJANGO (YANG KITA PELAJARI HARI INI)</div>
+          <h3>Apartemen <em>Full-Furnished</em> + Satpam</h3>
+          <p style="margin-bottom:8px">Begitu bikin proyek, kamu langsung dikasih paket lengkap: <strong>Database ORM + Migrasi</strong>, <strong>Panel Admin CRUD otomatis</strong>, <strong>Sistem Login &amp; Password Hash</strong>, hingga <strong>Pelindung Keamanan CSRF</strong>!</p>
+          <div class="syntax-box" style="margin-top:auto">
+            <div class="syntax-title">DIPAKAI DI DUNIA NYATA:</div>
+            <p style="font-size:11.5px"><strong>Instagram</strong>, <strong>Pinterest</strong>, <strong>Spotify</strong> (layanan backend), <strong>Disqus</strong>, hingga situs <strong>NASA</strong> dibangun memakai Python &amp; Django!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="check-result-box" style="margin-top:10px">
+        <i data-lucide="info"></i>
+        <span><strong>Intinya:</strong> Belajar Flask dulu di P01–P09 itu langkah paling benar karena kamu sudah paham dasar HTTP, Template, Form, &amp; Database. Sekarang Django datang untuk mempercepat kerjamu 5x lipat!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: FLASK VS DJANGO (PRO & KONTRA) ==================== -->
+  <section class="slide" id="s3" data-sec="Babak 1 · Flask vs Django">
+    <div class="content">
+      <div class="kick"><i data-lucide="scale" style="width:14px;height:14px"></i>Babak 1 · Mana yang Lebih Bagus?</div>
+      <h2>Flask vs Django: Kelebihan, Kekurangan &amp; Kapan Pakai Mana?</h2>
+      <p class="sub">Tidak ada yang "jelek" — keduanya sama-sama populer di industri, hanya beda ukuran proyek yang cocok.</p>
+
+      <div class="cols c2">
+        <div class="card">
+          <h3><i data-lucide="code" style="width:15px;height:15px;color:var(--teal);vertical-align:-2px"></i> Flask (Micro-Framework)</h3>
+          <ul class="procon-list">
+            <li><span class="pc-badge pc-pro">+</span><span><strong>Sangat ringan &amp; cepat mulai:</strong> Cukup 1 file <code>app.py</code> web langsung nyala.</span></li>
+            <li><span class="pc-badge pc-pro">+</span><span><strong>Fleksibel penuh:</strong> Bebas pilih library database, auth, atau struktur folder sendiri.</span></li>
+            <li><span class="pc-badge pc-con">-</span><span><strong>Capek di proyek besar:</strong> Panel Admin, migrasi tabel, &amp; login harus rakit manual.</span></li>
+            <li><span class="pc-badge pc-con">-</span><span><strong>Rawan berantakan</strong> di tim besar jika tidak disiplin membuat standar folder.</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3><i data-lucide="layers" style="width:15px;height:15px;color:var(--accent);vertical-align:-2px"></i> Django (Full-Stack Framework)</h3>
+          <ul class="procon-list">
+            <li><span class="pc-badge pc-pro">+</span><span><strong>Panel Admin CRUD instan:</strong> Daftar model -&gt; dapat dashboard kelola data gratis!</span></li>
+            <li><span class="pc-badge pc-pro">+</span><span><strong>Keamanan &amp; Auth bawaan:</strong> Proteksi CSRF, SQL Injection, &amp; hash sandi siap pakai.</span></li>
+            <li><span class="pc-badge pc-con">-</span><span><strong>Banyak file bawaan:</strong> Di awal pemula sering kaget melihat banyak folder &amp; aturan.</span></li>
+            <li><span class="pc-badge pc-con">-</span><span><strong>Terlalu berat ("overkill")</strong> kalau cuma mau bikin 1 halaman statis atau API mini.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:10px;padding:11px 14px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+          <span style="font:700 11px/1 var(--mono);color:var(--accent-dark)">UJI PILIHAN: KLIK KASUS PROYEK DI BAWAH!</span>
+          <div class="tabbar" id="case-tabs" style="margin:0">
+            <button class="tabbtn on" type="button" onclick="showCase(0, this)">API Cuaca 1 Endpoint</button>
+            <button class="tabbtn" type="button" onclick="showCase(1, this)">Portal Berita + Admin</button>
+            <button class="tabbtn" type="button" onclick="showCase(2, this)">Web Toko + Login User</button>
+            <button class="tabbtn" type="button" onclick="showCase(3, this)">Prototipe AI / Model ML</button>
+          </div>
+        </div>
+        <div class="check-result-box ok-box" style="margin:0">
+          <i data-lucide="circle-check"></i>
+          <span id="case-answer"><strong>Pilih Flask!</strong> Hanya butuh 1 endpoint JSON ringan tanpa butuh panel admin atau tabel user — Flask bikin kode selesai dalam 15 baris.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: KAMUS KILAT FLASK -> DJANGO ==================== -->
+  <section class="slide" id="s4" data-sec="Babak 1 · Kamus Kode">
+    <div class="content">
+      <div class="kick"><i data-lucide="refresh-cw" style="width:14px;height:14px"></i>Babak 1 · Jembatan Transisi P09 &rarr; P10</div>
+      <h2>Kamus Kilat: Kode Flask (P09) &rarr; Kode Django (P10)</h2>
+      <p class="sub">Ternyata sintaksnya 90% mirip! Klik 4 tab di bawah supaya otakmu langsung sadar: kamu bukan belajar dari nol, cuma "pindah rumah yang lebih rapi".</p>
 
       <div class="tabbar" id="dict-tabs">
         <button class="tabbtn on" type="button" onclick="showDict(0, this)">1. Struktur File</button>
@@ -506,54 +621,101 @@ pre.codebody{
 
       <div class="check-result-box" style="margin-top:10px">
         <i data-lucide="info"></i>
-        <span id="dict-note">Di Flask semua kumpul di app.py; di Django setiap tugas punya file khusus (urls.py, views.py, models.py, admin.py) supaya rapi di proyek besar.</span>
+        <span id="dict-note">Di Flask semua kumpul di app.py; di Django setiap tugas punya file khusus supaya proyek besar tetap rapi.</span>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SLIDE 3: POLA MVT & STRUKTUR PROYEK ==================== -->
-  <section class="slide" id="s3" data-sec="Babak 1 · Pola MVT">
+  <!-- ==================== SLIDE 5: POLA MVT (ANALOGI RESTORAN) ==================== -->
+  <section class="slide" id="s5" data-sec="Babak 1 · Pola MVT">
     <div class="content">
-      <div class="kick"><i data-lucide="layers" style="width:14px;height:14px"></i>Babak 1 · Arsitektur Django (MVT)</div>
-      <h2>Cara Kerja MVT: Model &middot; View &middot; Template</h2>
-      <p class="sub">Klik tiap kartu di bawah untuk memahami peran masing-masing komponen saat pengguna membuka alamat <code>http://127.0.0.1:8000/</code>.</p>
+      <div class="kick"><i data-lucide="layers" style="width:14px;height:14px"></i>Babak 1 · Alur Kerja Django (Analogi Restoran)</div>
+      <h2>Cara Kerja MVT: Dari Browser Klik Link Sampai Halaman Muncul</h2>
+      <p class="sub">Bayangkan Django seperti <strong>restoran rapi</strong> dengan 4 petugas berbeda. Klik tiap kartu dari kiri ke kanan untuk mengikuti perjalanan 1 request!</p>
 
-      <div class="cols c3">
+      <div class="cols c4">
         <div class="mvt-card on" onclick="showMvt(0, this)">
-          <div class="mvt-tag">M &middot; MODEL (blog/models.py)</div>
-          <h3>Struktur Tabel &amp; Data</h3>
-          <p>Class turunan <code>models.Model</code> yang mendefinisikan tabel <code>Category</code> dan <code>Post</code> di <code>db.sqlite3</code>.</p>
+          <div class="mvt-tag">1 · RESEPSIONIS (urls.py)</div>
+          <h3>Baca Alamat URL</h3>
+          <p>Menerima tamu yang buka <code>/</code> atau <code>/about/</code>, lalu mengarahkan ke Koki yang tepat.</p>
         </div>
         <div class="mvt-card" onclick="showMvt(1, this)">
-          <div class="mvt-tag">V &middot; VIEW (blog/views.py)</div>
-          <h3>Otak Pengolah Request</h3>
-          <p>Fungsi Python yang mengambil data lewat Django ORM lalu mengirimkannya ke file HTML lewat <code>render()</code>.</p>
+          <div class="mvt-tag">2 · KOKI / V (views.py)</div>
+          <h3>Olah Permintaan</h3>
+          <p>Fungsi Python yang memproses pencarian, lalu mengambil bahan data dari Gudang.</p>
         </div>
         <div class="mvt-card" onclick="showMvt(2, this)">
-          <div class="mvt-tag">T &middot; TEMPLATE (templates/)</div>
-          <h3>Tampilan HTML ke Browser</h3>
-          <p>File HTML (<code>base.html</code>, <code>post_list.html</code>) yang menampilkan variabel dari View memakai tag <code>{{ ... }}</code>.</p>
+          <div class="mvt-tag">3 · GUDANG / M (models.py)</div>
+          <h3>Ambil Data SQLite</h3>
+          <p>Class tabel <code>Category</code> &amp; <code>Post</code> yang mengambil data asli dari <code>db.sqlite3</code>.</p>
+        </div>
+        <div class="mvt-card" onclick="showMvt(3, this)">
+          <div class="mvt-tag">4 · PIRING / T (templates/)</div>
+          <h3>Sajikan HTML</h3>
+          <p>Menata data ke tampilan cantik (<code>post_list.html</code>) lalu dikirim balik ke Browser!</p>
         </div>
       </div>
 
       <div class="check-result-box" style="margin-top:10px">
         <i data-lucide="circle-check"></i>
-        <span id="mvt-detail">Alur Request: Browser minta URL &rarr; urls.py memilih fungsi di views.py &rarr; views.py ambil data dari models.py &rarr; dirender ke HTML di templates/!</span>
+        <span id="mvt-detail">Langkah 1 (Resepsionis · urls.py): Saat kamu buka http://127.0.0.1:8000/, urls.py mencocokkan alamat itu dan memanggil fungsi post_list di blog/views.py.</span>
       </div>
 
       <div class="card" style="margin-top:10px;background:#0B0F26;color:#EEF2FF;border-color:rgba(129,140,248,0.4)">
-        <div style="font:700 10.5px/1 var(--mono);color:#A5B4FC;margin-bottom:4px">BEDA PROJECT VS APP DI DJANGO</div>
-        <p style="color:#CBD5E1;font-size:12.2px"><strong>Project (<code>myproject/</code>)</strong> = 1 rumah besar berisi pengaturan global (<code>settings.py</code> &amp; <code>urls.py</code> utama). <strong>App (<code>blog/</code>)</strong> = 1 ruangan/fitur di dalam rumah itu. Satu project Django bisa menampung banyak app sekaligus (misal <code>blog</code> + <code>portfolio</code> di tugas nanti).</p>
+        <div style="font:700 10.5px/1 var(--mono);color:#A5B4FC;margin-bottom:4px">BEDA "PROJECT" VS "APP" DI DJANGO (SERING BIKIN BINGUNG!)</div>
+        <p style="color:#CBD5E1;font-size:12.2px"><strong>Project (<code>myproject/</code>)</strong> = <strong>1 Rumah Besar</strong> yang memegang saklar pusat (<code>settings.py</code>) &amp; gerbang utama (<code>urls.py</code>). <strong>App (<code>blog/</code>)</strong> = <strong>1 Ruangan Fitur</strong> di dalam rumah itu. Satu rumah bisa punya banyak ruangan (misal app <code>blog</code>, app <code>toko</code>, app <code>chat</code>).</p>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SLIDE 4: LANGKAH 00 SETUP ==================== -->
-  <section class="slide" id="s4" data-sec="Babak 1 · Langkah 00">
+  <!-- ==================== SLIDE 6: PETA INTERAKTIF 7 FILE DJANGO ==================== -->
+  <section class="slide" id="s6" data-sec="Babak 1 · Peta 7 File">
     <div class="content">
-      <div class="kick"><i data-lucide="terminal" style="width:14px;height:14px"></i>Babak 1 · Langkah 00 (Clone, Migrate &amp; Superuser)</div>
-      <h2>Setup Proyek Django &amp; Aktifkan Panel Admin Awal</h2>
-      <p class="sub">Perhatikan urutan wajib: jalankan <strong><code>migrate</code> DULU sebelum <code>createsuperuser</code></strong> supaya tabel user bawaan Django sudah tercipta!</p>
+      <div class="kick"><i data-lucide="folder" style="width:14px;height:14px"></i>Babak 1 · Anti-Kaget Melihat Folder Django</div>
+      <h2>Jangan Takut Banyak File! Cukup Kenali 7 File Ini Saja</h2>
+      <p class="sub">Klik salah satu nama file di sebelah kiri untuk melihat tugasnya dalam bahasa sederhana, padanannya di Flask, dan apakah kita mengeditnya hari ini.</p>
+
+      <div class="cols c2">
+        <div class="file-list" id="file-explorer">
+          <button class="file-btn on" type="button" onclick="showFile(0, this)"><span>manage.py</span><span class="file-chip ro">Jangan Diedit</span></button>
+          <button class="file-btn" type="button" onclick="showFile(1, this)"><span>myproject/settings.py</span><span class="file-chip">Langkah 1</span></button>
+          <button class="file-btn" type="button" onclick="showFile(2, this)"><span>blog/models.py</span><span class="file-chip">Langkah 2</span></button>
+          <button class="file-btn" type="button" onclick="showFile(3, this)"><span>blog/admin.py</span><span class="file-chip">Langkah 4</span></button>
+          <button class="file-btn" type="button" onclick="showFile(4, this)"><span>blog/views.py</span><span class="file-chip">Langkah 5</span></button>
+          <button class="file-btn" type="button" onclick="showFile(5, this)"><span>blog/urls.py</span><span class="file-chip">Langkah 6A</span></button>
+          <button class="file-btn" type="button" onclick="showFile(6, this)"><span>myproject/urls.py</span><span class="file-chip">Langkah 6B</span></button>
+        </div>
+
+        <div class="card" style="justify-content:space-between">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+              <span id="fp-name" style="font:700 15px/1 var(--mono);color:var(--accent-dark)">manage.py</span>
+              <span id="fp-status" class="file-chip ro">Jangan Diedit</span>
+            </div>
+            <h3 id="fp-role" style="margin-bottom:6px">Remote Control Proyek Django</h3>
+            <p id="fp-desc" style="font-size:12.8px;line-height:1.55">File bawaan Django yang selalu kita panggil lewat terminal: <code>python manage.py runserver</code>, <code>migrate</code>, <code>createsuperuser</code>. Kamu tidak perlu membuka atau mengubah isinya.</p>
+          </div>
+
+          <div class="syntax-box" style="margin-top:12px">
+            <div class="syntax-title"><i data-lucide="refresh-cw" style="width:12px;height:12px"></i>PADANANNYA DI FLASK (P09 KEMARIN):</div>
+            <p id="fp-flask" style="font-size:12px">Mirip menjalankan <code>python app.py</code> di terminal untuk menyalakan server.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="check-result-box" style="margin-top:10px">
+        <i data-lucide="sparkles"></i>
+        <span><strong>File lain</strong> seperti <code>asgi.py</code>, <code>wsgi.py</code>, <code>apps.py</code>, <code>__init__.py</code> adalah file mesin internal Django — abaikan saja dulu, tidak perlu disentuh!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: LANGKAH 00 SETUP ==================== -->
+  <section class="slide" id="s7" data-sec="Babak 2 · Langkah 00">
+    <div class="content">
+      <div class="kick"><i data-lucide="terminal" style="width:14px;height:14px"></i>Babak 2 · Langkah 00 (Clone, Migrate &amp; Buat Akun Admin)</div>
+      <h2>Setup Proyek Starter Kit &amp; Nyalakan Django Pertamamu</h2>
+      <p class="sub">Pilih sistem operasimu lalu salin perintah di bawah. Perhatikan urutan wajib: <strong><code>migrate</code> DULU baru <code>createsuperuser</code></strong>!</p>
 
       <div class="cols c2">
         <div>
@@ -575,30 +737,28 @@ pre.codebody{
 
           <div class="check-result-box warn-box">
             <i data-lucide="alert-triangle"></i>
-            <span><strong>Catat Username &amp; Password Superuser!</strong> Saat diminta password, teks memang <em>tidak muncul di layar</em> demi keamanan — ketik saja lalu tekan Enter.</span>
+            <span><strong>Jangan Kaget Saat Ketik Password Superuser!</strong> Huruf atau bintang memang <em>tidak muncul di layar</em> demi keamanan — ketik saja lalu tekan Enter, dan catat akunmu!</span>
           </div>
         </div>
 
         <div class="card">
-          <h3 style="display:flex;align-items:center;gap:7px"><i data-lucide="folder" style="width:16px;height:16px;color:var(--accent)"></i>Isi Starter Kit &amp; Cek Sukses Step 0</h3>
-          <pre style="font:500 11.2px/1.48 var(--mono);background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:9px 12px;color:#0F172A;overflow-x:auto">praktikum-p10/
-├── myproject/         (settings.py, urls.py)
-├── blog/              (models, admin, views, urls)
-├── templates/         (base.html + blog/*.html jadi!)
-├── static/css/        (style.css sudah rapi!)
-├── requirements.txt   (Django&gt;=5.1)
-└── manage.py          (Perintah CLI Django)</pre>
-          <div class="check-result-box" style="margin-top:8px">
+          <h3><i data-lucide="book-open" style="width:15px;height:15px;color:var(--accent);vertical-align:-2px"></i> Arti 3 Perintah Baru di Atas (Bahasa Awam)</h3>
+          <ul class="syntax-list" style="margin-top:6px">
+            <li><strong>1. <code>python manage.py migrate</code>:</strong> Membangun tabel pondasi bawaan Django di <code>db.sqlite3</code> (termasuk tabel <code>auth_user</code> tempat menyimpan akun admin).</li>
+            <li><strong>2. <code>python manage.py createsuperuser</code>:</strong> Membuat 1 akun "Bos / Admin" untuk login ke dashboard admin otomatis.</li>
+            <li><strong>3. <code>python manage.py runserver</code>:</strong> Menyalakan server lokal di <strong>port 8000</strong> (di Flask dulu port 5000).</li>
+          </ul>
+          <div class="check-result-box ok-box" style="margin-top:10px">
             <i data-lucide="circle-check"></i>
-            <span>Buka <code>http://127.0.0.1:8000/</code> (muncul roket hijau Django) &amp; <code>http://127.0.0.1:8000/admin/</code> (bisa login dengan superuser)!</span>
+            <span><strong>Bukti Sukses Step 0:</strong> Buka <code>http://127.0.0.1:8000/</code> (muncul roket hijau Django) &amp; <code>http://127.0.0.1:8000/admin/</code> (bisa login!).</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SLIDE 5: LANGKAH 01 REGISTER APP ==================== -->
-  <section class="slide" id="s5" data-sec="Babak 2 · Langkah 01">
+  <!-- ==================== SLIDE 8: LANGKAH 01 REGISTER APP ==================== -->
+  <section class="slide" id="s8" data-sec="Babak 2 · Langkah 01">
     <div class="content">
       <div class="step-nav-bar">
         <span class="step-pill">LANGKAH 1</span>
@@ -606,8 +766,8 @@ pre.codebody{
         <span class="step-sep">&gt;</span>
         <span class="step-action">Tambahkan 1 baris di dalam <code>INSTALLED_APPS</code> (slot <code>[LANGKAH 1]</code>)</span>
       </div>
-      <h2>Daftarkan App <code>blog</code> ke <code>settings.py</code></h2>
-      <p class="sub">Meskipun folder <code>blog/</code> sudah ada, Django tidak akan membaca model atau migrasi di dalamnya sebelum didaftarkan ke list <code>INSTALLED_APPS</code>.</p>
+      <h2>Daftarkan App <code>blog</code> ke Saklar Utama <code>settings.py</code></h2>
+      <p class="sub">Analogi gampang: folder <code>blog/</code> itu ruangan baru di rumahmu. Kalau belum didaftarkan ke panel listrik utama (<code>INSTALLED_APPS</code>), Django akan menganggap ruangan itu tidak ada!</p>
 
       <div class="cols c2">
         <div>
@@ -617,15 +777,15 @@ pre.codebody{
               <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
             </div>
             <pre class="codebody" data-step="1"><span class="hl-line">    <span class="str">'blog'</span>,</span></pre>
-            <div class="codefoot"><i data-lucide="check"></i><span>Jangan lupa tanda koma <code>,</code> di belakang <code>'blog',</code> dan tekan <code>Ctrl + S</code>.</span></div>
+            <div class="codefoot"><i data-lucide="check"></i><span>Jangan lupa tanda koma <code>,</code> di belakang <code>'blog',</code> lalu tekan <code>Ctrl + S</code>.</span></div>
           </div>
 
           <div class="syntax-box">
-            <div class="syntax-title"><i data-lucide="info" style="width:13px;height:13px"></i>KENAPA HARUS DAFTAR DI INSTALLED_APPS?</div>
+            <div class="syntax-title"><i data-lucide="info" style="width:13px;height:13px"></i>EFEK DARI 1 BARIS INI:</div>
             <ul class="syntax-list">
-              <li>Agar perintah <code>makemigrations</code> mengenali model baru di <code>blog/models.py</code>.</li>
-              <li>Agar Django Admin otomatis memuat pengaturan di <code>blog/admin.py</code>.</li>
-              <li>Pengaturan <code>TEMPLATES['DIRS']</code> &amp; <code>STATICFILES_DIRS</code> sudah siap di starter kit.</li>
+              <li>Django mulai memindai tabel baru yang nanti kita tulis di <code>blog/models.py</code>.</li>
+              <li>Panel <code>/admin/</code> otomatis memuat pengaturan dari <code>blog/admin.py</code>.</li>
+              <li>Konfigurasi folder <code>templates/</code> &amp; <code>static/</code> sudah beres di starter kit.</li>
             </ul>
           </div>
         </div>
@@ -641,8 +801,8 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 6: LANGKAH 02 MODELS ==================== -->
-  <section class="slide" id="s6" data-sec="Babak 2 · Langkah 02">
+  <!-- ==================== SLIDE 9: LANGKAH 02 MODELS ==================== -->
+  <section class="slide" id="s9" data-sec="Babak 2 · Langkah 02">
     <div class="content">
       <div class="step-nav-bar">
         <span class="step-pill">LANGKAH 2</span>
@@ -650,8 +810,8 @@ pre.codebody{
         <span class="step-sep">&gt;</span>
         <span class="step-action">Tempel tepat di bawah <code># [LANGKAH 2] MODEL TABEL CATEGORY &amp; POST</code></span>
       </div>
-      <h2>Buat 2 Model Berelasi: <code>Category</code> &amp; <code>Post</code></h2>
-      <p class="sub">Kita buat 2 tabel saling terhubung lewat <code>ForeignKey</code>: satu <code>Category</code> memiliki banyak <code>Post</code>, dan tiap <code>Post</code> terhubung ke <code>User</code> pembuatnya.</p>
+      <h2>Buat 2 Tabel Berelasi: <code>Category</code> &amp; <code>Post</code></h2>
+      <p class="sub">Satu <strong>Category</strong> (misal <em>Teknologi</em>) bisa punya banyak <strong>Post</strong> (artikel). Di database, sambungan 1-ke-banyak ini ditulis pakai <code>ForeignKey</code>.</p>
 
       <div class="cols c2">
         <div>
@@ -661,15 +821,15 @@ pre.codebody{
               <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
             </div>
             <pre class="codebody" data-step="2"><span class="hl-line"><span class="kw">class</span> <span class="fn">Category</span>(models.Model):</span><span class="hl-line">    name = models.CharField(max_length=<span class="num">80</span>, unique=<span class="num">True</span>)</span><span class="hl-line">    slug = models.SlugField(max_length=<span class="num">80</span>, unique=<span class="num">True</span>)</span><span class="hl-line"></span><span class="hl-line">    <span class="kw">class</span> <span class="fn">Meta</span>:</span><span class="hl-line">        verbose_name_plural = <span class="str">'Categories'</span></span><span class="hl-line"></span><span class="hl-line">    <span class="kw">def</span> <span class="fn">__str__</span>(self):</span><span class="hl-line">        <span class="kw">return</span> self.name</span><span class="hl-line"></span><span class="hl-line"></span><span class="hl-line"><span class="kw">class</span> <span class="fn">Post</span>(models.Model):</span><span class="hl-line">    title = models.CharField(max_length=<span class="num">200</span>)</span><span class="hl-line">    slug = models.SlugField(max_length=<span class="num">200</span>, blank=<span class="num">True</span>)</span><span class="hl-line">    content = models.TextField()</span><span class="hl-line">    category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name=<span class="str">'posts'</span>)</span><span class="hl-line">    author = models.ForeignKey(User, on_delete=models.CASCADE, related_name=<span class="str">'posts'</span>)</span><span class="hl-line">    is_published = models.BooleanField(default=<span class="num">True</span>)</span><span class="hl-line">    created_at = models.DateTimeField(auto_now_add=<span class="num">True</span>)</span><span class="hl-line"></span><span class="hl-line">    <span class="kw">def</span> <span class="fn">__str__</span>(self):</span><span class="hl-line">        <span class="kw">return</span> self.title</span></pre>
-            <div class="codefoot"><i data-lucide="database"></i><span>Django otomatis menambahkan kolom <code>id</code> (Primary Key) di setiap model!</span></div>
+            <div class="codefoot"><i data-lucide="database"></i><span>Tenang! Kolom Primary Key <code>id</code> dibuat otomatis oleh Django — nggak perlu ditulis!</span></div>
           </div>
 
           <div class="syntax-box">
-            <div class="syntax-title"><i data-lucide="info" style="width:13px;height:13px"></i>FUNGSI TIAP FIELD PENTING:</div>
+            <div class="syntax-title"><i data-lucide="book-open" style="width:13px;height:13px"></i>TERJEMAHAN BAHASA MANUSIA (BIAR NGGAK ASAL COPAS):</div>
             <ul class="syntax-list">
-              <li><code>SlugField</code> -&gt; Teks ramah URL (misal <code>belajar-django</code>), dipakai otomatis di Admin nanti.</li>
-              <li><code>ForeignKey(..., on_delete=models.CASCADE)</code> -&gt; Relasi ke tabel induk; jika kategori dihapus, artikelnya ikut bersih.</li>
-              <li><code>auto_now_add=True</code> -&gt; Otomatis mencatat waktu pembuatan artikel.</li>
+              <li><code>SlugField</code> = versi rapi URL tanpa spasi (misal <code>"Tips Kuliah"</code> -&gt; <code>tips-kuliah</code>).</li>
+              <li><code>ForeignKey(..., CASCADE)</code> = sambung ke induk; kalau kategori dihapus, artikelnya ikut bersih.</li>
+              <li><code>class Meta</code> = biar di Admin tertulis <em>Categories</em> (bukan <em>Categorys</em>). <code>__str__</code> = tampilkan judul asli, bukan <code>Post object (1)</code>!</li>
             </ul>
           </div>
         </div>
@@ -685,23 +845,23 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 7: LANGKAH 03 MIGRASI ==================== -->
-  <section class="slide" id="s7" data-sec="Babak 2 · Langkah 03">
+  <!-- ==================== SLIDE 10: LANGKAH 03 MIGRASI ==================== -->
+  <section class="slide" id="s10" data-sec="Babak 2 · Langkah 03">
     <div class="content">
       <div class="step-nav-bar">
         <span class="step-pill">LANGKAH 3</span>
         <span class="step-crumb"><i data-lucide="terminal" style="width:12px;height:12px"></i>Terminal VS Code</span>
         <span class="step-sep">&gt;</span>
-        <span class="step-action">Buat blueprint migrasi lalu terapkan ke <code>db.sqlite3</code></span>
+        <span class="step-action">Ubah gambar denah <code>models.py</code> menjadi tabel asli di <code>db.sqlite3</code></span>
       </div>
       <h2>Migrasi Database: <code>makemigrations</code> &rarr; <code>migrate</code></h2>
-      <p class="sub">Di Flask dulu kalau nambah kolom harus hapus file `.db`. Di Django, <strong>Migration</strong> melacak setiap perubahan model secara bertahap tanpa menghapus datamu!</p>
+      <p class="sub">Menulis class di <code>models.py</code> baru sekadar menggambar <strong>denah di kertas</strong> — tabelnya belum ada di database sampai kamu menjalankan 2 perintah ini!</p>
 
       <div class="cols c2">
         <div>
           <div class="term hideout" id="term-migrate">
             <div class="term-head">
-              <span class="codehead-file"><i data-lucide="terminal" style="width:13px;height:13px"></i>Jalankan 2 Perintah Sakti Migrasi</span>
+              <span class="codehead-file"><i data-lucide="terminal" style="width:13px;height:13px"></i>Jalankan 2 Perintah Wajib Migrasi</span>
               <div class="term-os">
                 <button class="os-btn on" type="button" onclick="setTermOS('term-migrate','win',this)">Windows</button>
                 <button class="os-btn" type="button" onclick="setTermOS('term-migrate','nix',this)">Linux / macOS</button>
@@ -717,22 +877,23 @@ pre.codebody{
         </div>
 
         <div class="card">
-          <h3><i data-lucide="layers" style="width:15px;height:15px;color:var(--accent);vertical-align:-2px"></i> Bedanya 2 Perintah Migrasi:</h3>
+          <h3><i data-lucide="layers" style="width:15px;height:15px;color:var(--accent);vertical-align:-2px"></i> Analogi Bangun Rumah (Biar Selalu Ingat!)</h3>
           <ul class="syntax-list" style="margin-top:6px">
-            <li><strong>1. <code>makemigrations</code> (Bikin Resep):</strong> Memindai perubahan di <code>blog/models.py</code> lalu membuat file catatan <code>blog/migrations/0001_initial.py</code>. <em>Belum mengubah database.</em></li>
-            <li><strong>2. <code>migrate</code> (Masak ke DB):</strong> Mengeksekusi file migrasi tersebut ke <code>db.sqlite3</code> sehingga tabel <code>blog_category</code> dan <code>blog_post</code> benar-benar tercipta!</li>
+            <li><strong>1. <code>models.py</code> (Denah Arsitek):</strong> Desain kolom tabel yang baru kamu simpan.</li>
+            <li><strong>2. <code>makemigrations</code> (Surat Perintah Kerja):</strong> Django otomatis menulis file <code>blog/migrations/0001_initial.py</code>. <em>Database belum berubah.</em></li>
+            <li><strong>3. <code>migrate</code> (Tukang Bangun Tabel):</strong> Mengeksekusi surat perintah ke <code>db.sqlite3</code> sehingga tabel <code>blog_category</code> &amp; <code>blog_post</code> beneran jadi!</li>
           </ul>
-          <div class="check-result-box" style="margin-top:10px">
+          <div class="check-result-box ok-box" style="margin-top:10px">
             <i data-lucide="circle-check"></i>
-            <span><strong>Hafalan Emas:</strong> Tiap kali kamu mengubah isi <code>models.py</code>, selalu ulangi 2 perintah ini: <code>makemigrations</code> lalu <code>migrate</code>!</span>
+            <span><strong>Aturan Emas:</strong> Kapan pun kamu nambah/ubah kolom di <code>models.py</code>, ulangi 2 perintah ini — datamu aman tanpa perlu hapus file <code>db.sqlite3</code>!</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SLIDE 8: LANGKAH 04 CUSTOM ADMIN ==================== -->
-  <section class="slide" id="s8" data-sec="Babak 2 · Langkah 04">
+  <!-- ==================== SLIDE 11: LANGKAH 04 CUSTOM ADMIN ==================== -->
+  <section class="slide" id="s11" data-sec="Babak 2 · Langkah 04">
     <div class="content">
       <div class="step-nav-bar">
         <span class="step-pill">LANGKAH 4</span>
@@ -740,8 +901,8 @@ pre.codebody{
         <span class="step-sep">&gt;</span>
         <span class="step-action">Tempel tepat di bawah <code># [LANGKAH 4] CUSTOM DJANGO ADMIN</code></span>
       </div>
-      <h2>Custom Django Admin — CRUD &amp; Search Instan!</h2>
-      <p class="sub">Inilah kekuatan super Django: cukup daftarkan Model ke <code>admin.py</code>, kamu langsung dapat dashboard CRUD, kotak pencarian, filter sidebar, dan auto-slug!</p>
+      <h2>Custom Django Admin — Dashboard CRUD Gratis!</h2>
+      <p class="sub">Di Flask P09 kita capek bikin form Tambah/Edit/Hapus manual. Di Django, cukup daftarkan Model di sini, seluruh halaman Admin + Pencarian + Filter langsung jadi!</p>
 
       <div class="cols c2">
         <div>
@@ -751,7 +912,7 @@ pre.codebody{
               <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
             </div>
             <pre class="codebody" data-step="4"><span class="hl-line"><span class="kw">from</span> .models <span class="kw">import</span> Category, Post</span><span class="hl-line"></span><span class="hl-line">admin.site.site_header = <span class="str">'Admin Blog Kampus'</span></span><span class="hl-line">admin.site.site_title = <span class="str">'Blog Kampus'</span></span><span class="hl-line">admin.site.index_title = <span class="str">'Kelola Artikel &amp; Kategori'</span></span><span class="hl-line"></span><span class="hl-line"></span><span class="hl-line"><span class="kw">class</span> <span class="fn">CategoryAdmin</span>(admin.ModelAdmin):</span><span class="hl-line">    list_display = (<span class="str">'name'</span>, <span class="str">'slug'</span>, <span class="str">'post_count'</span>)</span><span class="hl-line">    prepopulated_fields = {<span class="str">'slug'</span>: (<span class="str">'name'</span>,)}</span><span class="hl-line"></span><span class="hl-line">    <span class="kw">def</span> <span class="fn">post_count</span>(self, obj):</span><span class="hl-line">        <span class="kw">return</span> obj.posts.count()</span><span class="hl-line">    post_count.short_description = <span class="str">'Jumlah Artikel'</span></span><span class="hl-line"></span><span class="hl-line"></span><span class="hl-line"><span class="kw">class</span> <span class="fn">PostAdmin</span>(admin.ModelAdmin):</span><span class="hl-line">    list_display = (<span class="str">'title'</span>, <span class="str">'category'</span>, <span class="str">'author'</span>, <span class="str">'is_published'</span>, <span class="str">'created_at'</span>)</span><span class="hl-line">    list_filter = (<span class="str">'is_published'</span>, <span class="str">'category'</span>, <span class="str">'created_at'</span>)</span><span class="hl-line">    search_fields = (<span class="str">'title'</span>, <span class="str">'content'</span>)</span><span class="hl-line">    prepopulated_fields = {<span class="str">'slug'</span>: (<span class="str">'title'</span>,)}</span><span class="hl-line"></span><span class="hl-line"></span><span class="hl-line">admin.site.register(Category, CategoryAdmin)</span><span class="hl-line">admin.site.register(Post, PostAdmin)</span></pre>
-            <div class="codefoot"><i data-lucide="sliders"></i><span><strong>Tes Langsung:</strong> Buka <code>/admin/</code>, buat 2 Kategori &amp; 2 Artikel — lihat <code>slug</code> terisi otomatis!</span></div>
+            <div class="codefoot"><i data-lucide="sliders"></i><span>Setelah <code>Ctrl + S</code>, langsung lanjut ke Slide 12 untuk mencoba Panel Admin di browser!</span></div>
           </div>
         </div>
 
@@ -766,9 +927,9 @@ pre.codebody{
           <div class="syntax-box">
             <div class="syntax-title"><i data-lucide="sparkles" style="width:13px;height:13px"></i>4 FITUR CUSTOM ADMIN:</div>
             <ul class="syntax-list">
-              <li><code>list_display</code> -&gt; Kolom yang tampil di tabel daftar admin.</li>
-              <li><code>list_filter</code> &amp; <code>search_fields</code> -&gt; Filter samping &amp; kotak cari otomatis.</li>
-              <li><code>prepopulated_fields</code> -&gt; Mengisi <code>slug</code> secara real-time saat judul diketik!</li>
+              <li><code>site_header</code> -&gt; Mengganti judul biru atas jadi <em>"Admin Blog Kampus"</em>.</li>
+              <li><code>list_display</code> -&gt; Kolom tabel yang tampil rapi (termasuk hitung jumlah artikel!).</li>
+              <li><code>prepopulated_fields</code> -&gt; Kolom <code>slug</code> otomatis terisi saat kamu ketik judul!</li>
             </ul>
           </div>
         </div>
@@ -776,8 +937,45 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 9: LANGKAH 05 VIEWS & ORM ==================== -->
-  <section class="slide" id="s9" data-sec="Babak 2 · Langkah 05">
+  <!-- ==================== SLIDE 12: JEDA PRAKTIK WAJIB DI /ADMIN/ ==================== -->
+  <section class="slide" id="s12" data-sec="Babak 2 · Cek /admin/">
+    <div class="content">
+      <div class="kick"><i data-lucide="play" style="width:14px;height:14px"></i>Jeda Praktik Wajib (3 Menit) · Uji Hasil Langkah 1–4!</div>
+      <h2>Buka <code>/admin/</code> Sekarang &amp; Isi 2 Kategori + 2 Artikel!</h2>
+      <p class="sub">Jangan lewati slide ini! Kita isi data contoh dulu lewat panel Admin supaya ketika halaman depan dibuka di Langkah 6, artikelmu langsung tampil keren — bukan layar kosong.</p>
+
+      <div class="cols c4">
+        <div class="card">
+          <span class="step-pill" style="align-self:start;margin-bottom:8px">1 · LOGIN</span>
+          <h3>Buka Panel Admin</h3>
+          <p>Buka <code>http://127.0.0.1:8000/admin/</code> lalu masuk memakai username &amp; password <strong>superuser</strong> dari Langkah 00.</p>
+        </div>
+        <div class="card">
+          <span class="step-pill" style="align-self:start;margin-bottom:8px">2 · KATEGORI</span>
+          <h3>Tambah 2 Kategori</h3>
+          <p>Klik <strong>Categories &rarr; Add</strong>. Ketik <code>Teknologi</code> lalu <code>Kampus</code> — perhatikan kotak <code>Slug</code> langsung terisi otomatis!</p>
+        </div>
+        <div class="card">
+          <span class="step-pill" style="align-self:start;margin-bottom:8px">3 · ARTIKEL</span>
+          <h3>Tambah 2 Artikel</h3>
+          <p>Klik <strong>Posts &rarr; Add</strong>. Isi judul, isi konten bebas, pilih Category &amp; Author, lalu pastikan centang <strong>Is published</strong> aktif.</p>
+        </div>
+        <div class="card">
+          <span class="step-pill" style="align-self:start;margin-bottom:8px">4 · COBA CARI</span>
+          <h3>Uji Search &amp; Filter</h3>
+          <p>Coba kotak pencarian di atas tabel <strong>Posts</strong> dan sidebar <strong>Filter</strong> di sebelah kanan — semua jalan tanpa 1 baris HTML pun!</p>
+        </div>
+      </div>
+
+      <div class="check-result-box ok-box" style="margin-top:14px">
+        <i data-lucide="circle-check"></i>
+        <span><strong>Momen "Aha!":</strong> Baru di Langkah 4 kamu sudah punya aplikasi kelola konten lengkap (Create, Read, Update, Delete, Search, Filter). Sekarang ayo kita tampilkan artikel tadi ke halaman publik pengunjung!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 13: LANGKAH 05 VIEWS & ORM ==================== -->
+  <section class="slide" id="s13" data-sec="Babak 2 · Langkah 05">
     <div class="content">
       <div class="step-nav-bar">
         <span class="step-pill">LANGKAH 5</span>
@@ -785,8 +983,8 @@ pre.codebody{
         <span class="step-sep">&gt;</span>
         <span class="step-action">Tempel tepat di bawah <code># [LANGKAH 5] VIEWS DJANGO ORM</code></span>
       </div>
-      <h2>Buat 3 Views + Query Django ORM (Filter, Order, Count)</h2>
-      <p class="sub">Kita tampilkan artikel yang sudah dibuat di Django Admin ke halaman publik lengkap dengan kotak pencarian, filter kategori, halaman detail, dan halaman About.</p>
+      <h2>Buat 3 Views + Query Django ORM (Cari, Filter, Urut, Hitung)</h2>
+      <p class="sub">Sekarang kita tulis tugas sang <strong>Koki (`views.py`)</strong>: mengambil artikel yang baru kamu buat di Admin dari SQLite, lalu mengirimkannya ke template HTML.</p>
 
       <div class="cols c2">
         <div>
@@ -796,7 +994,7 @@ pre.codebody{
               <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
             </div>
             <pre class="codebody" data-step="5"><span class="hl-line"><span class="kw">from</span> .models <span class="kw">import</span> Category, Post</span><span class="hl-line"></span><span class="hl-line"></span><span class="hl-line"><span class="kw">def</span> <span class="fn">post_list</span>(request):</span><span class="hl-line">    cari = request.GET.get(<span class="str">'cari'</span>, <span class="str">''</span>)</span><span class="hl-line">    kat = request.GET.get(<span class="str">'kategori'</span>, <span class="str">''</span>)</span><span class="hl-line"></span><span class="hl-line">    posts = Post.objects.filter(is_published=<span class="num">True</span>).order_by(<span class="str">'-created_at'</span>)</span><span class="hl-line">    <span class="kw">if</span> cari:</span><span class="hl-line">        posts = posts.filter(title__icontains=cari)</span><span class="hl-line">    <span class="kw">if</span> kat:</span><span class="hl-line">        posts = posts.filter(category__slug=kat)</span><span class="hl-line"></span><span class="hl-line">    context = {</span><span class="hl-line">        <span class="str">'posts'</span>: posts,</span><span class="hl-line">        <span class="str">'categories'</span>: Category.objects.all(),</span><span class="hl-line">        <span class="str">'total'</span>: Post.objects.filter(is_published=<span class="num">True</span>).count(),</span><span class="hl-line">        <span class="str">'cari'</span>: cari,</span><span class="hl-line">        <span class="str">'kat'</span>: kat,</span><span class="hl-line">    }</span><span class="hl-line">    <span class="kw">return</span> <span class="fn">render</span>(request, <span class="str">'blog/post_list.html'</span>, context)</span><span class="hl-line"></span><span class="hl-line"></span><span class="hl-line"><span class="kw">def</span> <span class="fn">post_detail</span>(request, id):</span><span class="hl-line">    post = <span class="fn">get_object_or_404</span>(Post, id=id, is_published=<span class="num">True</span>)</span><span class="hl-line">    <span class="kw">return</span> <span class="fn">render</span>(request, <span class="str">'blog/post_detail.html'</span>, {<span class="str">'post'</span>: post})</span><span class="hl-line"></span><span class="hl-line"></span><span class="hl-line"><span class="kw">def</span> <span class="fn">about</span>(request):</span><span class="hl-line">    <span class="kw">return</span> <span class="fn">render</span>(request, <span class="str">'blog/about.html'</span>)</span></pre>
-            <div class="codefoot"><i data-lucide="search"></i><span>Double underscore <code>__</code> di Django ORM: <code>title__icontains</code> (cari teks) &amp; <code>category__slug</code> (join tabel)!</span></div>
+            <div class="codefoot"><i data-lucide="search"></i><span>Tanda garis bawah ganda <code>__</code> = operator pencarian &amp; lompat ke tabel relasi!</span></div>
           </div>
         </div>
 
@@ -809,11 +1007,12 @@ pre.codebody{
             </div>
           </div>
           <div class="syntax-box">
-            <div class="syntax-title"><i data-lucide="info" style="width:13px;height:13px"></i>FUNGSI TIAP SYNTAX ORM:</div>
+            <div class="syntax-title"><i data-lucide="book-open" style="width:13px;height:13px"></i>BACA KODENYA KAYAK BAHASA INDONESIA:</div>
             <ul class="syntax-list">
-              <li><code>order_by('-created_at')</code> -&gt; Tanda minus <code>-</code> artinya terbaru paling atas (DESC).</li>
-              <li><code>.count()</code> -&gt; Menghitung jumlah artikel tayang untuk badge <code>Total</code>.</li>
-              <li><code>get_object_or_404(Post, id=id)</code> -&gt; Ambil 1 artikel atau kirim halaman 404.</li>
+              <li><code>order_by('-created_at')</code> = urutkan dari artikel <strong>terbaru</strong> di paling atas (tanda minus = balik urutan).</li>
+              <li><code>title__icontains=cari</code> = cari judul yang <strong>mengandung kata</strong> itu (tidak peduli huruf besar/kecil).</li>
+              <li><code>category__slug=kat</code> = saring berdasarkan <code>slug</code> milik tabel <code>Category</code>!</li>
+              <li><code>get_object_or_404</code> = ambil 1 artikel, kalau ID ngawur kirim halaman 404 rapi.</li>
             </ul>
           </div>
         </div>
@@ -821,23 +1020,23 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 10: LANGKAH 06 URL ROUTING ==================== -->
-  <section class="slide" id="s10" data-sec="Babak 2 · Langkah 06">
+  <!-- ==================== SLIDE 14: LANGKAH 06 URL ROUTING ==================== -->
+  <section class="slide" id="s14" data-sec="Babak 2 · Langkah 06">
     <div class="content">
       <div class="step-nav-bar">
         <span class="step-pill">LANGKAH 6</span>
         <span class="step-crumb"><i data-lucide="file" style="width:12px;height:12px"></i><code>blog/urls.py</code> &amp; <code>myproject/urls.py</code></span>
         <span class="step-sep">&gt;</span>
-        <span class="step-action">Hubungkan URL app <code>blog</code> ke proyek utama</span>
+        <span class="step-action">Hubungkan alamat web ke 3 view tadi</span>
       </div>
-      <h2>Sambungkan URL Routing 2 Lapis (<code>include()</code>)</h2>
-      <p class="sub">Salin Langkah 6A ke <code>blog/urls.py</code>, lalu tambahkan 1 baris Langkah 6B di <code>myproject/urls.py</code>. Setelah <code>Ctrl + S</code>, refresh <code>http://127.0.0.1:8000/</code>!</p>
+      <h2>URL Routing 2 Lapis: Kenapa Ada Dua File <code>urls.py</code>?</h2>
+      <p class="sub">Analogi gampang: <code>myproject/urls.py</code> = <strong>Satpam Gerbang Utama Kampus</strong> (arahkan ke gedung <code>blog</code>), sedangkan <code>blog/urls.py</code> = <strong>Papan Lantai Gedung Blog</strong>!</p>
 
       <div class="cols c2">
         <div>
           <div class="codebox">
             <div class="codehead">
-              <div class="codehead-left"><div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div><span class="codehead-file">blog/urls.py</span><span class="slot-tag">Langkah 6A</span></div>
+              <div class="codehead-left"><div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div><span class="codehead-file">blog/urls.py (Papan Lantai Blog)</span><span class="slot-tag">Langkah 6A</span></div>
               <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
             </div>
             <pre class="codebody" data-step="6a"><span class="hl-line">urlpatterns = [</span><span class="hl-line">    <span class="fn">path</span>(<span class="str">''</span>, views.post_list, name=<span class="str">'home'</span>),</span><span class="hl-line">    <span class="fn">path</span>(<span class="str">'post/&lt;int:id&gt;/'</span>, views.post_detail, name=<span class="str">'post_detail'</span>),</span><span class="hl-line">    <span class="fn">path</span>(<span class="str">'about/'</span>, views.about, name=<span class="str">'about'</span>),</span><span class="hl-line">]</span></pre>
@@ -845,11 +1044,11 @@ pre.codebody{
 
           <div class="codebox" style="margin-top:8px">
             <div class="codehead">
-              <div class="codehead-left"><div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div><span class="codehead-file">myproject/urls.py</span><span class="slot-tag">Langkah 6B</span></div>
+              <div class="codehead-left"><div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div><span class="codehead-file">myproject/urls.py (Gerbang Utama)</span><span class="slot-tag">Langkah 6B</span></div>
               <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
             </div>
             <pre class="codebody" data-step="6b"><span class="hl-line">    <span class="fn">path</span>(<span class="str">''</span>, <span class="fn">include</span>(<span class="str">'blog.urls'</span>)),</span></pre>
-            <div class="codefoot"><i data-lucide="circle-check"></i><span>Selesai! Buka <code>/</code>, klik judul artikel (<code>/post/1/</code>), coba Cari/Filter, dan klik <code>/about/</code>!</span></div>
+            <div class="codefoot"><i data-lucide="circle-check"></i><span>Save kedua file! Refresh <code>http://127.0.0.1:8000/</code> -&gt; Blog Kampus-mu langsung hidup!</span></div>
           </div>
         </div>
 
@@ -864,12 +1063,12 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 11: ORM SHELL CHEAT SHEET ==================== -->
-  <section class="slide" id="s11" data-sec="Babak 3 · ORM Shell">
+  <!-- ==================== SLIDE 15: ORM SHELL CHEAT SHEET ==================== -->
+  <section class="slide" id="s15" data-sec="Babak 3 · ORM Shell">
     <div class="content">
-      <div class="kick"><i data-lucide="terminal" style="width:14px;height:14px"></i>Babak 3 · Cheat Sheet Modul P11 (Django Shell)</div>
+      <div class="kick"><i data-lucide="terminal" style="width:14px;height:14px"></i>Babak 3 · Cheat Sheet Modul P11 (Opsional Dicoba di Terminal)</div>
       <h2>Bermain Django ORM Langsung di <code>manage.py shell</code></h2>
-      <p class="sub">Selain lewat <code>views.py</code>, kamu bisa menguji query database interaktif via <code>python manage.py shell</code>. Klik tab untuk melihat perintah aman yang siap dicoba.</p>
+      <p class="sub">Ingin mengetes query database tanpa bikin halaman HTML dulu? Jalankan <code>python manage.py shell</code> lalu coba 3 resep aman di bawah ini.</p>
 
       <div class="tabbar" id="orm-tabs">
         <button class="tabbtn on" type="button" onclick="showOrm(0, this)">1. Create &amp; Read</button>
@@ -891,12 +1090,12 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 12: TEMPLATE DJANGO (DTL) ==================== -->
-  <section class="slide" id="s12" data-sec="Babak 3 · Template DTL">
+  <!-- ==================== SLIDE 16: TEMPLATE DJANGO (DTL) ==================== -->
+  <section class="slide" id="s16" data-sec="Babak 3 · Template DTL">
     <div class="content">
       <div class="kick"><i data-lucide="code" style="width:14px;height:14px"></i>Babak 3 · Bedah Template Starter Kit</div>
-      <h2>Perbedaan Kecil: Jinja2 (Flask) vs Django Template (DTL)</h2>
-      <p class="sub">Seluruh template di folder <code>templates/</code> sudah siap pakai — cukup kenali 4 sintaks khas Django Template supaya kamu mudah memodifikasinya untuk tugas nanti.</p>
+      <h2>Perbedaan Kecil: HTML Flask (Jinja2) vs Django Template (DTL)</h2>
+      <p class="sub">Folder <code>templates/</code> sudah siap pakai — cukup kenali 4 perbedaan kecil ini agar kamu lancar mengedit HTML saat mengerjakan tugas nanti.</p>
 
       <div class="cols c2">
         <div class="card">
@@ -913,8 +1112,8 @@ pre.codebody{
         </div>
 
         <div class="card">
-          <h3><i data-lucide="file" style="width:15px;height:15px;color:var(--teal);vertical-align:-2px"></i> Akses Relasi Langsung di Template</h3>
-          <p style="margin-bottom:8px">Karena <code>Post</code> punya <code>ForeignKey</code> ke <code>Category</code> dan <code>User</code>, di HTML kamu tinggal pakai tanda titik (<code>.</code>):</p>
+          <h3><i data-lucide="file" style="width:15px;height:15px;color:var(--teal);vertical-align:-2px"></i> Akses Relasi Langsung Pakai Tanda Titik</h3>
+          <p style="margin-bottom:8px">Karena <code>Post</code> terhubung ke <code>Category</code> dan <code>User</code> lewat <code>ForeignKey</code>, di HTML kamu tinggal pakai titik (<code>.</code>):</p>
           <div class="codebox" style="margin:0">
             <pre class="codebody" style="max-height:150px"><span class="code-ln"><span class="cm">&lt;!-- Otomatis ambil nama kategori &amp; username penulis --&gt;</span></span><span class="code-ln">&lt;span&gt;{{ post.category.name }}&lt;/span&gt;</span><span class="code-ln">&lt;span&gt;Penulis: {{ post.author.username }}&lt;/span&gt;</span><span class="code-ln">&lt;a href=<span class="str">"/post/{{ post.id }}/"</span>&gt;{{ post.title }}&lt;/a&gt;</span></pre>
           </div>
@@ -923,17 +1122,17 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 13: FRESHMEN SHIELD ==================== -->
-  <section class="slide" id="s13" data-sec="Babak 3 · Debugging">
+  <!-- ==================== SLIDE 17: FRESHMEN SHIELD ==================== -->
+  <section class="slide" id="s17" data-sec="Babak 3 · Debugging">
     <div class="content">
       <div class="kick"><i data-lucide="shield-alert" style="width:14px;height:14px"></i>Babak 3 · Freshmen Shield (Anti-Panik di Lab)</div>
       <h2>5 Error Klasik Django &amp; Solusi Kilatnya</h2>
-      <p class="sub">Cocokkan pesan error merah di terminal atau browser dengan 5 kartu perbaikan di bawah ini.</p>
+      <p class="sub">Ketemu layar error kuning atau merah di terminal? Cocokkan dengan 5 kartu perbaikan di bawah ini.</p>
 
       <div class="shield-grid">
         <div class="shield-card">
           <div class="shield-top"><span class="shield-err">OperationalError: no such table: auth_user</span><span class="shield-badge">Langkah 00</span></div>
-          <p class="shield-why">Menjalankan <code>createsuperuser</code> sebelum tabel sistem dibuat.</p>
+          <p class="shield-why">Menjalankan <code>createsuperuser</code> sebelum tabel pondasi Django dibuat.</p>
           <code class="shield-fix">Jalankan python manage.py migrate dulu, baru createsuperuser</code>
         </div>
 
@@ -950,9 +1149,9 @@ pre.codebody{
         </div>
 
         <div class="shield-card">
-          <div class="shield-top"><span class="shield-err">Artikel sudah dibuat tapi beranda tetap kosong</span><span class="shield-badge">Publish</span></div>
-          <p class="shield-why">View menyaring <code>is_published=True</code>, pastikan centang <em>Is published</em> aktif di Admin.</p>
-          <code class="shield-fix">Buka /admin/blog/post/, centang Is published, lalu klik Save</code>
+          <div class="shield-top"><span class="shield-err">Beranda tampil rapi tapi tulisan "Belum ada artikel"</span><span class="shield-badge">Slide 12</span></div>
+          <p class="shield-why">Belum mengisi data di <code>/admin/</code> atau lupa mencentang <em>Is published</em>.</p>
+          <code class="shield-fix">Buka /admin/blog/post/, tambah artikel &amp; centang Is published</code>
         </div>
 
         <div class="shield-card" style="grid-column:span 2">
@@ -964,8 +1163,8 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 14: RUBRIK & TUGAS ==================== -->
-  <section class="slide" id="s14" data-sec="Babak 4 · Tugas Lab">
+  <!-- ==================== SLIDE 18: RUBRIK & TUGAS ==================== -->
+  <section class="slide" id="s18" data-sec="Babak 4 · Tugas Lab">
     <div class="content">
       <div class="kick"><i data-lucide="list-checks" style="width:14px;height:14px"></i>Babak 4 · Tugas Slot 1 (Gabungan Modul P10 &amp; P11)</div>
       <h2>Tugas: Katalog Produk &amp; Pesanan (<code>Product</code> + <code>Order</code>)</h2>
@@ -1008,19 +1207,19 @@ pre.codebody{
 
           <div class="check-result-box warn-box" style="margin-top:8px">
             <i data-lucide="alert-triangle"></i>
-            <span><strong>Pengumpulan LMS (Slot 1):</strong> Hapus folder <code>.venv</code> sebelum di-ZIP! Boleh sertakan <code>db.sqlite3</code> agar data contoh terlihat.</span>
+            <span><strong>Pengumpulan LMS (Slot 1):</strong> Hapus folder <code>.venv</code> sebelum di-ZIP! Boleh sertakan <code>db.sqlite3</code> agar data contohmu langsung terlihat Asdos.</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SLIDE 15: PETA KONVERSI TUGAS ==================== -->
-  <section class="slide" id="s15" data-sec="Babak 4 · Peta Tugas">
+  <!-- ==================== SLIDE 19: PETA KONVERSI TUGAS ==================== -->
+  <section class="slide" id="s19" data-sec="Babak 4 · Peta Tugas">
     <div class="content">
-      <div class="kick"><i data-lucide="link" style="width:14px;height:14px"></i>Babak 4 · Cara Cepat Mengerjakan Tugas</div>
+      <div class="kick"><i data-lucide="link" style="width:14px;height:14px"></i>Babak 4 · Cara Cepat Mengerjakan Tugas (Nggak Mulai Dari Nol!)</div>
       <h2>Peta Konversi: Blog Kampus &rarr; Tugas Katalog Produk</h2>
-      <p class="sub">Kamu tidak harus mulai dari lembar kosong — salin struktur proyek Blog Kampus tadi lalu ubah model dan tampilannya mengikuti pemetaan di bawah ini.</p>
+      <p class="sub">Salin folder proyek <strong>Blog Kampus</strong> yang barusan berhasil jalan, lalu ubah model dan tampilannya mengikuti tabel padanan di bawah ini.</p>
 
       <div class="tbl-wrap"><table class="tbl" style="font-size:12.5px">
         <thead><tr><th>Komponen</th><th>Proyek Kelas (Blog Kampus)</th><th>Tugas Mandiri (Katalog Produk)</th></tr></thead>
@@ -1040,12 +1239,12 @@ pre.codebody{
     </div>
   </section>
 
-  <!-- ==================== SLIDE 16: KUIS & PENUTUP ==================== -->
-  <section class="slide" id="s16" data-sec="Babak 4 · Kuis & Penutup">
+  <!-- ==================== SLIDE 20: KUIS & PENUTUP ==================== -->
+  <section class="slide" id="s20" data-sec="Babak 4 · Kuis & Penutup">
     <div class="content">
       <div class="kick"><i data-lucide="help-circle" style="width:14px;height:14px"></i>Babak 4 · Cek Pemahaman &amp; Penutup</div>
       <h2>Kuis Cepat 4 Soal &amp; Preview Pertemuan 11</h2>
-      <p class="sub">Uji pemahamanmu soal MVT, migrasi, Django Admin, dan ORM sebelum kita lanjut ke autentikasi di pertemuan berikutnya.</p>
+      <p class="sub">Uji pemahamanmu soal Flask vs Django, migrasi, Django Admin, dan ORM sebelum kita tambah fitur Login &amp; Register di pertemuan berikutnya.</p>
 
       <div class="cols c2" style="align-items:start">
         <div class="quizbox">
@@ -1062,9 +1261,9 @@ pre.codebody{
           <div class="card">
             <h3 style="display:flex;align-items:center;gap:6px"><i data-lucide="circle-check" style="width:16px;height:16px;color:var(--accent)"></i>Yang Kamu Kuasai Hari Ini</h3>
             <ul style="margin-left:18px;font-size:12.2px;color:var(--dim);display:flex;flex-direction:column;gap:4px">
-              <li>Arsitektur MVT Django &amp; routing 2 lapis memakai <code>include()</code>.</li>
+              <li>Beda Flask vs Django, pola MVT (Analogi Restoran), &amp; peta 7 file proyek.</li>
               <li>Model berelasi <code>ForeignKey</code> + migrasi <code>makemigrations</code> &amp; <code>migrate</code>.</li>
-              <li>Custom Django Admin (<code>list_display</code>, <code>list_filter</code>, <code>search_fields</code>, <code>prepopulated_fields</code>).</li>
+              <li>Custom Django Admin (<code>list_display</code>, <code>list_filter</code>, <code>search_fields</code>, auto-<code>slug</code>).</li>
               <li>Query Django ORM (<code>filter</code>, <code>icontains</code>, <code>order_by</code>, <code>count</code>, <code>get_object_or_404</code>).</li>
             </ul>
           </div>
@@ -1083,7 +1282,7 @@ pre.codebody{
 
 <nav class="dock" aria-label="Navigasi Slide">
   <button class="dock-btn" id="prevBtn" type="button" title="Slide Sebelumnya" aria-label="Slide Sebelumnya"><i data-lucide="chevron-left"></i></button>
-  <div class="count"><span id="curNum">01</span> / <span id="totNum">16</span><span class="seclabel" id="secLabel">Pembuka</span></div>
+  <div class="count"><span id="curNum">01</span> / <span id="totNum">20</span><span class="seclabel" id="secLabel">Pembuka</span></div>
   <button class="dock-btn" id="nextBtn" type="button" title="Slide Berikutnya" aria-label="Slide Berikutnya"><i data-lucide="chevron-right"></i></button>
   <button class="dock-btn" id="fsBtn" type="button" title="Layar Penuh (F)" aria-label="Toggle Layar Penuh"><i data-lucide="maximize-2"></i></button>
 </nav>
@@ -1145,13 +1344,13 @@ const T = {
   'term-migrate': {
     win: [
       { c:'cmd', t:'python manage.py makemigrations' },
-      { c:'out', t:'Migrations for \'blog\': blog/migrations/0001_initial.py (+ Category, + Post)', k:'hi' },
+      { c:'out', t:"Migrations for 'blog': blog/migrations/0001_initial.py (+ Category, + Post)", k:'hi' },
       { c:'cmd', t:'python manage.py migrate' },
       { c:'out', t:'Applying blog.0001_initial... OK', k:'ok' }
     ],
     nix: [
       { c:'cmd', t:'python3 manage.py makemigrations' },
-      { c:'out', t:'Migrations for \'blog\': blog/migrations/0001_initial.py (+ Category, + Post)', k:'hi' },
+      { c:'out', t:"Migrations for 'blog': blog/migrations/0001_initial.py (+ Category, + Post)", k:'hi' },
       { c:'cmd', t:'python3 manage.py migrate' },
       { c:'out', t:'Applying blog.0001_initial... OK', k:'ok' }
     ]
@@ -1215,7 +1414,20 @@ function copyTermCmds(id, btn){
   });
 }
 
-/* WIDGET 1: KAMUS FLASK -> DJANGO (SLIDE 2) */
+/* WIDGET 1: KASUS FLASK VS DJANGO (SLIDE 3) */
+const CASES = [
+  "<strong>Pilih Flask!</strong> Hanya butuh 1 endpoint JSON ringan tanpa butuh panel admin atau tabel user — Flask bikin kode selesai dalam 15 baris.",
+  "<strong>Pilih Django!</strong> Butuh pengelola berita, kategori, filter, dan dashboard redaksi? Panel Admin bawaan Django menghemat kerja berminggu-minggu.",
+  "<strong>Pilih Django!</strong> Butuh keranjang, relasi tabel Produk &amp; Order, plus sistem Login &amp; proteksi CSRF? Semua sudah built-in di Django!",
+  "<strong>Pilih Flask!</strong> Membungkus 1 model Machine Learning menjadi API prediksi sangat pas pakai Flask karena ringan &amp; tanpa banyak file tambahan."
+];
+function showCase(i, btn){
+  $$('#case-tabs .tabbtn').forEach(b => b.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  $('#case-answer').innerHTML = CASES[i];
+}
+
+/* WIDGET 2: KAMUS FLASK -> DJANGO (SLIDE 4) */
 const DICT = [
   {
     f: "# Semua kode kumpul di 1 file:\napp.py\ntemplates/\nstatic/\n\n# Jalan di port 5000:\npython app.py",
@@ -1246,19 +1458,42 @@ function showDict(i, btn){
 }
 showDict(0, null);
 
-/* WIDGET 2: MVT CARDS (SLIDE 3) */
+/* WIDGET 3: MVT ANALOGI RESTORAN (SLIDE 5) */
 const MVT_NOTES = [
-  "Model (blog/models.py): Representasi tabel SQLite. Satu class = satu tabel, dengan kolom Primary Key id yang dibuat otomatis oleh Django.",
-  "View (blog/views.py): Fungsi Python penerima HTTP request yang menjalankan query ORM lalu merender halaman HTML lewat render(request, '...', context).",
-  "Template (templates/): File HTML pewaris base.html yang menampilkan data context ke browser pengguna."
+  "Langkah 1 (Resepsionis · urls.py): Saat kamu buka http://127.0.0.1:8000/, urls.py mencocokkan alamat itu dan memanggil fungsi post_list di blog/views.py.",
+  "Langkah 2 (Koki · views.py): Fungsi Python post_list membaca kata kunci pencarian (?cari=...) lalu meminta data artikel ke Model.",
+  "Langkah 3 (Gudang · models.py): Django ORM otomatis menerjemahkan Post.objects.filter(...) menjadi perintah SQL ke file db.sqlite3.",
+  "Langkah 4 (Piring · templates/): Data artikel dimasukkan ke file post_list.html lewat render(), lalu halaman HTML jadi dikirim ke browser pengguna!"
 ];
 function showMvt(i, card){
-  $$('#s3 .mvt-card').forEach(c => c.classList.remove('on'));
+  $$('#s5 .mvt-card').forEach(c => c.classList.remove('on'));
   if(card) card.classList.add('on');
   $('#mvt-detail').textContent = MVT_NOTES[i];
 }
 
-/* WIDGET 3: ORM SHELL CHEAT SHEET (SLIDE 11) */
+/* WIDGET 4: PETA 7 FILE DJANGO (SLIDE 6) */
+const FILES_INFO = [
+  { n:"manage.py", s:"Jangan Diedit", ro:true, r:"Remote Control Proyek Django", d:"File bawaan Django yang selalu kita panggil lewat terminal: python manage.py runserver, migrate, createsuperuser. Kamu tidak perlu membuka atau mengubah isinya.", f:"Mirip menjalankan python app.py di terminal untuk menyalakan server." },
+  { n:"myproject/settings.py", s:"Langkah 1", ro:false, r:"Saklar & Pengaturan Global Proyek", d:"Mengatur daftar app aktif (INSTALLED_APPS), letak folder templates & static, bahasa, zona waktu, serta koneksi database SQLite.", f:"Mirip baris app.config['SQLALCHEMY_DATABASE_URI'] di bagian atas app.py Flask." },
+  { n:"blog/models.py", s:"Langkah 2", ro:false, r:"Denah Tabel Database (ORM)", d:"Tempat mendefinisikan struktur tabel Category dan Post sebagai class Python beserta relasi ForeignKey antar tabel.", f:"Mirip class Menu(db.Model) di app.py Flask P09!" },
+  { n:"blog/admin.py", s:"Langkah 4", ro:false, r:"Pengatur Panel Admin Otomatis", d:"Mendaftarkan Model supaya langsung punya dashboard CRUD, kotak pencarian, filter sidebar, dan auto-slug di alamat /admin/.", f:"Tidak ada bawaan di Flask — di P09 kita harus bikin form HTML /tambah & /edit manual!" },
+  { n:"blog/views.py", s:"Langkah 5", ro:false, r:"Otak Logika & Query Database", d:"Berisi fungsi Python (post_list, post_detail, about) yang mengambil data dari Model lewat ORM lalu melemparnya ke HTML.", f:"Mirip fungsi def index(): dan def edit(id): di app.py Flask!" },
+  { n:"blog/urls.py", s:"Langkah 6A", ro:false, r:"Daftar Alamat Khusus App blog", d:"Menghubungkan alamat seperti '', 'post/<int:id>/', dan 'about/' ke fungsi yang sesuai di blog/views.py.", f:"Mirip dekorator @app.route('/...') di atas fungsi Flask!" },
+  { n:"myproject/urls.py", s:"Langkah 6B", ro:false, r:"Gerbang Alamat Utama Proyek", d:"Pintu masuk pertama semua URL: mengarahkan '/admin/' ke Django Admin, dan sisanya diteruskan ke blog/urls.py memakai include().", f:"Di Flask semua route langsung menempel di 1 file app.py." }
+];
+function showFile(i, btn){
+  $$('#file-explorer .file-btn').forEach(b => b.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  const it = FILES_INFO[i];
+  $('#fp-name').textContent = it.n;
+  $('#fp-status').textContent = it.s;
+  $('#fp-status').className = 'file-chip' + (it.ro ? ' ro' : '');
+  $('#fp-role').textContent = it.r;
+  $('#fp-desc').textContent = it.d;
+  $('#fp-flask').textContent = it.f;
+}
+
+/* WIDGET 5: ORM SHELL CHEAT SHEET (SLIDE 15) */
 const ORM_SHELL = [
   {
     c: "from blog.models import Category, Post\nfrom django.contrib.auth.models import User\n\nuser = User.objects.first()\nkat, _ = Category.objects.get_or_create(name='Teknologi', slug='teknologi')\n\n# CREATE\npost = Post.objects.create(\n    title='Belajar Django ORM',\n    slug='belajar-django-orm',\n    content='Konten percobaan lewat shell.',\n    category=kat,\n    author=user\n)\n\n# READ semua data\nPost.objects.all()",
@@ -1280,7 +1515,7 @@ function showOrm(i, btn){
 }
 showOrm(0, null);
 
-/* WIDGET 4: RUBRIK, CHECKLIST & QUIZ */
+/* WIDGET 6: RUBRIK, CHECKLIST & QUIZ */
 const RUBRIK = [
   "Instalasi & MVT (20%): Django terpasang di .venv, app terdaftar di INSTALLED_APPS, server jalan 200 OK.",
   "Models & Relasi (25%): Minimal 2 model (Product & Order) terhubung ForeignKey lengkap dengan __str__.",
@@ -1323,6 +1558,16 @@ function toggleLabTimer(){
 
 const QUIZ = [
   {
+    q: "Mengapa Django disebut framework 'Batteries Included' dibanding Flask?",
+    o: [
+      "Karena Django memakai baterai laptop lebih hemat",
+      "Karena fitur besar seperti Panel Admin CRUD, ORM + Migrasi, Auth & proteksi CSRF sudah tersedia bawaan",
+      "Karena Django hanya bisa berjalan di 1 file app.py",
+      "Karena Django tidak menggunakan bahasa Python"
+    ],
+    a: 1
+  },
+  {
     q: "Perintah apa yang WAJIB dijalankan sebelum python manage.py createsuperuser agar tidak terkena error 'no such table: auth_user'?",
     o: ["python manage.py migrate", "python manage.py startapp", "pip freeze", "python app.py"],
     a: 0
@@ -1331,19 +1576,9 @@ const QUIZ = [
     q: "Apa fungsi dua langkah 'makemigrations' lalu 'migrate' setelah mengubah blog/models.py?",
     o: [
       "Menghapus seluruh file CSS di folder static",
-      "Membuat blueprint perubahan tabel (0001_initial.py) lalu menerapkannya ke db.sqlite3",
+      "Membuat surat perintah perubahan tabel (0001_initial.py) lalu membangunnya di db.sqlite3",
       "Menjalankan server di port 5000",
       "Mengganti bahasa template menjadi JavaScript"
-    ],
-    a: 1
-  },
-  {
-    q: "Pada PostAdmin, mengapa kita wajib memiliki kolom slug di model Post jika menulis prepopulated_fields = {'slug': ('title',)}?",
-    o: [
-      "Agar tombol Logout muncul di navbar",
-      "Karena Django Admin System Check akan error (admin.E027) jika kolom target slug tidak ada di Model",
-      "Supaya SQLite otomatis berubah jadi MySQL",
-      "Agar virtual environment aktif sendiri"
     ],
     a: 1
   },
@@ -1366,7 +1601,7 @@ function renderQuiz(reset){
     $('#q-no').textContent = 'Hasil Evaluasi Kuis P10';
     $('#q-dots').innerHTML = QUIZ.map((_, i) => `<span style="background:${qMarks[i] ? '#16A34A' : '#DC2626'}"></span>`).join('');
     $('#q-text').innerHTML = `<span style="font-size:20px;font-family:var(--disp);color:#4F46E5">Skor Kamu: ${qScore} / ${QUIZ.length}</span>`;
-    $('#q-options').innerHTML = `<p style="grid-column:span 2;font:400 12.5px/1.5 var(--sans);color:var(--dim)">${qScore >= 3 ? 'Mantap! Fondasi Django MVT, Migrasi, Custom Admin, dan ORM sudah kamu kuasai.' : 'Coba tinjau ulang Slide 7 (Migrasi), Slide 8 (Admin), dan Slide 9 (ORM).'}</p>`;
+    $('#q-options').innerHTML = `<p style="grid-column:span 2;font:400 12.5px/1.5 var(--sans);color:var(--dim)">${qScore >= 3 ? 'Mantap! Kamu sudah lulus transisi Flask -> Django, MVT, Migrasi, Custom Admin, dan ORM.' : 'Coba tinjau ulang Slide 2–3 (Flask vs Django), Slide 10 (Migrasi), dan Slide 13 (ORM).'}</p>`;
     $('#q-footer').innerHTML = '<button class="sim-btn" type="button" onclick="renderQuiz(true)">Ulangi Kuis</button>';
     return;
   }
@@ -1392,10 +1627,10 @@ function renderQuiz(reset){
 /* DECK ENGINE, COPY & LIGHTBOX */
 const slides = Array.from($$('.slide'));
 const totalSlides = slides.length;
-let curSlide = 0, fitTimer = null, t4Done = false, t7Done = false;
+let curSlide = 0, fitTimer = null, t7Done = false, t10Done = false;
 const HOOKS = {
-  s4(){ if(!t4Done){ t4Done = true; runTerm('term-setup', true); } },
-  s7(){ if(!t7Done){ t7Done = true; runTerm('term-migrate', true); } }
+  s7(){ if(!t7Done){ t7Done = true; runTerm('term-setup', true); } },
+  s10(){ if(!t10Done){ t10Done = true; runTerm('term-migrate', true); } }
 };
 
 function fitActive(){
