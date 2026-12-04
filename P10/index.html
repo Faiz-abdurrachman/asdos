@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>P10 · Django: MVT, Model &amp; Admin Instan — Deck Praktikum Interaktif</title>
+<meta name="description" content="Deck praktikum Pemrograman Web P10 (Modul P10-P11) — Pengenalan Django MVT, Model Category & Post dengan ForeignKey, Migrasi, Custom Django Admin, dan ORM Views.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){
+const ICONS={
+  "database":"<ellipse cx='12' cy='5' rx='9' ry='3'/><path d='M3 5V19A9 3 0 0 0 21 19V5'/><path d='M3 12A9 3 0 0 0 21 12'/>",
+  "layers":"<polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/>",
+  "server":"<rect width='20' height='8' x='2' y='2' rx='2' ry='2'/><rect width='20' height='8' x='2' y='14' rx='2' ry='2'/><line x1='6' x2='6.01' y1='6' y2='6'/><line x1='6' x2='6.01' y1='18' y2='18'/>",
+  "refresh-cw":"<path d='M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8'/><path d='M21 3v5h-5'/><path d='M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16'/><path d='M8 16H3v5'/>",
+  "terminal":"<path d='M12 19h8'/><path d='m4 17 6-6-6-6'/>",
+  "code":"<path d='m16 18 6-6-6-6'/><path d='m8 6-6 6 6 6'/>",
+  "copy":"<rect width='14' height='14' x='8' y='8' rx='2' ry='2'/><path d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/>",
+  "check":"<path d='M20 6 9 17l-5-5'/>",
+  "circle-check":"<circle cx='12' cy='12' r='10'/><path d='m9 12 2 2 4-4'/>",
+  "chevron-left":"<path d='m15 18-6-6 6-6'/>",
+  "chevron-right":"<path d='m9 18 6-6-6-6'/>",
+  "maximize-2":"<path d='M15 3h6v6'/><path d='m21 3-7 7'/><path d='m3 21 7-7'/><path d='M9 21H3v-6'/>",
+  "minimize-2":"<path d='M4 14h6v6'/><path d='m3 21 7-7'/><path d='M20 10h-6V4'/><path d='m14 10 7-7'/>",
+  "printer":"<path d='M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2'/><path d='M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6'/><rect x='6' y='14' width='12' height='8' rx='1'/>",
+  "shield-alert":"<path d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/><path d='M12 8v4'/><path d='M12 16h.01'/>",
+  "shield-check":"<path d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/><path d='m9 12 2 2 4-4'/>",
+  "file":"<path d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/><path d='M14 2v5a1 1 0 0 0 1 1h5'/>",
+  "folder":"<path d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/>",
+  "zoom-in":"<circle cx='11' cy='11' r='8'/><line x1='21' x2='16.65' y1='21' y2='16.65'/><line x1='11' x2='11' y1='8' y2='14'/><line x1='8' x2='14' y1='11' y2='11'/>",
+  "x":"<path d='M18 6 6 18'/><path d='m6 6 12 12'/>",
+  "monitor":"<rect width='20' height='14' x='2' y='3' rx='2'/><line x1='8' x2='16' y1='21' y2='21'/><line x1='12' x2='12' y1='17' y2='21'/>",
+  "search":"<circle cx='11' cy='11' r='8'/><path d='m21 21-4.3-4.3'/>",
+  "list-checks":"<path d='M13 5h8'/><path d='M13 12h8'/><path d='M13 19h8'/><path d='m3 17 2 2 4-4'/><path d='m3 7 2 2 4-4'/>",
+  "clock":"<circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/>",
+  "sparkles":"<path d='m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z'/>",
+  "play":"<polygon points='5 3 19 12 5 21 5 3'/>",
+  "link":"<path d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/><path d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/>",
+  "git-branch":"<line x1='6' x2='6' y1='3' y2='15'/><circle cx='18' cy='6' r='3'/><circle cx='6' cy='18' r='3'/><path d='M18 9a9 9 0 0 1-9 9'/>",
+  "eye":"<path d='M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0'/><circle cx='12' cy='12' r='3'/>",
+  "eye-off":"<path d='M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49'/><path d='M14.084 14.158a3 3 0 0 1-4.242-4.242'/><path d='M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143'/><path d='m2 2 20 20'/>",
+  "info":"<circle cx='12' cy='12' r='10'/><path d='M12 16v-4'/><path d='M12 8h.01'/>",
+  "help-circle":"<circle cx='12' cy='12' r='10'/><path d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'/><path d='M12 17h.01'/>",
+  "alert-triangle":"<path d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z'/><path d='M12 9v4'/><path d='M12 17h.01'/>",
+  "sliders":"<line x1='4' x2='4' y1='21' y2='14'/><line x1='4' x2='4' y1='10' y2='3'/><line x1='12' x2='12' y1='21' y2='12'/><line x1='12' x2='12' y1='8' y2='3'/><line x1='20' x2='20' y1='21' y2='16'/><line x1='20' x2='20' y1='12' y2='3'/><line x1='2' x2='6' y1='14' y2='14'/><line x1='10' x2='14' y1='8' y2='8'/><line x1='18' x2='22' y1='16' y2='16'/>"
+};
+window.lucide={createIcons:function(){
+document.querySelectorAll('i[data-lucide]').forEach(function(el){
+const name=el.getAttribute('data-lucide'),inner=ICONS[name];
+if(!inner)return;
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
+svg.setAttribute('width','24');svg.setAttribute('height','24');
+svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');
+svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','2');
+svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');
+Array.prototype.forEach.call(el.attributes,function(a){if(a.name!=='data-lucide')svg.setAttribute(a.name,a.value);});
+svg.innerHTML=inner;
+el.replaceWith(svg);
+});
+}};
+})();
+</script>
+<style>
+/* ========================================================
+   THEME DEEP INDIGO & ROYAL SLATE — SOP P10 DJANGO MVT
+   ======================================================== */
+:root{
+  --disp:'Unbounded',sans-serif;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --bg-body:#EEF2FF;
+  --grad-glass:linear-gradient(160deg, rgba(255,255,255,0.95), rgba(255,255,255,0.74));
+  --spec-top:linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0) 36%);
+  --inner-light:inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(255,255,255,0.22);
+  --out-sh:0 16px 40px rgba(79,70,229,0.08);
+  --out-sh-lg:0 24px 50px rgba(79,70,229,0.14);
+  --glass-bd:rgba(255,255,255,0.88);
+  --glass-bd-subtle:rgba(199,210,254,0.85);
+  --ink:#0F172A;
+  --dim:#1E293B;
+  --faint:#475569;
+  --accent:#4F46E5;
+  --accent-dark:#4338CA;
+  --accent-light:rgba(79,70,229,0.10);
+  --accent-border:rgba(79,70,229,0.30);
+  --teal:#0D9488;
+  --blue:#0284C7;
+  --amber:#D97706;
+  --rad:16px;
+  --blur:blur(14px);
+}
+
+@page{size:297mm 167mm;margin:0}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  width:100%;height:100dvh;overflow:hidden;
+  background:var(--bg-body);color:var(--ink);
+  font-family:var(--sans);font-size:14px;line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+:focus-visible{outline:2.5px solid var(--accent-dark);outline-offset:3px;border-radius:8px}
+
+.glow-bg{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(circle at 12% 16%, rgba(79,70,229,0.12) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(99,102,241,0.11) 0%, transparent 44%),
+    radial-gradient(circle at 52% 48%, rgba(129,140,248,0.06) 0%, transparent 60%);
+}
+#progressBar{
+  position:fixed;top:0;left:0;height:3.5px;
+  background:linear-gradient(90deg, var(--accent), #818CF8);
+  transform-origin:left;transition:width .25s ease;z-index:100;width:0%;
+}
+.brand{
+  position:absolute;top:calc(14px + env(safe-area-inset-top));left:20px;z-index:50;
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--spec-top),var(--grad-glass);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  padding:7px 14px;border-radius:999px;border:1px solid var(--glass-bd);
+  box-shadow:var(--out-sh),var(--inner-light);
+  text-decoration:none;color:var(--ink);transition:transform .18s;
+}
+.brand:hover{transform:translateY(-1px)}
+.brand-dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.brand-title{font:700 13px/1 var(--disp);letter-spacing:-0.02em}
+.brand-sub{font:500 11px/1 var(--mono);color:var(--faint)}
+
+.top-actions{
+  position:absolute;top:calc(14px + env(safe-area-inset-top));right:18px;z-index:50;
+  display:flex;gap:8px;align-items:center;
+}
+.fsbtn{
+  width:38px;height:38px;border-radius:12px;border:1px solid var(--glass-bd);
+  background:var(--spec-top),var(--grad-glass);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  box-shadow:var(--out-sh),var(--inner-light);
+  display:grid;place-items:center;cursor:pointer;color:var(--ink);
+  transition:transform .2s,box-shadow .2s;
+}
+.fsbtn:hover{transform:translateY(-2px);box-shadow:var(--out-sh-lg),var(--inner-light)}
+.fsbtn svg{width:16px;height:16px}
+
+.dock{
+  position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:50;
+  display:flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;
+  border:1px solid var(--glass-bd);background:var(--spec-top),var(--grad-glass);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  box-shadow:var(--out-sh),var(--inner-light);
+}
+.dock-btn{
+  width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.68));
+  display:grid;place-items:center;cursor:pointer;color:var(--ink);
+  transition:transform .18s,box-shadow .18s;box-shadow:0 4px 10px rgba(79,70,229,.10);
+}
+.dock-btn:hover{transform:scale(1.08);box-shadow:0 6px 14px rgba(79,70,229,.18)}
+.dock-btn svg{width:16px;height:16px}
+.count{font:600 12px/1 var(--mono);color:var(--dim);padding:0 8px;min-width:118px;text-align:center}
+.count .seclabel{display:block;margin-top:3px;font:600 10px/1 var(--sans);color:var(--faint)}
+
+#deck{position:relative;width:100%;height:100dvh;display:grid;place-items:center;z-index:1}
+.slide{
+  position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;
+  padding:52px 30px 76px;opacity:0;visibility:hidden;
+  transition:opacity .12s ease,visibility 0s linear .12s;pointer-events:none;
+}
+.slide.on{opacity:1;visibility:visible;pointer-events:auto;z-index:2;transition:opacity .18s ease .04s,visibility 0s linear 0s}
+.content{position:relative;width:100%;max-width:1080px;text-align:left;margin:auto;transform-origin:center center}
+
+.kick{
+  display:inline-flex;align-items:center;gap:8px;
+  font:600 11.5px/1 var(--mono);letter-spacing:.03em;
+  color:var(--accent-dark);background:var(--accent-light);
+  border:1px solid var(--accent-border);border-radius:999px;padding:5px 12px;margin-bottom:9px;
+}
+h1{font:700 clamp(24px,3.1vw,37px)/1.14 var(--disp);letter-spacing:-0.03em;color:var(--ink);margin-bottom:10px}
+h2{font:700 clamp(18px,2.05vw,24px)/1.2 var(--disp);letter-spacing:-0.02em;color:var(--ink);margin-bottom:6px}
+p.sub{font:400 clamp(12.5px,1.2vw,14px)/1.45 var(--sans);color:var(--dim);margin-bottom:10px;max-width:900px}
+code{font-family:var(--mono);font-size:.9em;background:rgba(15,23,42,0.06);padding:1px 5px;border-radius:4px;color:var(--accent-dark)}
+
+.step-nav-bar{display:flex;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+.step-pill{font:700 11px/1 var(--mono);background:var(--accent);color:#FFF;padding:4px 10px;border-radius:6px}
+.step-crumb{font:600 12px/1 var(--sans);color:var(--dim);display:flex;align-items:center;gap:5px}
+.step-sep{color:#94A3B8;font-size:10px}
+.step-action{font:500 12px/1 var(--mono);color:var(--faint);display:flex;align-items:center;gap:5px}
+
+.cols{display:grid;gap:14px;align-items:stretch}
+.cols>*{min-width:0;max-width:100%}
+.cols.c2{grid-template-columns:1fr 1fr}
+.cols.c3{grid-template-columns:repeat(3,1fr)}
+
+.card{
+  background:var(--spec-top),var(--grad-glass);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--glass-bd);border-radius:var(--rad);
+  box-shadow:var(--out-sh),var(--inner-light);
+  padding:14px 17px;display:flex;flex-direction:column;justify-content:flex-start;min-width:0;
+}
+.card h3{font:700 14px/1.3 var(--disp);color:var(--ink);margin-bottom:6px}
+.card p{font:400 12.2px/1.48 var(--sans);color:var(--dim)}
+
+.codebox{
+  background:#0B0F26;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(99,102,241,0.34);margin:4px 0;
+  box-shadow:0 12px 30px -6px rgba(15,23,66,0.45);min-width:0;max-width:100%;
+}
+.codehead{
+  background:#141B3D;padding:7px 12px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(99,102,241,0.24);flex-wrap:wrap;gap:6px;
+}
+.codehead-left{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.mac-dots{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.mac-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dot-red{background:#FF5F56}.dot-yellow{background:#FFBD2E}.dot-green{background:#27C93F}
+.codehead-file{font:600 11.5px/1 var(--mono);color:#C7D2FE;display:flex;align-items:center;gap:5px}
+.slot-tag{
+  font:700 9.5px/1 var(--mono);background:rgba(99,102,241,0.22);color:#A5B4FC;
+  border:1px solid rgba(165,180,252,0.42);padding:2px 6px;border-radius:4px;
+}
+.codehead-copy{
+  background:rgba(79,70,229,0.34);border:1px solid rgba(199,210,254,0.45);
+  cursor:pointer;color:#EEF2FF;display:inline-flex;align-items:center;gap:5px;
+  font:600 11px/1 var(--sans);padding:4px 9px;border-radius:6px;transition:.15s;
+}
+.codehead-copy:hover{background:var(--accent);color:#FFF}
+pre.codebody{
+  padding:10px 14px;overflow-x:auto;overflow-y:auto;
+  max-height:clamp(165px, 34vh, 275px);
+  font:400 11.2px/1.45 var(--mono);color:#F8FAFC;margin:0;tab-size:4;
+}
+.kw{color:#FB7185;font-weight:600}.fn{color:#818CF8;font-weight:500}.str{color:#FDE68A}.cm{color:#94A3B8;font-style:italic}.num{color:#38BDF8;font-weight:600}
+.hl-line,.code-ln{display:block;min-height:1.45em;margin:0 -14px;padding:0 14px}
+.hl-line{background:rgba(99,102,241,0.18);border-left:3.5px solid #818CF8}
+.codefoot{
+  background:#0F1533;padding:6px 12px;border-top:1px solid #1E285A;
+  font:500 11px/1.35 var(--sans);color:#C7D2FE;display:flex;align-items:center;gap:7px;
+}
+.codefoot code{background:rgba(129,140,248,0.22);color:#E0E7FF}
+.codefoot svg{width:13px;height:13px;color:#818CF8;flex-shrink:0}
+
+.syntax-box{
+  margin-top:8px;padding:9px 12px;border-radius:10px;
+  background:rgba(255,255,255,0.92);border:1px solid #C7D2FE;font-size:11.5px;color:var(--dim);
+}
+.syntax-title{
+  font:700 10.5px/1 var(--mono);color:var(--accent-dark);margin-bottom:5px;
+  display:flex;align-items:center;gap:6px;letter-spacing:.02em;
+}
+.syntax-list{list-style:none;display:flex;flex-direction:column;gap:4px}
+.syntax-list li{line-height:1.38}
+
+.term{
+  background:#0B0F26;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(99,102,241,0.34);box-shadow:0 12px 28px rgba(15,23,66,0.4);
+  margin:4px 0;min-width:0;max-width:100%;
+}
+.term-head{
+  background:#141B3D;padding:7px 12px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(99,102,241,0.22);gap:8px;flex-wrap:wrap;
+}
+.term-os{display:inline-flex;gap:4px;background:rgba(0,0,0,0.28);padding:2px;border-radius:7px}
+.os-btn{border:none;background:transparent;color:#94A3B8;font:600 10.5px/1 var(--mono);padding:4px 8px;border-radius:5px;cursor:pointer;transition:.15s}
+.os-btn.on{background:var(--accent);color:#FFF}
+.term-body{padding:10px 14px;font:400 11.3px/1.55 var(--mono);color:#E2E8F0;min-height:80px;max-height:190px;overflow:auto}
+.term .ln{display:block;white-space:pre-wrap;word-break:break-word}
+.term .ln.cmd{color:#C7D2FE;font-weight:600}
+.term .ln.out{color:#94A3B8}.term .ln.out.ok{color:#4ADE80}.term .ln.out.hi{color:#38BDF8}
+.term.hideout .ln.out{display:none}
+.term-foot{background:#0F1533;padding:6px 12px;border-top:1px solid #1E285A;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tbtn{
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);
+  color:#E2E8F0;font:600 10.5px/1 var(--sans);padding:5px 9px;border-radius:6px;
+  cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s;
+}
+.tbtn:hover{background:rgba(255,255,255,0.14)}
+.tbtn svg{width:12px;height:12px}
+.tbtn.copy-cmd{margin-left:auto;background:rgba(79,70,229,0.34);border-color:rgba(165,180,252,0.5);color:#EEF2FF}
+.tbtn.copy-cmd:hover{background:var(--accent)}
+
+.check-result-box{
+  margin-top:8px;padding:8px 11px;border-radius:8px;
+  background:#EEF2FF;border:1px solid #C7D2FE;font:500 11.5px/1.38 var(--sans);color:#312E81;
+  display:flex;align-items:flex-start;gap:8px;min-width:0;
+}
+.check-result-box svg{width:14px;height:14px;flex:none;margin-top:2px;color:var(--accent)}
+.check-result-box strong{font-weight:700;color:#1E1B4B}
+.warn-box{background:#FFFBEB;border-color:#FDE68A;color:#92400E}
+.warn-box strong{color:#78350F}
+.warn-box svg{color:#D97706}
+
+.shotcard{
+  background:var(--spec-top),var(--grad-glass);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid rgba(79,70,229,0.24);border-radius:14px;padding:8px;
+  box-shadow:0 6px 18px -4px rgba(79,70,229,0.10);cursor:pointer;
+  transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;min-width:0;align-self:start;
+}
+.shotcard:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(79,70,229,0.18)}
+.shotcard .imgwrap{border-radius:8px;overflow:hidden;background:#080b1c;border:1px solid rgba(0,0,0,.15);height:clamp(165px, 28vh, 255px);position:relative}
+.shotcard img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.shotcap{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding:2px 4px;flex-wrap:wrap}
+.shottitle{font:600 11.5px/1.3 var(--sans);color:var(--ink);display:flex;align-items:center;gap:5px}
+.shotbadge{
+  font:700 9.5px/1 var(--sans);color:var(--accent-dark);
+  background:rgba(79,70,229,0.10);border:1px solid rgba(79,70,229,0.28);
+  padding:3px 8px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;
+}
+
+.lightbox{
+  position:fixed;inset:0;background:rgba(8,11,28,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  z-index:100;display:grid;place-items:center;padding:22px;opacity:0;visibility:hidden;transition:.22s ease;
+}
+.lightbox.on{opacity:1;visibility:visible}
+.lbbody{
+  position:relative;max-width:min(96vw,1320px);max-height:92vh;background:#0d1229;
+  border:1px solid rgba(129,140,248,.4);border-radius:16px;overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:0 25px 60px rgba(0,0,0,.75);
+}
+.lbimgwrap{max-height:calc(92vh - 54px);overflow:auto;background:#080b1c;display:grid;place-items:center}
+.lbimgwrap img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.lbcap{display:flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(255,255,255,.05);color:#EEF2FF}
+.lbclose{margin-left:auto;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;border:none;cursor:pointer;display:grid;place-items:center}
+.lbclose:hover{background:rgba(255,255,255,.26)}
+
+.tabbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tabbtn{
+  border:1px solid var(--accent-border);background:rgba(255,255,255,0.85);
+  color:var(--dim);font:600 11.5px/1 var(--mono);padding:6px 11px;border-radius:8px;cursor:pointer;transition:.15s;
+}
+.tabbtn.on{background:var(--accent);color:#FFF;border-color:var(--accent)}
+
+.sim-btn{
+  background:var(--accent);color:#FFF;border:none;border-radius:8px;padding:7px 13px;
+  font:600 12px/1 var(--sans);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.sim-btn:hover{background:var(--accent-dark)}
+.sim-btn.sec{background:#F1F5F9;color:#1E293B;border:1px solid #CBD5E1}
+
+.mvt-card{border:1px solid #CBD5E1;background:#FFF;border-radius:12px;padding:12px 14px;cursor:pointer;transition:.15s}
+.mvt-card:hover,.mvt-card.on{border-color:var(--accent);background:#EEF2FF;box-shadow:0 4px 14px rgba(79,70,229,0.12)}
+.mvt-tag{font:700 10.5px/1 var(--mono);color:var(--accent-dark);margin-bottom:4px}
+
+.shield-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
+.shield-card{background:#FFF;border-radius:10px;border:1px solid rgba(15,23,42,0.08);padding:8px 11px;min-width:0}
+.shield-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px;flex-wrap:wrap}
+.shield-badge{font:700 9.5px/1 var(--mono);color:#DC2626;background:#FEE2E2;padding:2px 6px;border-radius:4px}
+.shield-err{font:700 11px/1.3 var(--mono);color:#1E293B;overflow-wrap:anywhere}
+.shield-why{font:400 11px/1.35 var(--sans);color:#475569;margin:2px 0 4px}
+.shield-fix{font:600 10.5px/1.32 var(--mono);color:#312E81;background:#EEF2FF;border:1px solid #C7D2FE;padding:3px 7px;border-radius:4px;display:block;overflow-x:auto}
+
+.tbl-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid #CBD5E1}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;background:#FFF;border-radius:10px;overflow:hidden;border:1px solid #CBD5E1}
+.tbl-wrap .tbl{border:none;border-radius:0}
+.tbl th,.tbl td{padding:7px 10px;border-bottom:1px solid #E2E8F0;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.tbl th{background:#EEF2FF;color:#312E81;font:700 11px/1.2 var(--mono)}
+.tbl tr.sel-row{cursor:pointer;transition:.15s}
+.tbl tr.sel-row:hover{background:#EEF2FF}
+.tbl tr.sel-row.on{background:#E0E7FF}
+
+.quizbox{
+  background:var(--spec-top),var(--grad-glass);border:1px solid var(--glass-bd);
+  border-radius:var(--rad);padding:15px 18px;box-shadow:var(--out-sh),var(--inner-light);width:100%;text-align:left;
+}
+.qmeta{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.qno{font:700 12px/1 var(--mono);color:var(--accent-dark)}
+.qdots{display:flex;gap:6px}
+.qdots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#CBD5E1}
+.qq{font:600 clamp(13.5px,1.4vw,16px)/1.35 var(--sans);color:var(--ink);margin-bottom:10px}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qopt{
+  display:flex;align-items:center;gap:9px;padding:8px 10px;background:rgba(255,255,255,0.88);
+  border:1px solid var(--glass-bd-subtle);border-radius:8px;cursor:pointer;text-align:left;
+  font:500 11.8px/1.38 var(--sans);color:var(--ink);transition:.15s;
+}
+.qopt:hover:not(:disabled){background:#FFF;border-color:var(--accent);transform:translateY(-1px)}
+.qopt-letter{width:22px;height:22px;border-radius:50%;background:rgba(15,23,42,0.06);display:inline-flex;align-items:center;justify-content:center;font:700 11px/1 var(--mono);flex:none}
+.qopt.right{background:#DCFCE7;border-color:#16A34A;color:#14532D;font-weight:600}
+.qopt.wrong{background:#FEE2E2;border-color:#DC2626;color:#991B1B}
+
+.chklist{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.chkitem{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.88);border:1px solid #C7D2FE;cursor:pointer;font-size:12px}
+.chkitem input{accent-color:var(--accent);width:15px;height:15px}
+.chkitem.done span{text-decoration:line-through;color:var(--faint)}
+
+#fstip{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#312E81;color:#FFF;
+  padding:7px 14px;border-radius:999px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:999;
+}
+#fstip.on{opacity:1}
+
+@media (max-width:900px){
+  .slide{padding:60px 16px 84px;overflow-y:auto;-webkit-overflow-scrolling:touch;align-items:flex-start}
+  .content{zoom:1!important;max-width:100%!important;width:100%!important;margin:0}
+  .cols.c2,.cols.c3,.qopts,.shield-grid{grid-template-columns:1fr}
+  .brand-sub{display:none}
+  code,.step-action{overflow-wrap:anywhere;word-break:break-word;flex-wrap:wrap}
+}
+@media (max-width:640px),(max-height:500px){
+  .card,.brand,.dock,.fsbtn,.shotcard,.quizbox{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,0.96)}
+  .top-actions{top:10px;right:12px}.brand{top:10px;left:12px;padding:6px 11px}.fsbtn{width:34px;height:34px}
+  .dock{bottom:8px;padding:5px 9px;max-width:calc(100vw - 16px)}.dock-btn{width:30px;height:30px}.count{font-size:11px;min-width:86px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}}
+@media print{
+  html,body{height:auto!important;overflow:visible!important;background:#EEF2FF!important}
+  #deck{display:block!important;height:auto!important}
+  .slide{position:static!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;width:297mm!important;height:167mm!important;padding:14mm 16mm!important;page-break-after:always;break-after:page;display:flex!important;align-items:center;justify-content:center}
+  .slide:last-of-type{page-break-after:auto}.content{zoom:1!important;max-width:100%!important}.term .ln.out{display:block!important}
+  .brand,.top-actions,.dock,#progressBar,#fstip,.lightbox{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="glow-bg" aria-hidden="true"></div>
+<div id="progressBar"></div>
+<div id="fstip" role="status" aria-live="polite"></div>
+
+<a href="/" class="brand" title="Kembali ke Portal Praktikum">
+  <span class="brand-dot"></span>
+  <span class="brand-title">P10</span>
+  <span class="brand-sub">Django · MVT &amp; Admin</span>
+</a>
+
+<div class="top-actions">
+  <button class="fsbtn" type="button" onclick="window.print()" title="Ekspor PDF (16:9)" aria-label="Ekspor ke PDF"><i data-lucide="printer"></i></button>
+  <button class="fsbtn" id="topFsBtn" type="button" title="Layar Penuh (F)" aria-label="Toggle Layar Penuh"><i data-lucide="maximize-2"></i></button>
+</div>
+
+<main id="deck">
+
+  <!-- ==================== SLIDE 1: COVER ==================== -->
+  <section class="slide on" id="s1" data-sec="Pembuka">
+    <div class="content">
+      <div class="kick"><i data-lucide="layers" style="width:14px;height:14px"></i>Pertemuan 10 (Modul P10–P11) · Pemrograman Web · Django Kilat</div>
+      <h1>Django: MVT, Model Relasi &amp; Admin Instan</h1>
+      <p class="sub">Naik kelas dari micro-framework Flask ke full-stack framework <strong>Django</strong>! Dalam 1 sesi ini kita bangun aplikasi <strong>Blog Kampus</strong> dengan 2 tabel berelasi, panel Admin CRUD gratis, dan query ORM lengkap.</p>
+
+      <div class="cols c3" style="margin-top:14px">
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;color:var(--accent)">
+            <i data-lucide="git-branch" style="width:18px;height:18px"></i>
+            <span style="font:700 11px/1 var(--mono)">BAGIAN 1 · S2 - S4</span>
+          </div>
+          <h3>Transisi Flask &rarr; Django</h3>
+          <p>Kamus padanan P09 ke Django, arsitektur MVT, lalu <code>git clone</code> starter kit + <code>migrate</code> + <code>createsuperuser</code>.</p>
+        </div>
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;color:var(--teal)">
+            <i data-lucide="database" style="width:18px;height:18px"></i>
+            <span style="font:700 11px/1 var(--mono)">BAGIAN 2 · S5 - S10</span>
+          </div>
+          <h3>6 Langkah Rapi di VS Code</h3>
+          <p>Daftar app <code>blog</code>, Model <code>Category</code> &amp; <code>Post</code>, Migrasi, Custom Admin, ORM Views, hingga URL Routing.</p>
+        </div>
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;color:var(--blue)">
+            <i data-lucide="list-checks" style="width:18px;height:18px"></i>
+            <span style="font:700 11px/1 var(--mono)">BAGIAN 3 · S11 - S16</span>
+          </div>
+          <h3>ORM Shell, Shield &amp; Tugas</h3>
+          <p>Cheat sheet <code>manage.py shell</code>, 5 error klasik Django, peta konversi tugas <code>Product</code> &amp; <code>Order</code>, dan kuis.</p>
+        </div>
+      </div>
+
+      <div class="check-result-box" style="margin-top:14px">
+        <i data-lucide="sparkles"></i>
+        <span><strong>Kabar Baik:</strong> HTML, CSS, dan pengaturan <code>TEMPLATES</code> sudah disiapkan di starter kit — kamu cukup ikuti <strong>Langkah 1 sampai 6</strong> tanpa tersandung bug konfigurasi!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: KAMUS FLASK -> DJANGO ==================== -->
+  <section class="slide" id="s2" data-sec="Babak 1 · Kamus Django">
+    <div class="content">
+      <div class="kick"><i data-lucide="refresh-cw" style="width:14px;height:14px"></i>Babak 1 · Jangan Takut Pindah Framework</div>
+      <h2>Kamus Kilat: Flask (P09) &rarr; Django (P10)</h2>
+      <p class="sub">Konsepnya 90% sama persis dengan yang sudah kamu kuasai di P09 — Django hanya memisahkan file lebih rapi dan memberimu panel <strong>Admin</strong> serta <strong>Migrasi</strong> bawaan.</p>
+
+      <div class="tabbar" id="dict-tabs">
+        <button class="tabbtn on" type="button" onclick="showDict(0, this)">1. Struktur File</button>
+        <button class="tabbtn" type="button" onclick="showDict(1, this)">2. Model &amp; Migrasi</button>
+        <button class="tabbtn" type="button" onclick="showDict(2, this)">3. Query ORM</button>
+        <button class="tabbtn" type="button" onclick="showDict(3, this)">4. Panel Admin</button>
+      </div>
+
+      <div class="cols c2">
+        <div class="codebox" style="margin:0">
+          <div class="codehead"><div class="codehead-left"><div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div><span class="codehead-file">Cara Flask (P09 Kemarin)</span></div></div>
+          <pre class="codebody" id="dict-flask"></pre>
+        </div>
+        <div class="codebox" style="margin:0">
+          <div class="codehead"><div class="codehead-left"><div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div><span class="codehead-file">Cara Django (P10 Hari Ini)</span></div></div>
+          <pre class="codebody" id="dict-django"></pre>
+        </div>
+      </div>
+
+      <div class="check-result-box" style="margin-top:10px">
+        <i data-lucide="info"></i>
+        <span id="dict-note">Di Flask semua kumpul di app.py; di Django setiap tugas punya file khusus (urls.py, views.py, models.py, admin.py) supaya rapi di proyek besar.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: POLA MVT & STRUKTUR PROYEK ==================== -->
+  <section class="slide" id="s3" data-sec="Babak 1 · Pola MVT">
+    <div class="content">
+      <div class="kick"><i data-lucide="layers" style="width:14px;height:14px"></i>Babak 1 · Arsitektur Django (MVT)</div>
+      <h2>Cara Kerja MVT: Model &middot; View &middot; Template</h2>
+      <p class="sub">Klik tiap kartu di bawah untuk memahami peran masing-masing komponen saat pengguna membuka alamat <code>http://127.0.0.1:8000/</code>.</p>
+
+      <div class="cols c3">
+        <div class="mvt-card on" onclick="showMvt(0, this)">
+          <div class="mvt-tag">M &middot; MODEL (blog/models.py)</div>
+          <h3>Struktur Tabel &amp; Data</h3>
+          <p>Class turunan <code>models.Model</code> yang mendefinisikan tabel <code>Category</code> dan <code>Post</code> di <code>db.sqlite3</code>.</p>
+        </div>
+        <div class="mvt-card" onclick="showMvt(1, this)">
+          <div class="mvt-tag">V &middot; VIEW (blog/views.py)</div>
+          <h3>Otak Pengolah Request</h3>
+          <p>Fungsi Python yang mengambil data lewat Django ORM lalu mengirimkannya ke file HTML lewat <code>render()</code>.</p>
+        </div>
+        <div class="mvt-card" onclick="showMvt(2, this)">
+          <div class="mvt-tag">T &middot; TEMPLATE (templates/)</div>
+          <h3>Tampilan HTML ke Browser</h3>
+          <p>File HTML (<code>base.html</code>, <code>post_list.html</code>) yang menampilkan variabel dari View memakai tag <code>{{ ... }}</code>.</p>
+        </div>
+      </div>
+
+      <div class="check-result-box" style="margin-top:10px">
+        <i data-lucide="circle-check"></i>
+        <span id="mvt-detail">Alur Request: Browser minta URL &rarr; urls.py memilih fungsi di views.py &rarr; views.py ambil data dari models.py &rarr; dirender ke HTML di templates/!</span>
+      </div>
+
+      <div class="card" style="margin-top:10px;background:#0B0F26;color:#EEF2FF;border-color:rgba(129,140,248,0.4)">
+        <div style="font:700 10.5px/1 var(--mono);color:#A5B4FC;margin-bottom:4px">BEDA PROJECT VS APP DI DJANGO</div>
+        <p style="color:#CBD5E1;font-size:12.2px"><strong>Project (<code>myproject/</code>)</strong> = 1 rumah besar berisi pengaturan global (<code>settings.py</code> &amp; <code>urls.py</code> utama). <strong>App (<code>blog/</code>)</strong> = 1 ruangan/fitur di dalam rumah itu. Satu project Django bisa menampung banyak app sekaligus (misal <code>blog</code> + <code>portfolio</code> di tugas nanti).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: LANGKAH 00 SETUP ==================== -->
+  <section class="slide" id="s4" data-sec="Babak 1 · Langkah 00">
+    <div class="content">
+      <div class="kick"><i data-lucide="terminal" style="width:14px;height:14px"></i>Babak 1 · Langkah 00 (Clone, Migrate &amp; Superuser)</div>
+      <h2>Setup Proyek Django &amp; Aktifkan Panel Admin Awal</h2>
+      <p class="sub">Perhatikan urutan wajib: jalankan <strong><code>migrate</code> DULU sebelum <code>createsuperuser</code></strong> supaya tabel user bawaan Django sudah tercipta!</p>
+
+      <div class="cols c2">
+        <div>
+          <div class="term hideout" id="term-setup">
+            <div class="term-head">
+              <span class="codehead-file"><i data-lucide="terminal" style="width:13px;height:13px"></i>Terminal Setup Django P10</span>
+              <div class="term-os">
+                <button class="os-btn on" type="button" onclick="setTermOS('term-setup','win',this)">Windows</button>
+                <button class="os-btn" type="button" onclick="setTermOS('term-setup','nix',this)">Linux / macOS</button>
+              </div>
+            </div>
+            <div class="term-body" id="term-setup-body"></div>
+            <div class="term-foot">
+              <button class="tbtn" type="button" onclick="runTerm('term-setup', true)"><i data-lucide="play"></i>Putar Ulang</button>
+              <button class="tbtn" type="button" id="term-setup-outbtn" onclick="toggleTermOut('term-setup')"><i data-lucide="eye"></i>tampilkan output</button>
+              <button class="tbtn copy-cmd" type="button" onclick="copyTermCmds('term-setup', this)"><i data-lucide="copy"></i>salin perintah</button>
+            </div>
+          </div>
+
+          <div class="check-result-box warn-box">
+            <i data-lucide="alert-triangle"></i>
+            <span><strong>Catat Username &amp; Password Superuser!</strong> Saat diminta password, teks memang <em>tidak muncul di layar</em> demi keamanan — ketik saja lalu tekan Enter.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="display:flex;align-items:center;gap:7px"><i data-lucide="folder" style="width:16px;height:16px;color:var(--accent)"></i>Isi Starter Kit &amp; Cek Sukses Step 0</h3>
+          <pre style="font:500 11.2px/1.48 var(--mono);background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:9px 12px;color:#0F172A;overflow-x:auto">praktikum-p10/
+├── myproject/         (settings.py, urls.py)
+├── blog/              (models, admin, views, urls)
+├── templates/         (base.html + blog/*.html jadi!)
+├── static/css/        (style.css sudah rapi!)
+├── requirements.txt   (Django&gt;=5.1)
+└── manage.py          (Perintah CLI Django)</pre>
+          <div class="check-result-box" style="margin-top:8px">
+            <i data-lucide="circle-check"></i>
+            <span>Buka <code>http://127.0.0.1:8000/</code> (muncul roket hijau Django) &amp; <code>http://127.0.0.1:8000/admin/</code> (bisa login dengan superuser)!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: LANGKAH 01 REGISTER APP ==================== -->
+  <section class="slide" id="s5" data-sec="Babak 2 · Langkah 01">
+    <div class="content">
+      <div class="step-nav-bar">
+        <span class="step-pill">LANGKAH 1</span>
+        <span class="step-crumb"><i data-lucide="file" style="width:12px;height:12px"></i><code>myproject/settings.py</code></span>
+        <span class="step-sep">&gt;</span>
+        <span class="step-action">Tambahkan 1 baris di dalam <code>INSTALLED_APPS</code> (slot <code>[LANGKAH 1]</code>)</span>
+      </div>
+      <h2>Daftarkan App <code>blog</code> ke <code>settings.py</code></h2>
+      <p class="sub">Meskipun folder <code>blog/</code> sudah ada, Django tidak akan membaca model atau migrasi di dalamnya sebelum didaftarkan ke list <code>INSTALLED_APPS</code>.</p>
+
+      <div class="cols c2">
+        <div>
+          <div class="codebox">
+            <div class="codehead">
+              <div class="codehead-left"><div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div><span class="codehead-file">myproject/settings.py</span><span class="slot-tag">Langkah 1</span></div>
+              <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
+            </div>
+            <pre class="codebody" data-step="1"><span class="hl-line">    <span class="str">'blog'</span>,</span></pre>
+            <div class="codefoot"><i data-lucide="check"></i><span>Jangan lupa tanda koma <code>,</code> di belakang <code>'blog',</code> dan tekan <code>Ctrl + S</code>.</span></div>
+          </div>
+
+          <div class="syntax-box">
+            <div class="syntax-title"><i data-lucide="info" style="width:13px;height:13px"></i>KENAPA HARUS DAFTAR DI INSTALLED_APPS?</div>
+            <ul class="syntax-list">
+              <li>Agar perintah <code>makemigrations</code> mengenali model baru di <code>blog/models.py</code>.</li>
+              <li>Agar Django Admin otomatis memuat pengaturan di <code>blog/admin.py</code>.</li>
+              <li>Pengaturan <code>TEMPLATES['DIRS']</code> &amp; <code>STATICFILES_DIRS</code> sudah siap di starter kit.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="shotcard">
+          <div class="imgwrap"><img src="./img/vscode-p10-step-01.webp" alt="Penempatan Langkah 1 di myproject/settings.py" loading="lazy"></div>
+          <div class="shotcap">
+            <span class="shottitle"><i data-lucide="monitor" style="width:13px;height:13px;color:var(--accent)"></i>myproject/settings.py</span>
+            <span class="shotbadge"><i data-lucide="zoom-in" style="width:11px;height:11px"></i>tekan gambar untuk memperbesar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: LANGKAH 02 MODELS ==================== -->
+  <section class="slide" id="s6" data-sec="Babak 2 · Langkah 02">
+    <div class="content">
+      <div class="step-nav-bar">
+        <span class="step-pill">LANGKAH 2</span>
+        <span class="step-crumb"><i data-lucide="file" style="width:12px;height:12px"></i><code>blog/models.py</code></span>
+        <span class="step-sep">&gt;</span>
+        <span class="step-action">Tempel tepat di bawah <code># [LANGKAH 2] MODEL TABEL CATEGORY &amp; POST</code></span>
+      </div>
+      <h2>Buat 2 Model Berelasi: <code>Category</code> &amp; <code>Post</code></h2>
+      <p class="sub">Kita buat 2 tabel saling terhubung lewat <code>ForeignKey</code>: satu <code>Category</code> memiliki banyak <code>Post</code>, dan tiap <code>Post</code> terhubung ke <code>User</code> pembuatnya.</p>
+
+      <div class="cols c2">
+        <div>
+          <div class="codebox">
+            <div class="codehead">
+              <div class="codehead-left"><div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div><span class="codehead-file">blog/models.py</span><span class="slot-tag">Langkah 2</span></div>
+              <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
+            </div>
+            <pre class="codebody" data-step="2"><span class="hl-line"><span class="kw">class</span> <span class="fn">Category</span>(models.Model):</span><span class="hl-line">    name = models.CharField(max_length=<span class="num">80</span>, unique=<span class="num">True</span>)</span><span class="hl-line">    slug = models.SlugField(max_length=<span class="num">80</span>, unique=<span class="num">True</span>)</span><span class="hl-line"></span><span class="hl-line">    <span class="kw">class</span> <span class="fn">Meta</span>:</span><span class="hl-line">        verbose_name_plural = <span class="str">'Categories'</span></span><span class="hl-line"></span><span class="hl-line">    <span class="kw">def</span> <span class="fn">__str__</span>(self):</span><span class="hl-line">        <span class="kw">return</span> self.name</span><span class="hl-line"></span><span class="hl-line"></span><span class="hl-line"><span class="kw">class</span> <span class="fn">Post</span>(models.Model):</span><span class="hl-line">    title = models.CharField(max_length=<span class="num">200</span>)</span><span class="hl-line">    slug = models.SlugField(max_length=<span class="num">200</span>, blank=<span class="num">True</span>)</span><span class="hl-line">    content = models.TextField()</span><span class="hl-line">    category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name=<span class="str">'posts'</span>)</span><span class="hl-line">    author = models.ForeignKey(User, on_delete=models.CASCADE, related_name=<span class="str">'posts'</span>)</span><span class="hl-line">    is_published = models.BooleanField(default=<span class="num">True</span>)</span><span class="hl-line">    created_at = models.DateTimeField(auto_now_add=<span class="num">True</span>)</span><span class="hl-line"></span><span class="hl-line">    <span class="kw">def</span> <span class="fn">__str__</span>(self):</span><span class="hl-line">        <span class="kw">return</span> self.title</span></pre>
+            <div class="codefoot"><i data-lucide="database"></i><span>Django otomatis menambahkan kolom <code>id</code> (Primary Key) di setiap model!</span></div>
+          </div>
+
+          <div class="syntax-box">
+            <div class="syntax-title"><i data-lucide="info" style="width:13px;height:13px"></i>FUNGSI TIAP FIELD PENTING:</div>
+            <ul class="syntax-list">
+              <li><code>SlugField</code> -&gt; Teks ramah URL (misal <code>belajar-django</code>), dipakai otomatis di Admin nanti.</li>
+              <li><code>ForeignKey(..., on_delete=models.CASCADE)</code> -&gt; Relasi ke tabel induk; jika kategori dihapus, artikelnya ikut bersih.</li>
+              <li><code>auto_now_add=True</code> -&gt; Otomatis mencatat waktu pembuatan artikel.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="shotcard">
+          <div class="imgwrap"><img src="./img/vscode-p10-step-02.webp" alt="Penempatan Model Category dan Post di blog/models.py" loading="lazy"></div>
+          <div class="shotcap">
+            <span class="shottitle"><i data-lucide="monitor" style="width:13px;height:13px;color:var(--accent)"></i>blog/models.py</span>
+            <span class="shotbadge"><i data-lucide="zoom-in" style="width:11px;height:11px"></i>tekan gambar untuk memperbesar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: LANGKAH 03 MIGRASI ==================== -->
+  <section class="slide" id="s7" data-sec="Babak 2 · Langkah 03">
+    <div class="content">
+      <div class="step-nav-bar">
+        <span class="step-pill">LANGKAH 3</span>
+        <span class="step-crumb"><i data-lucide="terminal" style="width:12px;height:12px"></i>Terminal VS Code</span>
+        <span class="step-sep">&gt;</span>
+        <span class="step-action">Buat blueprint migrasi lalu terapkan ke <code>db.sqlite3</code></span>
+      </div>
+      <h2>Migrasi Database: <code>makemigrations</code> &rarr; <code>migrate</code></h2>
+      <p class="sub">Di Flask dulu kalau nambah kolom harus hapus file `.db`. Di Django, <strong>Migration</strong> melacak setiap perubahan model secara bertahap tanpa menghapus datamu!</p>
+
+      <div class="cols c2">
+        <div>
+          <div class="term hideout" id="term-migrate">
+            <div class="term-head">
+              <span class="codehead-file"><i data-lucide="terminal" style="width:13px;height:13px"></i>Jalankan 2 Perintah Sakti Migrasi</span>
+              <div class="term-os">
+                <button class="os-btn on" type="button" onclick="setTermOS('term-migrate','win',this)">Windows</button>
+                <button class="os-btn" type="button" onclick="setTermOS('term-migrate','nix',this)">Linux / macOS</button>
+              </div>
+            </div>
+            <div class="term-body" id="term-migrate-body"></div>
+            <div class="term-foot">
+              <button class="tbtn" type="button" onclick="runTerm('term-migrate', true)"><i data-lucide="play"></i>Putar Ulang</button>
+              <button class="tbtn" type="button" id="term-migrate-outbtn" onclick="toggleTermOut('term-migrate')"><i data-lucide="eye"></i>tampilkan output</button>
+              <button class="tbtn copy-cmd" type="button" onclick="copyTermCmds('term-migrate', this)"><i data-lucide="copy"></i>salin perintah</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3><i data-lucide="layers" style="width:15px;height:15px;color:var(--accent);vertical-align:-2px"></i> Bedanya 2 Perintah Migrasi:</h3>
+          <ul class="syntax-list" style="margin-top:6px">
+            <li><strong>1. <code>makemigrations</code> (Bikin Resep):</strong> Memindai perubahan di <code>blog/models.py</code> lalu membuat file catatan <code>blog/migrations/0001_initial.py</code>. <em>Belum mengubah database.</em></li>
+            <li><strong>2. <code>migrate</code> (Masak ke DB):</strong> Mengeksekusi file migrasi tersebut ke <code>db.sqlite3</code> sehingga tabel <code>blog_category</code> dan <code>blog_post</code> benar-benar tercipta!</li>
+          </ul>
+          <div class="check-result-box" style="margin-top:10px">
+            <i data-lucide="circle-check"></i>
+            <span><strong>Hafalan Emas:</strong> Tiap kali kamu mengubah isi <code>models.py</code>, selalu ulangi 2 perintah ini: <code>makemigrations</code> lalu <code>migrate</code>!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: LANGKAH 04 CUSTOM ADMIN ==================== -->
+  <section class="slide" id="s8" data-sec="Babak 2 · Langkah 04">
+    <div class="content">
+      <div class="step-nav-bar">
+        <span class="step-pill">LANGKAH 4</span>
+        <span class="step-crumb"><i data-lucide="file" style="width:12px;height:12px"></i><code>blog/admin.py</code></span>
+        <span class="step-sep">&gt;</span>
+        <span class="step-action">Tempel tepat di bawah <code># [LANGKAH 4] CUSTOM DJANGO ADMIN</code></span>
+      </div>
+      <h2>Custom Django Admin — CRUD &amp; Search Instan!</h2>
+      <p class="sub">Inilah kekuatan super Django: cukup daftarkan Model ke <code>admin.py</code>, kamu langsung dapat dashboard CRUD, kotak pencarian, filter sidebar, dan auto-slug!</p>
+
+      <div class="cols c2">
+        <div>
+          <div class="codebox">
+            <div class="codehead">
+              <div class="codehead-left"><div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div><span class="codehead-file">blog/admin.py</span><span class="slot-tag">Langkah 4</span></div>
+              <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
+            </div>
+            <pre class="codebody" data-step="4"><span class="hl-line"><span class="kw">from</span> .models <span class="kw">import</span> Category, Post</span><span class="hl-line"></span><span class="hl-line">admin.site.site_header = <span class="str">'Admin Blog Kampus'</span></span><span class="hl-line">admin.site.site_title = <span class="str">'Blog Kampus'</span></span><span class="hl-line">admin.site.index_title = <span class="str">'Kelola Artikel &amp; Kategori'</span></span><span class="hl-line"></span><span class="hl-line"></span><span class="hl-line"><span class="kw">class</span> <span class="fn">CategoryAdmin</span>(admin.ModelAdmin):</span><span class="hl-line">    list_display = (<span class="str">'name'</span>, <span class="str">'slug'</span>, <span class="str">'post_count'</span>)</span><span class="hl-line">    prepopulated_fields = {<span class="str">'slug'</span>: (<span class="str">'name'</span>,)}</span><span class="hl-line"></span><span class="hl-line">    <span class="kw">def</span> <span class="fn">post_count</span>(self, obj):</span><span class="hl-line">        <span class="kw">return</span> obj.posts.count()</span><span class="hl-line">    post_count.short_description = <span class="str">'Jumlah Artikel'</span></span><span class="hl-line"></span><span class="hl-line"></span><span class="hl-line"><span class="kw">class</span> <span class="fn">PostAdmin</span>(admin.ModelAdmin):</span><span class="hl-line">    list_display = (<span class="str">'title'</span>, <span class="str">'category'</span>, <span class="str">'author'</span>, <span class="str">'is_published'</span>, <span class="str">'created_at'</span>)</span><span class="hl-line">    list_filter = (<span class="str">'is_published'</span>, <span class="str">'category'</span>, <span class="str">'created_at'</span>)</span><span class="hl-line">    search_fields = (<span class="str">'title'</span>, <span class="str">'content'</span>)</span><span class="hl-line">    prepopulated_fields = {<span class="str">'slug'</span>: (<span class="str">'title'</span>,)}</span><span class="hl-line"></span><span class="hl-line"></span><span class="hl-line">admin.site.register(Category, CategoryAdmin)</span><span class="hl-line">admin.site.register(Post, PostAdmin)</span></pre>
+            <div class="codefoot"><i data-lucide="sliders"></i><span><strong>Tes Langsung:</strong> Buka <code>/admin/</code>, buat 2 Kategori &amp; 2 Artikel — lihat <code>slug</code> terisi otomatis!</span></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="shotcard">
+            <div class="imgwrap"><img src="./img/vscode-p10-step-04.webp" alt="Custom Admin di blog/admin.py" loading="lazy"></div>
+            <div class="shotcap">
+              <span class="shottitle"><i data-lucide="monitor" style="width:13px;height:13px;color:var(--accent)"></i>blog/admin.py</span>
+              <span class="shotbadge"><i data-lucide="zoom-in" style="width:11px;height:11px"></i>tekan gambar untuk memperbesar</span>
+            </div>
+          </div>
+          <div class="syntax-box">
+            <div class="syntax-title"><i data-lucide="sparkles" style="width:13px;height:13px"></i>4 FITUR CUSTOM ADMIN:</div>
+            <ul class="syntax-list">
+              <li><code>list_display</code> -&gt; Kolom yang tampil di tabel daftar admin.</li>
+              <li><code>list_filter</code> &amp; <code>search_fields</code> -&gt; Filter samping &amp; kotak cari otomatis.</li>
+              <li><code>prepopulated_fields</code> -&gt; Mengisi <code>slug</code> secara real-time saat judul diketik!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: LANGKAH 05 VIEWS & ORM ==================== -->
+  <section class="slide" id="s9" data-sec="Babak 2 · Langkah 05">
+    <div class="content">
+      <div class="step-nav-bar">
+        <span class="step-pill">LANGKAH 5</span>
+        <span class="step-crumb"><i data-lucide="file" style="width:12px;height:12px"></i><code>blog/views.py</code></span>
+        <span class="step-sep">&gt;</span>
+        <span class="step-action">Tempel tepat di bawah <code># [LANGKAH 5] VIEWS DJANGO ORM</code></span>
+      </div>
+      <h2>Buat 3 Views + Query Django ORM (Filter, Order, Count)</h2>
+      <p class="sub">Kita tampilkan artikel yang sudah dibuat di Django Admin ke halaman publik lengkap dengan kotak pencarian, filter kategori, halaman detail, dan halaman About.</p>
+
+      <div class="cols c2">
+        <div>
+          <div class="codebox">
+            <div class="codehead">
+              <div class="codehead-left"><div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div><span class="codehead-file">blog/views.py</span><span class="slot-tag">Langkah 5</span></div>
+              <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
+            </div>
+            <pre class="codebody" data-step="5"><span class="hl-line"><span class="kw">from</span> .models <span class="kw">import</span> Category, Post</span><span class="hl-line"></span><span class="hl-line"></span><span class="hl-line"><span class="kw">def</span> <span class="fn">post_list</span>(request):</span><span class="hl-line">    cari = request.GET.get(<span class="str">'cari'</span>, <span class="str">''</span>)</span><span class="hl-line">    kat = request.GET.get(<span class="str">'kategori'</span>, <span class="str">''</span>)</span><span class="hl-line"></span><span class="hl-line">    posts = Post.objects.filter(is_published=<span class="num">True</span>).order_by(<span class="str">'-created_at'</span>)</span><span class="hl-line">    <span class="kw">if</span> cari:</span><span class="hl-line">        posts = posts.filter(title__icontains=cari)</span><span class="hl-line">    <span class="kw">if</span> kat:</span><span class="hl-line">        posts = posts.filter(category__slug=kat)</span><span class="hl-line"></span><span class="hl-line">    context = {</span><span class="hl-line">        <span class="str">'posts'</span>: posts,</span><span class="hl-line">        <span class="str">'categories'</span>: Category.objects.all(),</span><span class="hl-line">        <span class="str">'total'</span>: Post.objects.filter(is_published=<span class="num">True</span>).count(),</span><span class="hl-line">        <span class="str">'cari'</span>: cari,</span><span class="hl-line">        <span class="str">'kat'</span>: kat,</span><span class="hl-line">    }</span><span class="hl-line">    <span class="kw">return</span> <span class="fn">render</span>(request, <span class="str">'blog/post_list.html'</span>, context)</span><span class="hl-line"></span><span class="hl-line"></span><span class="hl-line"><span class="kw">def</span> <span class="fn">post_detail</span>(request, id):</span><span class="hl-line">    post = <span class="fn">get_object_or_404</span>(Post, id=id, is_published=<span class="num">True</span>)</span><span class="hl-line">    <span class="kw">return</span> <span class="fn">render</span>(request, <span class="str">'blog/post_detail.html'</span>, {<span class="str">'post'</span>: post})</span><span class="hl-line"></span><span class="hl-line"></span><span class="hl-line"><span class="kw">def</span> <span class="fn">about</span>(request):</span><span class="hl-line">    <span class="kw">return</span> <span class="fn">render</span>(request, <span class="str">'blog/about.html'</span>)</span></pre>
+            <div class="codefoot"><i data-lucide="search"></i><span>Double underscore <code>__</code> di Django ORM: <code>title__icontains</code> (cari teks) &amp; <code>category__slug</code> (join tabel)!</span></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="shotcard">
+            <div class="imgwrap"><img src="./img/vscode-p10-step-05.webp" alt="Views Django ORM di blog/views.py" loading="lazy"></div>
+            <div class="shotcap">
+              <span class="shottitle"><i data-lucide="monitor" style="width:13px;height:13px;color:var(--accent)"></i>blog/views.py</span>
+              <span class="shotbadge"><i data-lucide="zoom-in" style="width:11px;height:11px"></i>tekan gambar untuk memperbesar</span>
+            </div>
+          </div>
+          <div class="syntax-box">
+            <div class="syntax-title"><i data-lucide="info" style="width:13px;height:13px"></i>FUNGSI TIAP SYNTAX ORM:</div>
+            <ul class="syntax-list">
+              <li><code>order_by('-created_at')</code> -&gt; Tanda minus <code>-</code> artinya terbaru paling atas (DESC).</li>
+              <li><code>.count()</code> -&gt; Menghitung jumlah artikel tayang untuk badge <code>Total</code>.</li>
+              <li><code>get_object_or_404(Post, id=id)</code> -&gt; Ambil 1 artikel atau kirim halaman 404.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: LANGKAH 06 URL ROUTING ==================== -->
+  <section class="slide" id="s10" data-sec="Babak 2 · Langkah 06">
+    <div class="content">
+      <div class="step-nav-bar">
+        <span class="step-pill">LANGKAH 6</span>
+        <span class="step-crumb"><i data-lucide="file" style="width:12px;height:12px"></i><code>blog/urls.py</code> &amp; <code>myproject/urls.py</code></span>
+        <span class="step-sep">&gt;</span>
+        <span class="step-action">Hubungkan URL app <code>blog</code> ke proyek utama</span>
+      </div>
+      <h2>Sambungkan URL Routing 2 Lapis (<code>include()</code>)</h2>
+      <p class="sub">Salin Langkah 6A ke <code>blog/urls.py</code>, lalu tambahkan 1 baris Langkah 6B di <code>myproject/urls.py</code>. Setelah <code>Ctrl + S</code>, refresh <code>http://127.0.0.1:8000/</code>!</p>
+
+      <div class="cols c2">
+        <div>
+          <div class="codebox">
+            <div class="codehead">
+              <div class="codehead-left"><div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div><span class="codehead-file">blog/urls.py</span><span class="slot-tag">Langkah 6A</span></div>
+              <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
+            </div>
+            <pre class="codebody" data-step="6a"><span class="hl-line">urlpatterns = [</span><span class="hl-line">    <span class="fn">path</span>(<span class="str">''</span>, views.post_list, name=<span class="str">'home'</span>),</span><span class="hl-line">    <span class="fn">path</span>(<span class="str">'post/&lt;int:id&gt;/'</span>, views.post_detail, name=<span class="str">'post_detail'</span>),</span><span class="hl-line">    <span class="fn">path</span>(<span class="str">'about/'</span>, views.about, name=<span class="str">'about'</span>),</span><span class="hl-line">]</span></pre>
+          </div>
+
+          <div class="codebox" style="margin-top:8px">
+            <div class="codehead">
+              <div class="codehead-left"><div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div><span class="codehead-file">myproject/urls.py</span><span class="slot-tag">Langkah 6B</span></div>
+              <button class="codehead-copy" type="button" onclick="copyCode(this)"><i data-lucide="copy" style="width:11px;height:11px"></i>Salin</button>
+            </div>
+            <pre class="codebody" data-step="6b"><span class="hl-line">    <span class="fn">path</span>(<span class="str">''</span>, <span class="fn">include</span>(<span class="str">'blog.urls'</span>)),</span></pre>
+            <div class="codefoot"><i data-lucide="circle-check"></i><span>Selesai! Buka <code>/</code>, klik judul artikel (<code>/post/1/</code>), coba Cari/Filter, dan klik <code>/about/</code>!</span></div>
+          </div>
+        </div>
+
+        <div class="shotcard">
+          <div class="imgwrap"><img src="./img/vscode-p10-step-06.webp" alt="Penempatan Langkah 6 URL Routing" loading="lazy"></div>
+          <div class="shotcap">
+            <span class="shottitle"><i data-lucide="monitor" style="width:13px;height:13px;color:var(--accent)"></i>blog/urls.py &amp; myproject/urls.py</span>
+            <span class="shotbadge"><i data-lucide="zoom-in" style="width:11px;height:11px"></i>tekan gambar untuk memperbesar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 11: ORM SHELL CHEAT SHEET ==================== -->
+  <section class="slide" id="s11" data-sec="Babak 3 · ORM Shell">
+    <div class="content">
+      <div class="kick"><i data-lucide="terminal" style="width:14px;height:14px"></i>Babak 3 · Cheat Sheet Modul P11 (Django Shell)</div>
+      <h2>Bermain Django ORM Langsung di <code>manage.py shell</code></h2>
+      <p class="sub">Selain lewat <code>views.py</code>, kamu bisa menguji query database interaktif via <code>python manage.py shell</code>. Klik tab untuk melihat perintah aman yang siap dicoba.</p>
+
+      <div class="tabbar" id="orm-tabs">
+        <button class="tabbtn on" type="button" onclick="showOrm(0, this)">1. Create &amp; Read</button>
+        <button class="tabbtn" type="button" onclick="showOrm(1, this)">2. Filter, Order &amp; Count</button>
+        <button class="tabbtn" type="button" onclick="showOrm(2, this)">3. Update &amp; Delete</button>
+      </div>
+
+      <div class="codebox">
+        <div class="codehead">
+          <div class="codehead-left"><div class="mac-dots"><span class="mac-dot dot-red"></span><span class="mac-dot dot-yellow"></span><span class="mac-dot dot-green"></span></div><span class="codehead-file">python manage.py shell</span></div>
+        </div>
+        <pre class="codebody" id="orm-code" style="max-height:220px"></pre>
+      </div>
+
+      <div class="check-result-box" style="margin-top:8px">
+        <i data-lucide="info"></i>
+        <span id="orm-note">Selalu pakai User.objects.first() agar tidak error User.DoesNotExist jika username superusermu bukan 'admin'!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 12: TEMPLATE DJANGO (DTL) ==================== -->
+  <section class="slide" id="s12" data-sec="Babak 3 · Template DTL">
+    <div class="content">
+      <div class="kick"><i data-lucide="code" style="width:14px;height:14px"></i>Babak 3 · Bedah Template Starter Kit</div>
+      <h2>Perbedaan Kecil: Jinja2 (Flask) vs Django Template (DTL)</h2>
+      <p class="sub">Seluruh template di folder <code>templates/</code> sudah siap pakai — cukup kenali 4 sintaks khas Django Template supaya kamu mudah memodifikasinya untuk tugas nanti.</p>
+
+      <div class="cols c2">
+        <div class="card">
+          <h3><i data-lucide="layers" style="width:15px;height:15px;color:var(--accent);vertical-align:-2px"></i> 4 Sintaks Wajib Hafal di HTML Django</h3>
+          <div class="tbl-wrap" style="margin-top:6px"><table class="tbl" style="font-size:11.5px">
+            <thead><tr><th>Kebutuhan</th><th>Sintaks Django Template</th></tr></thead>
+            <tbody>
+              <tr><td>Muat CSS / gambar</td><td><code>{% load static %}</code> + <code>{% static 'css/style.css' %}</code></td></tr>
+              <tr><td>Pewarisan Layout</td><td><code>{% extends 'base.html' %}</code> &amp; <code>{% block content %}</code></td></tr>
+              <tr><td>Loop jika data kosong</td><td>Pakai <code>{% empty %}</code> (bukan <code>else</code> seperti Jinja2!)</td></tr>
+              <tr><td>Potong teks &amp; tanggal</td><td><code>{{ post.content|truncatewords:24 }}</code> &amp; <code>{{ post.created_at|date:'d M Y' }}</code></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <div class="card">
+          <h3><i data-lucide="file" style="width:15px;height:15px;color:var(--teal);vertical-align:-2px"></i> Akses Relasi Langsung di Template</h3>
+          <p style="margin-bottom:8px">Karena <code>Post</code> punya <code>ForeignKey</code> ke <code>Category</code> dan <code>User</code>, di HTML kamu tinggal pakai tanda titik (<code>.</code>):</p>
+          <div class="codebox" style="margin:0">
+            <pre class="codebody" style="max-height:150px"><span class="code-ln"><span class="cm">&lt;!-- Otomatis ambil nama kategori &amp; username penulis --&gt;</span></span><span class="code-ln">&lt;span&gt;{{ post.category.name }}&lt;/span&gt;</span><span class="code-ln">&lt;span&gt;Penulis: {{ post.author.username }}&lt;/span&gt;</span><span class="code-ln">&lt;a href=<span class="str">"/post/{{ post.id }}/"</span>&gt;{{ post.title }}&lt;/a&gt;</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 13: FRESHMEN SHIELD ==================== -->
+  <section class="slide" id="s13" data-sec="Babak 3 · Debugging">
+    <div class="content">
+      <div class="kick"><i data-lucide="shield-alert" style="width:14px;height:14px"></i>Babak 3 · Freshmen Shield (Anti-Panik di Lab)</div>
+      <h2>5 Error Klasik Django &amp; Solusi Kilatnya</h2>
+      <p class="sub">Cocokkan pesan error merah di terminal atau browser dengan 5 kartu perbaikan di bawah ini.</p>
+
+      <div class="shield-grid">
+        <div class="shield-card">
+          <div class="shield-top"><span class="shield-err">OperationalError: no such table: auth_user</span><span class="shield-badge">Langkah 00</span></div>
+          <p class="shield-why">Menjalankan <code>createsuperuser</code> sebelum tabel sistem dibuat.</p>
+          <code class="shield-fix">Jalankan python manage.py migrate dulu, baru createsuperuser</code>
+        </div>
+
+        <div class="shield-card">
+          <div class="shield-top"><span class="shield-err">admin.E027: 'prepopulated_fields' refers to 'slug'</span><span class="shield-badge">Langkah 2/4</span></div>
+          <p class="shield-why">Di <code>admin.py</code> ada <code>slug</code> tapi kolom <code>slug = models.SlugField(...)</code> lupa ditulis di Model.</p>
+          <code class="shield-fix">Tambahkan field slug di models.py lalu makemigrations &amp; migrate</code>
+        </div>
+
+        <div class="shield-card">
+          <div class="shield-top"><span class="shield-err">TemplateDoesNotExist: base.html / blog/post_list.html</span><span class="shield-badge">Template</span></div>
+          <p class="shield-why"><code>TEMPLATES[0]['DIRS']</code> belum mengarah ke <code>BASE_DIR / 'templates'</code> atau salah nama folder.</p>
+          <code class="shield-fix">Cek settings.py: 'DIRS': [BASE_DIR / 'templates']</code>
+        </div>
+
+        <div class="shield-card">
+          <div class="shield-top"><span class="shield-err">Artikel sudah dibuat tapi beranda tetap kosong</span><span class="shield-badge">Publish</span></div>
+          <p class="shield-why">View menyaring <code>is_published=True</code>, pastikan centang <em>Is published</em> aktif di Admin.</p>
+          <code class="shield-fix">Buka /admin/blog/post/, centang Is published, lalu klik Save</code>
+        </div>
+
+        <div class="shield-card" style="grid-column:span 2">
+          <div class="shield-top"><span class="shield-err">ModuleNotFoundError: No module named 'django' / Port 8000 already in use</span><span class="shield-badge">Terminal &amp; Port</span></div>
+          <p class="shield-why">Virtual environment <code>(.venv)</code> belum aktif, atau ada server lain memakai port 8000.</p>
+          <code class="shield-fix">Aktifkan .venv lalu coba: python manage.py runserver 8001</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 14: RUBRIK & TUGAS ==================== -->
+  <section class="slide" id="s14" data-sec="Babak 4 · Tugas Lab">
+    <div class="content">
+      <div class="kick"><i data-lucide="list-checks" style="width:14px;height:14px"></i>Babak 4 · Tugas Slot 1 (Gabungan Modul P10 &amp; P11)</div>
+      <h2>Tugas: Katalog Produk &amp; Pesanan (<code>Product</code> + <code>Order</code>)</h2>
+      <p class="sub">Bangun aplikasi Django bertema <strong>Katalog Produk</strong> dengan 2 model berelasi (<code>Product</code> &amp; <code>Order</code>), custom Django Admin, dan minimal 3 views ORM.</p>
+
+      <div class="cols c2">
+        <div class="card">
+          <h3 style="display:flex;align-items:center;gap:6px"><i data-lucide="database" style="width:15px;height:15px;color:var(--accent)"></i>Rubrik 100 Poin (Klik Baris Untuk Detail)</h3>
+          <div class="tbl-wrap" style="margin-top:6px"><table class="tbl" id="rubrik-tbl">
+            <thead><tr><th>Kriteria</th><th>Bobot</th><th>Target Skor Penuh</th></tr></thead>
+            <tbody>
+              <tr class="sel-row on" onclick="pickRubrik(0, this)"><td>Instalasi &amp; MVT</td><td><strong>20%</strong></td><td>Proyek jalan bersih, struktur rapi</td></tr>
+              <tr class="sel-row" onclick="pickRubrik(1, this)"><td>Models &amp; Relasi</td><td><strong>25%</strong></td><td>2+ model (<code>Product</code> &amp; <code>Order</code>) berelasi FK</td></tr>
+              <tr class="sel-row" onclick="pickRubrik(2, this)"><td>Migrasi &amp; Admin</td><td><strong>25%</strong></td><td>Migrasi clean + Custom Admin display</td></tr>
+              <tr class="sel-row" onclick="pickRubrik(3, this)"><td>ORM &amp; Views</td><td><strong>30%</strong></td><td>3+ views + filter, order, count jalan</td></tr>
+            </tbody>
+          </table></div>
+          <div class="check-result-box" style="margin-top:8px">
+            <i data-lucide="info"></i>
+            <span id="rubrik-detail-text">Instalasi &amp; MVT (20%): Django terpasang di .venv, app terdaftar, server jalan 200 OK.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <h3 style="display:flex;align-items:center;gap:6px"><i data-lucide="clock" style="width:15px;height:15px;color:var(--teal)"></i>Checklist Tugas &amp; Timer Lab</h3>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span id="lab-timer" style="font:700 12px/1 var(--mono);color:var(--accent-dark);background:#E0E7FF;padding:4px 8px;border-radius:6px">30:00</span>
+              <button class="sim-btn sec" id="lab-timer-btn" type="button" onclick="toggleLabTimer()" style="padding:4px 9px;font-size:11px">Mulai</button>
+              <span id="chk-score" style="font:700 11px/1 var(--mono);color:var(--dim)">0 / 4 Selesai</span>
+            </div>
+          </div>
+
+          <div class="chklist" id="task-chklist">
+            <label class="chkitem"><input type="checkbox" onchange="updateTaskChk()"><span>Model <code>Product</code> (name, price, stock, description, created_at)</span></label>
+            <label class="chkitem"><input type="checkbox" onchange="updateTaskChk()"><span>Model <code>Order</code> (product FK, quantity, customer, order_date)</span></label>
+            <label class="chkitem"><input type="checkbox" onchange="updateTaskChk()"><span>Custom Admin (<code>list_display</code>, <code>search_fields</code>, <code>site_header</code>)</span></label>
+            <label class="chkitem"><input type="checkbox" onchange="updateTaskChk()"><span>3+ views (daftar produk + cari/urut, detail, about) + ZIP tanpa <code>.venv</code></span></label>
+          </div>
+
+          <div class="check-result-box warn-box" style="margin-top:8px">
+            <i data-lucide="alert-triangle"></i>
+            <span><strong>Pengumpulan LMS (Slot 1):</strong> Hapus folder <code>.venv</code> sebelum di-ZIP! Boleh sertakan <code>db.sqlite3</code> agar data contoh terlihat.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 15: PETA KONVERSI TUGAS ==================== -->
+  <section class="slide" id="s15" data-sec="Babak 4 · Peta Tugas">
+    <div class="content">
+      <div class="kick"><i data-lucide="link" style="width:14px;height:14px"></i>Babak 4 · Cara Cepat Mengerjakan Tugas</div>
+      <h2>Peta Konversi: Blog Kampus &rarr; Tugas Katalog Produk</h2>
+      <p class="sub">Kamu tidak harus mulai dari lembar kosong — salin struktur proyek Blog Kampus tadi lalu ubah model dan tampilannya mengikuti pemetaan di bawah ini.</p>
+
+      <div class="tbl-wrap"><table class="tbl" style="font-size:12.5px">
+        <thead><tr><th>Komponen</th><th>Proyek Kelas (Blog Kampus)</th><th>Tugas Mandiri (Katalog Produk)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Model Induk</strong></td><td><code>Category</code> (name, slug)</td><td><code>Product</code> (name, slug, price, stock, description, created_at)</td></tr>
+          <tr><td><strong>Model Anak (FK)</strong></td><td><code>Post</code> (<code>category = ForeignKey(Category)</code>)</td><td><code>Order</code> (<code>product = ForeignKey(Product)</code>, quantity, customer, order_date)</td></tr>
+          <tr><td><strong>Custom Admin</strong></td><td><code>CategoryAdmin</code> &amp; <code>PostAdmin</code></td><td><code>ProductAdmin</code> (<code>list_display=('name','price','stock')</code>) &amp; <code>OrderAdmin</code></td></tr>
+          <tr><td><strong>Views &amp; ORM</strong></td><td><code>post_list</code> (cari, filter, count), <code>post_detail</code>, <code>about</code></td><td><code>product_list</code> (cari nama, urut harga, count), <code>product_detail</code>, <code>about</code></td></tr>
+          <tr><td><strong>Migrasi</strong></td><td><code>makemigrations</code> &rarr; <code>migrate</code></td><td>Sama persis! (Jika ganti tabel dari nol, boleh hapus <code>db.sqlite3</code> lama dulu)</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="check-result-box" style="margin-top:12px">
+        <i data-lucide="sparkles"></i>
+        <span><strong>Tips Tambahan Nilai:</strong> Tambahkan method <code>total_price(self)</code> di model <code>Order</code> (<code>return self.product.price * self.quantity</code>) lalu tampilkan di <code>OrderAdmin.list_display</code>!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 16: KUIS & PENUTUP ==================== -->
+  <section class="slide" id="s16" data-sec="Babak 4 · Kuis & Penutup">
+    <div class="content">
+      <div class="kick"><i data-lucide="help-circle" style="width:14px;height:14px"></i>Babak 4 · Cek Pemahaman &amp; Penutup</div>
+      <h2>Kuis Cepat 4 Soal &amp; Preview Pertemuan 11</h2>
+      <p class="sub">Uji pemahamanmu soal MVT, migrasi, Django Admin, dan ORM sebelum kita lanjut ke autentikasi di pertemuan berikutnya.</p>
+
+      <div class="cols c2" style="align-items:start">
+        <div class="quizbox">
+          <div class="qmeta">
+            <span class="qno" id="q-no">Soal 1 / 4</span>
+            <div class="qdots" id="q-dots"></div>
+          </div>
+          <div class="qq" id="q-text"></div>
+          <div class="qopts" id="q-options"></div>
+          <div id="q-footer" style="margin-top:10px;display:flex;justify-content:flex-end"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="card">
+            <h3 style="display:flex;align-items:center;gap:6px"><i data-lucide="circle-check" style="width:16px;height:16px;color:var(--accent)"></i>Yang Kamu Kuasai Hari Ini</h3>
+            <ul style="margin-left:18px;font-size:12.2px;color:var(--dim);display:flex;flex-direction:column;gap:4px">
+              <li>Arsitektur MVT Django &amp; routing 2 lapis memakai <code>include()</code>.</li>
+              <li>Model berelasi <code>ForeignKey</code> + migrasi <code>makemigrations</code> &amp; <code>migrate</code>.</li>
+              <li>Custom Django Admin (<code>list_display</code>, <code>list_filter</code>, <code>search_fields</code>, <code>prepopulated_fields</code>).</li>
+              <li>Query Django ORM (<code>filter</code>, <code>icontains</code>, <code>order_by</code>, <code>count</code>, <code>get_object_or_404</code>).</li>
+            </ul>
+          </div>
+
+          <div class="card" style="background:#0B0F26;color:#EEF2FF;border-color:rgba(129,140,248,0.4)">
+            <div style="font:700 10.5px/1 var(--mono);color:#A5B4FC;margin-bottom:4px">PERTEMUAN BERIKUTNYA (P11 · MODUL P12)</div>
+            <h3 style="color:#FFF;margin-bottom:4px">Django Auth: Register, Login &amp; <code>@login_required</code></h3>
+            <p style="color:#CBD5E1;font-size:12px">Kita lanjutkan proyek <strong>Blog Kampus</strong> ini untuk menambahkan halaman Daftar, Login, Logout, Profil, dan proteksi Dashboard khusus user yang login!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="dock" aria-label="Navigasi Slide">
+  <button class="dock-btn" id="prevBtn" type="button" title="Slide Sebelumnya" aria-label="Slide Sebelumnya"><i data-lucide="chevron-left"></i></button>
+  <div class="count"><span id="curNum">01</span> / <span id="totNum">16</span><span class="seclabel" id="secLabel">Pembuka</span></div>
+  <button class="dock-btn" id="nextBtn" type="button" title="Slide Berikutnya" aria-label="Slide Berikutnya"><i data-lucide="chevron-right"></i></button>
+  <button class="dock-btn" id="fsBtn" type="button" title="Layar Penuh (F)" aria-label="Toggle Layar Penuh"><i data-lucide="maximize-2"></i></button>
+</nav>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Perbesar Gambar Kode">
+  <div class="lbbody">
+    <div class="lbcap">
+      <i data-lucide="monitor" style="width:16px;height:16px;color:#818CF8"></i>
+      <strong id="lbtitle" style="font-size:13px;font-family:var(--sans)">Tampilan VS Code</strong>
+      <button class="lbclose" id="lbclose" type="button" aria-label="Tutup Perbesaran"><i data-lucide="x" style="width:17px;height:17px"></i></button>
+    </div>
+    <div class="lbimgwrap"><img id="lbimg" src="" alt="Zoom Tampilan VS Code"></div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+/* TERMINAL WIDGETS */
+const OSSTATE = { 'term-setup': 'win', 'term-migrate': 'win' };
+const T = {
+  'term-setup': {
+    win: [
+      { c:'cmd', t:'git clone https://github.com/Faiz-abdurrachman/pertemuan_10_pemweb.git praktikum-p10' },
+      { c:'out', t:"Cloning into 'praktikum-p10'... done.", k:'ok' },
+      { c:'cmd', t:'cd praktikum-p10' },
+      { c:'cmd', t:'python -m venv .venv' },
+      { c:'cmd', t:'.venv\\Scripts\\activate' },
+      { c:'out', t:'(.venv) PS>  # lingkungan virtual aktif', k:'hi' },
+      { c:'cmd', t:'pip install -r requirements.txt' },
+      { c:'out', t:'Successfully installed Django', k:'ok' },
+      { c:'cmd', t:'python manage.py migrate' },
+      { c:'out', t:'Applying auth, admin, sessions... OK', k:'ok' },
+      { c:'cmd', t:'python manage.py createsuperuser' },
+      { c:'out', t:'Superuser created successfully.', k:'ok' },
+      { c:'cmd', t:'code .' },
+      { c:'cmd', t:'python manage.py runserver' },
+      { c:'out', t:'Starting development server at http://127.0.0.1:8000/', k:'hi' }
+    ],
+    nix: [
+      { c:'cmd', t:'git clone https://github.com/Faiz-abdurrachman/pertemuan_10_pemweb.git praktikum-p10' },
+      { c:'out', t:"Cloning into 'praktikum-p10'... done.", k:'ok' },
+      { c:'cmd', t:'cd praktikum-p10' },
+      { c:'cmd', t:'python3 -m venv .venv' },
+      { c:'cmd', t:'source .venv/bin/activate' },
+      { c:'out', t:'(.venv) $  # lingkungan virtual aktif', k:'hi' },
+      { c:'cmd', t:'pip install -r requirements.txt' },
+      { c:'out', t:'Successfully installed Django', k:'ok' },
+      { c:'cmd', t:'python3 manage.py migrate' },
+      { c:'out', t:'Applying auth, admin, sessions... OK', k:'ok' },
+      { c:'cmd', t:'python3 manage.py createsuperuser' },
+      { c:'out', t:'Superuser created successfully.', k:'ok' },
+      { c:'cmd', t:'code .' },
+      { c:'cmd', t:'python3 manage.py runserver' },
+      { c:'out', t:'Starting development server at http://127.0.0.1:8000/', k:'hi' }
+    ]
+  },
+  'term-migrate': {
+    win: [
+      { c:'cmd', t:'python manage.py makemigrations' },
+      { c:'out', t:'Migrations for \'blog\': blog/migrations/0001_initial.py (+ Category, + Post)', k:'hi' },
+      { c:'cmd', t:'python manage.py migrate' },
+      { c:'out', t:'Applying blog.0001_initial... OK', k:'ok' }
+    ],
+    nix: [
+      { c:'cmd', t:'python3 manage.py makemigrations' },
+      { c:'out', t:'Migrations for \'blog\': blog/migrations/0001_initial.py (+ Category, + Post)', k:'hi' },
+      { c:'cmd', t:'python3 manage.py migrate' },
+      { c:'out', t:'Applying blog.0001_initial... OK', k:'ok' }
+    ]
+  }
+};
+
+const termTimers = {};
+function escapeHtml(s){ const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function renderTermLines(id, animate){
+  const body = document.getElementById(id + '-body');
+  if(!body) return;
+  clearInterval(termTimers[id]);
+  const lines = (T[id] && T[id][OSSTATE[id] || 'win']) || [];
+  if(!animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    body.innerHTML = lines.map(l => `<span class="ln ${l.c} ${l.k || ''}">${escapeHtml(l.t)}</span>`).join('');
+    return;
+  }
+  body.innerHTML = '';
+  let idx = 0;
+  function nextLine(){
+    if(idx >= lines.length) return;
+    const item = lines[idx++];
+    const span = document.createElement('span');
+    span.className = `ln ${item.c} ${item.k || ''}`;
+    body.appendChild(span);
+    if(item.c === 'cmd'){
+      let c = 0;
+      termTimers[id] = setInterval(() => {
+        span.textContent = item.t.slice(0, ++c);
+        body.scrollTop = body.scrollHeight;
+        if(c >= item.t.length){ clearInterval(termTimers[id]); setTimeout(nextLine, 100); }
+      }, 15);
+    } else {
+      span.textContent = item.t; body.scrollTop = body.scrollHeight; setTimeout(nextLine, 80);
+    }
+  }
+  nextLine();
+}
+function runTerm(id, animate){ renderTermLines(id, animate); }
+function setTermOS(id, os, btn){
+  OSSTATE[id] = os;
+  btn.closest('.term-os').querySelectorAll('.os-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  renderTermLines(id, false);
+}
+function toggleTermOut(id){
+  const term = document.getElementById(id), btn = document.getElementById(id + '-outbtn');
+  term.classList.toggle('hideout');
+  const hidden = term.classList.contains('hideout');
+  btn.innerHTML = hidden ? '<i data-lucide="eye"></i>tampilkan output' : '<i data-lucide="eye-off"></i>sembunyikan output';
+  lucide.createIcons();
+}
+function copyTermCmds(id, btn){
+  const lines = (T[id] && T[id][OSSTATE[id] || 'win']) || [];
+  const text = lines.filter(l => l.c === 'cmd').map(l => l.t).join('\n');
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<i data-lucide="check"></i>tersalin!';
+    lucide.createIcons();
+    setTimeout(() => { btn.innerHTML = orig; lucide.createIcons(); }, 1800);
+  });
+}
+
+/* WIDGET 1: KAMUS FLASK -> DJANGO (SLIDE 2) */
+const DICT = [
+  {
+    f: "# Semua kode kumpul di 1 file:\napp.py\ntemplates/\nstatic/\n\n# Jalan di port 5000:\npython app.py",
+    d: "# Rapi terpisah per fungsi:\nmyproject/settings.py\nmyproject/urls.py\nblog/models.py, views.py, admin.py, urls.py\n\n# Jalan di port 8000:\npython manage.py runserver",
+    n: "Di Flask semua kumpul di app.py; di Django setiap tugas punya file khusus supaya proyek skala besar tetap terstruktur."
+  },
+  {
+    f: "class Menu(db.Model):\n    nama = db.Column(db.String(100))\n\nwith app.app_context():\n    db.create_all()",
+    d: "class Post(models.Model):\n    title = models.CharField(max_length=200)\n\n# Di terminal (aman ubah kolom!):\npython manage.py makemigrations\npython manage.py migrate",
+    n: "Django punya sistem Migrasi bawaan (makemigrations -> migrate) sehingga perubahan kolom tercatat rapi tanpa hapus file .db."
+  },
+  {
+    f: "Menu.query.all()\nMenu.query.filter(Menu.nama.contains(cari))\nMenu.query.order_by(Menu.id.desc())\nMenu.query.count()\ndb.get_or_404(Menu, id)",
+    d: "Post.objects.all()\nPost.objects.filter(title__icontains=cari)\nPost.objects.order_by('-created_at')\nPost.objects.count()\nget_object_or_404(Post, id=id)",
+    n: "Pola query-nya identik! Cukup ganti .query menjadi .objects dan gunakan double-underscore (__icontains)."
+  },
+  {
+    f: "# Di Flask P09:\n# Harus bikin HTML + Route manual\n# untuk /tambah, /edit, /hapus",
+    d: "# Di Django P10:\nadmin.site.register(Post, PostAdmin)\n\n# Buka http://127.0.0.1:8000/admin/\n# Langsung dapat CRUD, Search & Filter GRATIS!",
+    n: "Django Admin memberi panel manajemen data kelas produksi secara instan begitu model didaftarkan."
+  }
+];
+function showDict(i, btn){
+  if(btn){ $$('#dict-tabs .tabbtn').forEach(b => b.classList.remove('on')); btn.classList.add('on'); }
+  $('#dict-flask').textContent = DICT[i].f;
+  $('#dict-django').textContent = DICT[i].d;
+  $('#dict-note').textContent = DICT[i].n;
+}
+showDict(0, null);
+
+/* WIDGET 2: MVT CARDS (SLIDE 3) */
+const MVT_NOTES = [
+  "Model (blog/models.py): Representasi tabel SQLite. Satu class = satu tabel, dengan kolom Primary Key id yang dibuat otomatis oleh Django.",
+  "View (blog/views.py): Fungsi Python penerima HTTP request yang menjalankan query ORM lalu merender halaman HTML lewat render(request, '...', context).",
+  "Template (templates/): File HTML pewaris base.html yang menampilkan data context ke browser pengguna."
+];
+function showMvt(i, card){
+  $$('#s3 .mvt-card').forEach(c => c.classList.remove('on'));
+  if(card) card.classList.add('on');
+  $('#mvt-detail').textContent = MVT_NOTES[i];
+}
+
+/* WIDGET 3: ORM SHELL CHEAT SHEET (SLIDE 11) */
+const ORM_SHELL = [
+  {
+    c: "from blog.models import Category, Post\nfrom django.contrib.auth.models import User\n\nuser = User.objects.first()\nkat, _ = Category.objects.get_or_create(name='Teknologi', slug='teknologi')\n\n# CREATE\npost = Post.objects.create(\n    title='Belajar Django ORM',\n    slug='belajar-django-orm',\n    content='Konten percobaan lewat shell.',\n    category=kat,\n    author=user\n)\n\n# READ semua data\nPost.objects.all()",
+    n: "Selalu pakai User.objects.first() agar tidak error User.DoesNotExist jika username superusermu bukan 'admin'!"
+  },
+  {
+    c: "# Filter teks (tidak peduli huruf besar/kecil)\nPost.objects.filter(title__icontains='django')\n\n# Filter lewat relasi ForeignKey (join otomatis!)\nPost.objects.filter(category__slug='teknologi')\n\n# Urutkan terbaru (tanda minus = DESC)\nPost.objects.order_by('-created_at')\n\n# Hitung total baris\nPost.objects.count()",
+    n: "Tanda garis bawah ganda (__) dipakai untuk operator lookup (__icontains) sekaligus menembus relasi ForeignKey (category__slug)."
+  },
+  {
+    c: "# Ambil 1 objek pertama\npost = Post.objects.first()\n\n# UPDATE lalu simpan\npost.title = 'Belajar Django ORM (Revisi)'\npost.save()\n\n# DELETE\npost.delete()",
+    n: "Berbeda dari SQLAlchemy yang pakai db.session.commit(), di Django ORM cukup panggil post.save() atau post.delete() langsung pada objeknya!"
+  }
+];
+function showOrm(i, btn){
+  if(btn){ $$('#orm-tabs .tabbtn').forEach(b => b.classList.remove('on')); btn.classList.add('on'); }
+  $('#orm-code').textContent = ORM_SHELL[i].c;
+  $('#orm-note').textContent = ORM_SHELL[i].n;
+}
+showOrm(0, null);
+
+/* WIDGET 4: RUBRIK, CHECKLIST & QUIZ */
+const RUBRIK = [
+  "Instalasi & MVT (20%): Django terpasang di .venv, app terdaftar di INSTALLED_APPS, server jalan 200 OK.",
+  "Models & Relasi (25%): Minimal 2 model (Product & Order) terhubung ForeignKey lengkap dengan __str__.",
+  "Migrasi & Admin (25%): makemigrations + migrate bersih, plus Custom Admin (list_display, search_fields, site_header).",
+  "ORM & Views (30%): Minimal 3 views (daftar produk + cari/urut/count, detail produk, about) terhubung di urls.py."
+];
+function pickRubrik(i, row){
+  $$('#rubrik-tbl tr.sel-row').forEach(r => r.classList.remove('on'));
+  row.classList.add('on');
+  $('#rubrik-detail-text').textContent = RUBRIK[i];
+}
+
+function updateTaskChk(){
+  const boxes = $$('#task-chklist input[type="checkbox"]');
+  let done = 0;
+  boxes.forEach((b, i) => {
+    b.closest('.chkitem').classList.toggle('done', b.checked);
+    if(b.checked) done++;
+    localStorage.setItem('p10_chk_' + i, b.checked ? '1' : '0');
+  });
+  $('#chk-score').textContent = `${done} / ${boxes.length} Selesai`;
+}
+(function(){
+  $$('#task-chklist input[type="checkbox"]').forEach((b, i) => { if(localStorage.getItem('p10_chk_' + i) === '1') b.checked = true; });
+  updateTaskChk();
+})();
+
+let labSec = 1800, labTimerId = null;
+function toggleLabTimer(){
+  const btn = $('#lab-timer-btn');
+  if(labTimerId){ clearInterval(labTimerId); labTimerId = null; btn.textContent = 'Lanjut'; }
+  else {
+    btn.textContent = 'Jeda';
+    labTimerId = setInterval(() => {
+      if(labSec > 0) labSec--;
+      $('#lab-timer').textContent = `${String(Math.floor(labSec/60)).padStart(2,'0')}:${String(labSec%60).padStart(2,'0')}`;
+    }, 1000);
+  }
+}
+
+const QUIZ = [
+  {
+    q: "Perintah apa yang WAJIB dijalankan sebelum python manage.py createsuperuser agar tidak terkena error 'no such table: auth_user'?",
+    o: ["python manage.py migrate", "python manage.py startapp", "pip freeze", "python app.py"],
+    a: 0
+  },
+  {
+    q: "Apa fungsi dua langkah 'makemigrations' lalu 'migrate' setelah mengubah blog/models.py?",
+    o: [
+      "Menghapus seluruh file CSS di folder static",
+      "Membuat blueprint perubahan tabel (0001_initial.py) lalu menerapkannya ke db.sqlite3",
+      "Menjalankan server di port 5000",
+      "Mengganti bahasa template menjadi JavaScript"
+    ],
+    a: 1
+  },
+  {
+    q: "Pada PostAdmin, mengapa kita wajib memiliki kolom slug di model Post jika menulis prepopulated_fields = {'slug': ('title',)}?",
+    o: [
+      "Agar tombol Logout muncul di navbar",
+      "Karena Django Admin System Check akan error (admin.E027) jika kolom target slug tidak ada di Model",
+      "Supaya SQLite otomatis berubah jadi MySQL",
+      "Agar virtual environment aktif sendiri"
+    ],
+    a: 1
+  },
+  {
+    q: "Manakah query Django ORM yang benar untuk mencari artikel yang judulnya mengandung kata 'kampus' (case-insensitive) diurutkan dari yang terbaru?",
+    o: [
+      "Post.query.contains('kampus')",
+      "Post.objects.filter(title__icontains='kampus').order_by('-created_at')",
+      "Post.objects.count('kampus')",
+      "admin.site.register(Post)"
+    ],
+    a: 1
+  }
+];
+const LETTERS = ['A','B','C','D'];
+let qIdx = 0, qScore = 0, qMarks = [];
+function renderQuiz(reset){
+  if(reset){ qIdx = 0; qScore = 0; qMarks = []; }
+  if(qIdx >= QUIZ.length){
+    $('#q-no').textContent = 'Hasil Evaluasi Kuis P10';
+    $('#q-dots').innerHTML = QUIZ.map((_, i) => `<span style="background:${qMarks[i] ? '#16A34A' : '#DC2626'}"></span>`).join('');
+    $('#q-text').innerHTML = `<span style="font-size:20px;font-family:var(--disp);color:#4F46E5">Skor Kamu: ${qScore} / ${QUIZ.length}</span>`;
+    $('#q-options').innerHTML = `<p style="grid-column:span 2;font:400 12.5px/1.5 var(--sans);color:var(--dim)">${qScore >= 3 ? 'Mantap! Fondasi Django MVT, Migrasi, Custom Admin, dan ORM sudah kamu kuasai.' : 'Coba tinjau ulang Slide 7 (Migrasi), Slide 8 (Admin), dan Slide 9 (ORM).'}</p>`;
+    $('#q-footer').innerHTML = '<button class="sim-btn" type="button" onclick="renderQuiz(true)">Ulangi Kuis</button>';
+    return;
+  }
+  const curQ = QUIZ[qIdx];
+  $('#q-no').textContent = `Soal ${qIdx + 1} / ${QUIZ.length}`;
+  $('#q-dots').innerHTML = QUIZ.map((_, i) => `<span style="background:${i < qMarks.length ? (qMarks[i] ? '#16A34A' : '#DC2626') : i === qIdx ? 'var(--accent)' : '#CBD5E1'}"></span>`).join('');
+  $('#q-text').textContent = curQ.q;
+  $('#q-options').innerHTML = curQ.o.map((opt, i) => `<button class="qopt" type="button" data-i="${i}"><span class="qopt-letter">${LETTERS[i]}</span><span>${opt}</span></button>`).join('');
+  $('#q-footer').innerHTML = '';
+  $$('#q-options .qopt').forEach(btn => {
+    btn.onclick = () => {
+      const isRight = Number(btn.dataset.i) === curQ.a;
+      if(isRight) qScore++;
+      qMarks.push(isRight);
+      $$('#q-options .qopt').forEach((b, j) => { b.disabled = true; if(j === curQ.a) b.classList.add('right'); });
+      if(!isRight) btn.classList.add('wrong');
+      $('#q-footer').innerHTML = `<button class="sim-btn" type="button" id="nextQBtn">${qIdx === QUIZ.length - 1 ? 'Lihat Skor Akhir' : 'Lanjut &rarr;'}</button>`;
+      $('#nextQBtn').onclick = () => { qIdx++; renderQuiz(); };
+    };
+  });
+}
+
+/* DECK ENGINE, COPY & LIGHTBOX */
+const slides = Array.from($$('.slide'));
+const totalSlides = slides.length;
+let curSlide = 0, fitTimer = null, t4Done = false, t7Done = false;
+const HOOKS = {
+  s4(){ if(!t4Done){ t4Done = true; runTerm('term-setup', true); } },
+  s7(){ if(!t7Done){ t7Done = true; runTerm('term-migrate', true); } }
+};
+
+function fitActive(){
+  const s = document.querySelector('.slide.on');
+  if(!s) return;
+  const c = s.querySelector('.content');
+  if(!c) return;
+  c.style.zoom = '';
+  if(window.innerWidth <= 900) return;
+  const cs = getComputedStyle(s);
+  const availH = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const availW = s.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const r = c.getBoundingClientRect();
+  if(!r.height || !r.width) return;
+  const z = Math.min(1, (availH - 4) / r.height, (availW - 4) / r.width);
+  if(!isFinite(z) || z >= 0.999) return;
+  c.style.zoom = Math.max(0.52, Math.round(z * 1000) / 1000);
+}
+window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitActive, 60); });
+window.addEventListener('orientationchange', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitActive, 200); });
+
+function show(idx){
+  idx = Math.max(0, Math.min(totalSlides - 1, idx));
+  slides[curSlide].classList.remove('on');
+  curSlide = idx;
+  const curEl = slides[curSlide];
+  curEl.classList.add('on');
+  $('#progressBar').style.width = (((curSlide + 1) / totalSlides) * 100) + '%';
+  $('#curNum').textContent = String(curSlide + 1).padStart(2, '0');
+  $('#totNum').textContent = String(totalSlides).padStart(2, '0');
+  $('#secLabel').textContent = curEl.dataset.sec || 'Praktikum';
+  window.location.hash = curEl.id;
+  if(!curEl.dataset.seen){ curEl.dataset.seen = '1'; if(HOOKS[curEl.id]) HOOKS[curEl.id](); }
+  fitActive();
+}
+$('#prevBtn').onclick = () => show(curSlide - 1);
+$('#nextBtn').onclick = () => show(curSlide + 1);
+document.addEventListener('keydown', e => {
+  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
+  if(e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(curSlide + 1); }
+  else if(e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(curSlide - 1); }
+  else if(e.key === 'Home') { e.preventDefault(); show(0); }
+  else if(e.key === 'End') { e.preventDefault(); show(totalSlides - 1); }
+  else if(e.key === 'f' || e.key === 'F') { toggleFullscreen(); }
+});
+
+function isFullscreenActive(){ return !!(document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains('fsmode')); }
+function updateFsUI(){
+  const isFS = isFullscreenActive();
+  [$('#fsBtn'), $('#topFsBtn')].forEach(b => { if(b) b.innerHTML = isFS ? '<i data-lucide="minimize-2"></i>' : '<i data-lucide="maximize-2"></i>'; });
+  lucide.createIcons(); fitActive();
+}
+function fauxFS(){
+  document.body.classList.toggle('fsmode'); updateFsUI();
+  const t = $('#fstip'); if(!t) return;
+  t.textContent = 'Mode layar penuh aktif.'; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2600);
+}
+function toggleFullscreen(){
+  const el = document.documentElement;
+  if(document.fullscreenElement || document.webkitFullscreenElement){
+    const ex = document.exitFullscreen || document.webkitExitFullscreen;
+    if(ex) Promise.resolve(ex.call(document)).catch(fauxFS); else fauxFS(); return;
+  }
+  if(document.body.classList.contains('fsmode')){ fauxFS(); return; }
+  const req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if(!req){ fauxFS(); return; }
+  Promise.resolve(req.call(el)).catch(fauxFS);
+}
+$('#fsBtn').onclick = toggleFullscreen;
+$('#topFsBtn').onclick = toggleFullscreen;
+document.addEventListener('fullscreenchange', updateFsUI);
+document.addEventListener('webkitfullscreenchange', updateFsUI);
+
+function copyCode(btn){
+  const pre = btn.closest('.codebox').querySelector('pre.codebody');
+  const rows = pre.querySelectorAll('.hl-line, .code-ln');
+  const code = (rows.length ? Array.from(rows).map(el => el.textContent).join('\n') : pre.textContent)
+    .replace(/\u00a0/g, ' ').replace(/\n{3,}/g, '\n\n').replace(/^\n+|\n+$/g, '');
+  navigator.clipboard.writeText(code).then(() => {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<i data-lucide="check" style="width:11px;height:11px"></i>Tersalin!';
+    lucide.createIcons();
+    setTimeout(() => { btn.innerHTML = orig; lucide.createIcons(); }, 1800);
+  });
+}
+
+function openLB(card){
+  const img = card.querySelector('img'), title = card.querySelector('.shottitle');
+  if(img && $('#lbimg')) $('#lbimg').src = img.src;
+  if(title && $('#lbtitle')) $('#lbtitle').textContent = title.textContent;
+  if($('#lightbox')) $('#lightbox').classList.add('on');
+}
+$$('.shotcard').forEach(card => card.onclick = () => openLB(card));
+if($('#lbclose')) $('#lbclose').onclick = () => $('#lightbox').classList.remove('on');
+if($('#lightbox')) $('#lightbox').onclick = e => { if(e.target === $('#lightbox')) $('#lightbox').classList.remove('on'); };
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('#lightbox')) $('#lightbox').classList.remove('on'); });
+
+renderTermLines('term-setup', false);
+renderTermLines('term-migrate', false);
+renderQuiz(true);
+lucide.createIcons();
+
+let startIdx = 0;
+if(window.location.hash){
+  const found = slides.findIndex(s => '#' + s.id === window.location.hash);
+  if(found !== -1) startIdx = found;
+}
+show(startIdx);
+window.addEventListener('hashchange', () => {
+  const found = slides.findIndex(s => '#' + s.id === window.location.hash);
+  if(found !== -1 && found !== curSlide) show(found);
+});
+</script>
+</body>
+</html>

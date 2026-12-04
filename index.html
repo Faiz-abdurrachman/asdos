@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Praktikum Pemrograman Web — Deck Interaktif</title>
-<meta name="description" content="Deck presentasi interaktif untuk praktikum Pemrograman Web — Flask, HTTP, dan Python.">
+<meta name="description" content="Deck presentasi interaktif untuk praktikum Pemrograman Web — Flask, SQLite, dan Django.">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -129,6 +130,20 @@ a.meet:hover::before{transform:translateX(75%) skewX(-8deg)}
 .meet.p09 .go{
   color:#047857;border-color:rgba(5,150,105,.8);background:rgba(5,150,105,.12);
 }
+.meet.p10 .no{
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),#4F46E5 62%);
+  box-shadow:0 8px 20px rgba(79,70,229,.35);
+}
+.meet.p10 .go{
+  color:#4338CA;border-color:rgba(79,70,229,.8);background:rgba(79,70,229,.12);
+}
+.meet.p11 .no{
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),#E11D48 62%);
+  box-shadow:0 8px 20px rgba(225,29,72,.35);
+}
+.meet.p11 .go{
+  color:#BE123C;border-color:rgba(225,29,72,.8);background:rgba(225,29,72,.12);
+}
 .meet h2{font:600 18px/1.25 var(--sans);color:var(--ink)}
 .meet p{color:var(--dim);font-size:13.5px;margin-top:4px}
 .go{
@@ -233,6 +248,22 @@ a.meet:hover::before{transform:translateX(75%) skewX(-8deg)}
       <span>
         <h2>SQLite Simpel dengan SQLAlchemy ORM</h2>
         <p>Clone GitHub starter kit UI jadi, lalu ketik manual ~40 baris <b>CRUD, search, order, count</b> di <code>app.py</code></p>
+      </span>
+      <span class="go"><i data-lucide="play"></i>buka deck</span>
+    </a>
+    <a class="meet p10" href="/P10/">
+      <span class="no">10</span>
+      <span>
+        <h2>Django: MVT, Model &amp; Admin Instan (Modul P10–11)</h2>
+        <p>Transisi Flask &rarr; Django, model relasi <b>Category &amp; Post</b>, migrasi, <b>Custom Admin</b> &amp; 3 views ORM di <code>Blog Kampus</code></p>
+      </span>
+      <span class="go"><i data-lucide="play"></i>buka deck</span>
+    </a>
+    <a class="meet p11" href="/P11/">
+      <span class="no">11</span>
+      <span>
+        <h2>Django: Autentikasi &amp; User Management (Modul P12)</h2>
+        <p>Lanjutan <b>Blog Kampus</b>: <code>LOGIN_URL</code>, <b>Register, Login, Logout POST</b>, &amp; proteksi <code>@login_required</code> Dashboard + Profil</p>
       </span>
       <span class="go"><i data-lucide="play"></i>buka deck</span>
     </a>
